@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "辰宇落雁體",
+    "en": "ChenYuLuoYan"
+  },
+  "designer": "劉韋辰",
+  "category": "handwriting",
+  "scripts": [
+    "zh-Hant",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    100
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "ChenYuLuoYan",
+    "cssUrl": "https://font.emtech.cc/css/ChenYuLuoYan"
+  },
+  "previewText": "手寫落雁 Script 手寫",
+  "downloadUrl": "https://font.emtech.cc/fonts/ChenYuLuoYan",
+  "featured": false,
+  "italic": false
+}

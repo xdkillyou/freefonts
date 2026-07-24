@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "思源黑體（日文）",
+    "en": "Noto Sans JP"
+  },
+  "designer": "Google",
+  "category": "sans",
+  "scripts": ["ja", "latin", "number"],
+  "weights": [100, 300, 400, 500, 700, 900],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Noto Sans JP"
+  },
+  "previewText": "日本語の美 Typography 0123",
+  "downloadUrl": "https://fonts.google.com/specimen/Noto+Sans+JP",
+  "featured": true,
+  "italic": false
+}

@@ -1,0 +1,168 @@
+---
+import { getUI } from '@/i18n/ui';
+import { type Locale, locales, localeName, localizedPath, stripLocale, alternatePath } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const t = getUI(locale);
+
+const base = stripLocale(path);
+const links = [
+  { base: '/', label: t.nav.library },
+  { base: '/articles', label: t.nav.articles },
+  { base: '/mix', label: t.nav.mixer },
+  { base: '/license', label: t.nav.license },
+  { base: '/about', label: t.nav.about },
+];
+const isActive = (b: string) => (b === '/' ? base === '/' : base.startsWith(b));
+
+// 語系切換：其餘語系連結（點擊時記住選擇）
+const otherLocales = locales.filter((l) => l !== locale);
+---
+
+<header class="sticky top-0 z-40 border-b border-line/8 bg-paper/85 backdrop-blur">
+  <div class="container-page flex h-14 items-center justify-between gap-3">
+    <a href={localizedPath('/', locale)} class="flex items-center gap-2 font-bold text-ink">
+      <span class="i-ph:text-aa-bold text-amber text-xl"></span>
+      <span class="hidden sm:inline">{t.site.name}</span>
+    </a>
+    <nav aria-label="primary" class="flex items-center gap-0.5 text-sm sm:gap-1">
+      <!-- 桌機：inline 連結 -->
+      <div class="hidden items-center gap-0.5 sm:flex sm:gap-1">
+        {
+          links.map((l) => (
+            <a
+              href={localizedPath(l.base, locale)}
+              aria-current={isActive(l.base) ? 'page' : undefined}
+              class={`rounded-md px-2 py-1.5 transition-colors sm:px-3 ${
+                isActive(l.base)
+                  ? 'bg-line/5 font-semibold text-ink'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              {l.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- 行動版：漢堡選單 -->
+      <details class="nav-menu relative sm:hidden">
+        <summary
+          class="flex cursor-pointer list-none items-center rounded-md border border-line/15 p-1.5 text-ink-muted transition-colors hover:text-ink"
+          aria-label={t.a11y.menu}
+        >
+          <span class="i-ph:list text-lg" aria-hidden="true"></span>
+        </summary>
+        <ul
+          class="absolute right-0 z-50 mt-1 min-w-44 overflow-hidden rounded-lg border border-line/15 bg-surface py-1 shadow-md"
+        >
+          {
+            links.map((l) => (
+              <li>
+                <a
+                  href={localizedPath(l.base, locale)}
+                  aria-current={isActive(l.base) ? 'page' : undefined}
+                  class={`block px-4 py-2 text-sm transition-colors hover:bg-line/5 ${
+                    isActive(l.base) ? 'font-semibold text-ink' : 'text-ink-soft hover:text-ink'
+                  }`}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+
+      <details class="lang-menu relative ml-1">
+        <summary
+          class="flex cursor-pointer list-none items-center gap-1 rounded-md border border-line/15 px-2 py-1.5 text-ink-muted transition-colors hover:text-ink"
+          aria-label={t.langSwitch.label}
+        >
+          <span class="i-ph:globe-hemisphere-west" aria-hidden="true"></span>
+          <span class="hidden sm:inline">{localeName[locale]}</span>
+          <span class="i-ph:caret-down text-xs" aria-hidden="true"></span>
+        </summary>
+        <ul
+          class="absolute right-0 z-50 mt-1 min-w-32 overflow-hidden rounded-lg border border-line/15 bg-surface py-1 shadow-md"
+        >
+          {
+            otherLocales.map((l) => (
+              <li>
+                <a
+                  href={alternatePath(path, l)}
+                  data-lang-choice={l}
+                  class="block px-3 py-1.5 text-sm text-ink-soft transition-colors hover:bg-line/5 hover:text-ink"
+                >
+                  {localeName[l]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <button
+        type="button"
+        data-theme-toggle
+        class="rounded-md border border-line/15 p-1.5 text-ink-muted transition-colors hover:text-ink"
+        aria-label={t.a11y.toggleTheme}
+        title={t.a11y.toggleTheme}
+      >
+        <span class="icon-moon i-ph:moon-bold"></span>
+        <span class="icon-sun i-ph:sun-bold"></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function setupThemeToggle() {
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    });
+  }
+
+  function setupLangMenu() {
+    // 手動選擇語系時記住偏好，避免之後被瀏覽器語系自動導向覆蓋
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]').forEach((a) => {
+      if (a.dataset.bound) return;
+      a.dataset.bound = '1';
+      a.addEventListener('click', () => {
+        try {
+          localStorage.setItem('lang', a.dataset.langChoice!);
+        } catch (e) {}
+      });
+    });
+    // 點選單外收合（語系下拉與行動版漢堡）
+    if (!(document as any).__menuCloseBound) {
+      (document as any).__menuCloseBound = true;
+      document.addEventListener('click', (e) => {
+        document
+          .querySelectorAll<HTMLDetailsElement>('details.lang-menu[open], details.nav-menu[open]')
+          .forEach((d) => {
+            if (!d.contains(e.target as Node)) d.open = false;
+          });
+      });
+    }
+  }
+
+  function setup() {
+    setupThemeToggle();
+    setupLangMenu();
+  }
+  setup();
+  document.addEventListener('astro:page-load', setup);
+</script>

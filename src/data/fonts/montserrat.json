@@ -1,0 +1,33 @@
+{
+  "name": {
+    "zh": "Montserrat",
+    "en": "Montserrat"
+  },
+  "designer": "Julieta Ulanovsky",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Montserrat"
+  },
+  "previewText": "Urban Geometric 2026",
+  "downloadUrl": "https://fonts.google.com/specimen/Montserrat",
+  "featured": false,
+  "italic": true
+}

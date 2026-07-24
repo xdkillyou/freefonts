@@ -1,0 +1,107 @@
+---
+import Seo from '@/components/Seo.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import BackToTop from '@/components/BackToTop.astro';
+import { type Locale, htmlLang } from '@/lib/i18n';
+import { getUI } from '@/i18n/ui';
+import '@/styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  path?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** demo/組合器頁在 head 載入的字體 CSS 網址（preload + 套用） */
+  fontCss?: string;
+}
+
+const { locale, title, description, path, type, jsonLd, fontCss } = Astro.props;
+const currentPath = path ?? new URL(Astro.request.url).pathname;
+const t = getUI(locale);
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16161a" media="(prefers-color-scheme: dark)" />
+
+    <!-- 先設定主題，避免深/淺色切換閃爍（FOUC） -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- 依瀏覽器語系自動導向（預設英文）：僅在英文根路徑、每 session 一次、尊重手動選擇 -->
+    <script is:inline>
+      (function () {
+        try {
+          var p = location.pathname;
+          // 已在 zh-Hant / ja 前綴則不處理
+          if (p === '/zh-Hant' || p.indexOf('/zh-Hant/') === 0 || p === '/ja' || p.indexOf('/ja/') === 0)
+            return;
+          var chosen = localStorage.getItem('lang');
+          var target;
+          if (chosen === 'en' || chosen === 'zh-Hant' || chosen === 'ja') {
+            target = chosen; // 尊重手動選擇
+          } else {
+            if (sessionStorage.getItem('langRedirected')) return; // 每 session 只自動導向一次
+            var nav = (navigator.language || 'en').toLowerCase();
+            target = nav.indexOf('zh') === 0 ? 'zh-Hant' : nav.indexOf('ja') === 0 ? 'ja' : 'en';
+          }
+          sessionStorage.setItem('langRedirected', '1');
+          if (target !== 'en') {
+            var rest = p === '/' ? '/' : p;
+            location.replace('/' + target + rest + location.search + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- 字體 CDN 提前連線，縮短 lazy load 的首次請求延遲 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+
+    {fontCss && <link rel="preload" as="style" href={fontCss} />}
+    {fontCss && <link rel="stylesheet" href={fontCss} />}
+
+    <Seo
+      locale={locale}
+      title={title}
+      description={description}
+      path={currentPath}
+      type={type}
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body class="min-h-screen bg-paper font-sans text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only rounded-lg bg-amber px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50"
+    >
+      {t.a11y.skipToContent}
+    </a>
+    <Header locale={locale} path={currentPath} />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <BackToTop label={t.a11y.backToTop} />
+  </body>
+</html>

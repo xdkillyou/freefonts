@@ -1,0 +1,27 @@
+{
+  "name": {
+    "zh": "仙人掌明體",
+    "en": "Cactus Classical Serif"
+  },
+  "designer": "GuoLei",
+  "category": "serif",
+  "scripts": [
+    "zh-Hant",
+    "latin"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Cactus Classical Serif"
+  },
+  "previewText": "古典明體 Serif",
+  "downloadUrl": "https://fonts.google.com/specimen/Cactus+Classical+Serif",
+  "featured": false,
+  "italic": false
+}

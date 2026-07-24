@@ -1,0 +1,27 @@
+{
+  "name": {
+    "zh": "Pacifico",
+    "en": "Pacifico"
+  },
+  "designer": "Vernon Adams",
+  "category": "handwriting",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Pacifico"
+  },
+  "previewText": "Surf & Sunshine vibes",
+  "downloadUrl": "https://fonts.google.com/specimen/Pacifico",
+  "featured": false,
+  "italic": false
+}

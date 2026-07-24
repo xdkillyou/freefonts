@@ -1,0 +1,30 @@
+{
+  "name": {
+    "zh": "Space Grotesk",
+    "en": "Space Grotesk"
+  },
+  "designer": "Florian Karsten",
+  "category": "display",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Space Grotesk"
+  },
+  "previewText": "Future Display Type 2026",
+  "downloadUrl": "https://fonts.google.com/specimen/Space+Grotesk",
+  "featured": false,
+  "italic": false
+}

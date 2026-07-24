@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh": "Roboto",
+    "en": "Roboto"
+  },
+  "designer": "Christian Robertson / Google",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    700,
+    900
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Roboto"
+  },
+  "previewText": "Android System Sans 42",
+  "downloadUrl": "https://fonts.google.com/specimen/Roboto",
+  "featured": false,
+  "italic": true
+}

@@ -1,0 +1,78 @@
+---
+import { site } from '@/lib/site';
+import { getUI } from '@/i18n/ui';
+import {
+  type Locale,
+  locales,
+  defaultLocale,
+  ogLocale,
+  localizedPath,
+  stripLocale,
+} from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** 目前頁面的完整路徑（含 /en 前綴），用於 canonical / hreflang */
+  path?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  locale,
+  title,
+  description,
+  path = new URL(Astro.request.url).pathname,
+  type = 'website',
+  jsonLd,
+} = Astro.props;
+
+const t = getUI(locale);
+const desc = description ?? site.description;
+const fullTitle = title ? `${title}｜${t.site.name}` : `${t.site.name}｜${t.site.tagline}`;
+
+const basePath = stripLocale(path);
+const canonical = new URL(localizedPath(basePath, locale), site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
+
+// hreflang 交互連結（各語系 + x-default 指向預設語系）
+const alternates: { hreflang: string; href: string }[] = [
+  ...locales.map((l) => ({
+    hreflang: l,
+    href: new URL(localizedPath(basePath, l), site.url).href,
+  })),
+  { hreflang: 'x-default', href: new URL(localizedPath(basePath, defaultLocale), site.url).href },
+];
+
+// og:locale:alternate 列出其餘語系
+const altLocales = locales.filter((l) => l !== locale);
+
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={desc} />
+<link rel="canonical" href={canonical} />
+
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={t.site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={ogLocale[locale]} />
+{altLocales.map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={desc} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={t.site.name} />
+
+{jsonLdList.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

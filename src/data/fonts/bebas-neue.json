@@ -1,0 +1,27 @@
+{
+  "name": {
+    "zh": "Bebas Neue",
+    "en": "Bebas Neue"
+  },
+  "designer": "Ryoichi Tsunekawa",
+  "category": "display",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Bebas Neue"
+  },
+  "previewText": "BOLD POSTER DISPLAY",
+  "downloadUrl": "https://fonts.google.com/specimen/Bebas+Neue",
+  "featured": false,
+  "italic": false
+}

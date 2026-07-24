@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "Shippori 明朝",
+    "en": "Shippori Mincho"
+  },
+  "designer": "FONTDASU",
+  "category": "serif",
+  "scripts": ["ja", "latin", "number"],
+  "weights": [400, 500, 600, 700, 800],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Shippori Mincho"
+  },
+  "previewText": "凛とした 明朝体 0123",
+  "downloadUrl": "https://fonts.google.com/specimen/Shippori+Mincho",
+  "featured": false,
+  "italic": false
+}

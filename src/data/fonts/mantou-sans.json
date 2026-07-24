@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "饅頭黑體",
+    "en": "Mantou Sans"
+  },
+  "designer": "Cyano",
+  "category": "sans",
+  "scripts": [
+    "zh-Hant",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "MantouSans",
+    "cssUrl": "https://font.emtech.cc/css/MantouSans"
+  },
+  "previewText": "饅頭黑體 Mantou",
+  "downloadUrl": "https://font.emtech.cc/fonts/MantouSans",
+  "featured": false,
+  "italic": false
+}

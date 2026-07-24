@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "芫荽",
+    "en": "Iansui"
+  },
+  "designer": "ButTaiwan",
+  "category": "serif",
+  "scripts": [
+    "zh-Hant",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "Iansui",
+    "cssUrl": "https://font.emtech.cc/css/Iansui"
+  },
+  "previewText": "芫荽字體 Coriander",
+  "downloadUrl": "https://font.emtech.cc/fonts/Iansui",
+  "featured": false,
+  "italic": false
+}

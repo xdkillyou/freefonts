@@ -1,0 +1,35 @@
+{
+  "name": "MIT License",
+  "spdxId": "MIT",
+  "commercialOk": true,
+  "modifyOk": true,
+  "embedOk": true,
+  "attributionRequired": true,
+  "shareAlike": false,
+  "tldr": {
+    "zh-Hant": "限制極少，幾乎想怎麼用都行；附上原始授權聲明就好。",
+    "en": "Almost no restrictions — do what you like; just include the original license notice.",
+    "ja": "制限はごくわずか。ほぼ自由に使えます。元のライセンス表示を同梱するだけ。"
+  },
+  "summary": {
+    "zh-Hant": "極寬鬆的開源授權。可自由商用、修改、嵌入、再散布，幾乎沒有限制。",
+    "en": "A very permissive open-source license. Free to use commercially, modify, embed and redistribute, with almost no restrictions.",
+    "ja": "非常に寛容なオープンソースライセンス。商用利用・改変・埋め込み・再配布が自由で、制限はほとんどありません。"
+  },
+  "notes": {
+    "zh-Hant": [
+      "「附上原始授權聲明」具體怎麼做：把字型附帶的 LICENSE 檔（含那行 Copyright (c) 年份 作者，以及 MIT 全文）原封不動一起散布——例如放進專案的 licenses 資料夾，或在網站頁尾／App「開源授權」頁列出字體名稱與授權連結；別刪改。只有散布字型檔本身時才需要，排版成品不用。",
+      "無衍生開源義務。"
+    ],
+    "en": [
+      "What “include the original license notice” means in practice: ship the font’s LICENSE file (the “Copyright (c) year author” line plus the full MIT text) unmodified with what you distribute — e.g. in a licenses folder or on an “Open-source licenses” page listing the font name and license link. Don’t alter it. Only needed when distributing the font files themselves, not typeset output.",
+      "No copyleft obligation."
+    ],
+    "ja": [
+      "「元のライセンス表示を同梱する」の具体的なやり方：フォントに付属する LICENSE ファイル（「Copyright (c) 年 作者」の行と MIT 全文を含む）を改変せず配布物に同梱します——例えばプロジェクトの licenses フォルダに入れる、またはサイトのフッターやアプリの「オープンソースライセンス」ページにフォント名とライセンスへのリンクを記載。フォントファイル自体を配布するときのみ必要で、組版した成果物には不要です。",
+      "コピーレフト義務はありません。"
+    ]
+  },
+  "url": "https://opensource.org/license/mit",
+  "order": 3
+}

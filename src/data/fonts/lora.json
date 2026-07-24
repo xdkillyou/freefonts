@@ -1,0 +1,30 @@
+{
+  "name": {
+    "zh": "Lora",
+    "en": "Lora"
+  },
+  "designer": "Cyreal",
+  "category": "serif",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Lora"
+  },
+  "previewText": "Readable Body Serif",
+  "downloadUrl": "https://fonts.google.com/specimen/Lora",
+  "featured": false,
+  "italic": true
+}

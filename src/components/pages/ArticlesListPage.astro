@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { getUI } from '@/i18n/ui';
+import { type Locale, localizedPath } from '@/lib/i18n';
+import { site } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getUI(locale);
+
+const intlLocale: Record<Locale, string> = { en: 'en-US', 'zh-Hant': 'zh-Hant', ja: 'ja-JP' };
+const fmtDate = (d: Date) =>
+  new Intl.DateTimeFormat(intlLocale[locale], { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
+
+const posts = (await getCollection('articles'))
+  .filter((p) => p.data.lang === locale && !p.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: t.articles.title,
+    description: t.articles.metaDesc,
+    url: new URL(localizedPath('/articles', locale), site.url).href,
+    inLanguage: locale,
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      datePublished: p.data.pubDate.toISOString(),
+      url: new URL(localizedPath(`/articles/${p.id}`, locale), site.url).href,
+    })),
+  },
+];
+---
+
+<BaseLayout locale={locale} title={t.articles.title} description={t.articles.metaDesc} jsonLd={jsonLd}>
+  <section class="container-page pt-12 pb-6">
+    <h1 class="text-4xl font-black text-ink">{t.articles.title}</h1>
+    <p class="mt-3 max-w-2xl text-ink-muted">{t.articles.lead}</p>
+  </section>
+
+  <section class="container-page pb-12">
+    {
+      posts.length === 0 ? (
+        <p class="py-16 text-center text-ink-muted">{t.articles.empty}</p>
+      ) : (
+        <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2" role="list">
+          {posts.map((p) => (
+            <li>
+              <a
+                href={localizedPath(`/articles/${p.id}`, locale)}
+                class="group flex h-full flex-col rounded-2xl border border-line/12 bg-surface p-6 transition-all hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div class="flex items-center gap-2 text-xs text-ink-muted">
+                  <span class="i-ph:calendar-blank"></span>
+                  <time datetime={p.data.pubDate.toISOString()}>{fmtDate(p.data.pubDate)}</time>
+                </div>
+                <h2 class="mt-2 text-xl font-bold leading-snug text-ink group-hover:text-amber">
+                  {p.data.title}
+                </h2>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{p.data.description}</p>
+                {p.data.tags.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {p.data.tags.map((tag) => (
+                      <span class="chip bg-line/5 text-ink-muted">#{tag}</span>
+                    ))}
+                  </div>
+                )}
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-amber">
+                  {t.articles.readMore} <span class="i-ph:caret-right text-xs"></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  <div class="container-page pb-12">
+    <AdSlot />
+  </div>
+</BaseLayout>

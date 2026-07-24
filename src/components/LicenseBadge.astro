@@ -1,0 +1,17 @@
+---
+import { type Locale, localizedPath } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  licenseId: string;
+  name: string;
+  class?: string;
+}
+const { locale, licenseId, name, class: className = '' } = Astro.props;
+const href = `${localizedPath('/license', locale)}#${licenseId}`;
+---
+
+<a href={href} class={`chip bg-amber/10 text-amber hover:bg-amber/20 ${className}`} title={name}>
+  <span class="i-ph:seal-check-fill"></span>
+  {name}
+</a>

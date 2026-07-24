@@ -1,0 +1,77 @@
+/* 主題色彩 token（RGB 三元值，供 rgb(var(--x) / alpha) 使用） */
+:root {
+  --paper: 250 248 244;
+  --paper-soft: 242 237 228;
+  --ink: 26 26 26;
+  --ink-soft: 61 61 61;
+  --ink-muted: 90 90 90;
+  --amber: 200 129 29;
+  --amber-soft: 224 169 74;
+  --surface: 255 255 255;
+  --line: 0 0 0;
+  /* 程式碼區塊：淺色時為深塊配淺字 */
+  --code-bg: 24 24 27;
+  --code-fg: 245 245 245;
+  color-scheme: light;
+}
+
+/* 深色（手動指定） */
+:root[data-theme='dark'] {
+  --paper: 22 22 26;
+  --paper-soft: 30 30 36;
+  --ink: 242 240 234;
+  --ink-soft: 202 200 193;
+  --ink-muted: 156 154 147;
+  --amber: 224 169 74;
+  --amber-soft: 236 197 128;
+  --surface: 35 35 41;
+  --line: 255 255 255;
+  /* 程式碼區塊：深色時為最深層，靠淺色描邊浮出 */
+  --code-bg: 13 13 17;
+  --code-fg: 237 237 240;
+  color-scheme: dark;
+}
+
+/* 深色（跟隨系統，未手動指定 light 時） */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: 22 22 26;
+    --paper-soft: 30 30 36;
+    --ink: 242 240 234;
+    --ink-soft: 202 200 193;
+    --ink-muted: 156 154 147;
+    --amber: 224 169 74;
+    --amber-soft: 236 197 128;
+    --surface: 35 35 41;
+    --line: 255 255 255;
+    --code-bg: 13 13 17;
+    --code-fg: 237 237 240;
+    color-scheme: dark;
+  }
+}
+
+/* 全站可見焦點框（鍵盤操作） */
+:focus-visible {
+  outline: 2px solid rgb(var(--amber));
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* 主題切換鈕：淺色顯示月亮（切深色），深色顯示太陽（切淺色） */
+[data-theme-toggle] .icon-sun {
+  display: none;
+}
+:root[data-theme='dark'] [data-theme-toggle] .icon-sun {
+  display: inline-block;
+}
+:root[data-theme='dark'] [data-theme-toggle] .icon-moon {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) [data-theme-toggle] .icon-sun {
+    display: inline-block;
+  }
+  :root:not([data-theme='light']) [data-theme-toggle] .icon-moon {
+    display: none;
+  }
+}

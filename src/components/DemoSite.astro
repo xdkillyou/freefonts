@@ -1,0 +1,145 @@
+---
+import type { DemoCopy } from '@/lib/demoCopy';
+
+interface Props {
+  copy: DemoCopy;
+  lang: 'zh-Hant' | 'en' | 'ja';
+  weights: number[];
+  hidden?: boolean;
+}
+const { copy, lang, weights, hidden = false } = Astro.props;
+
+const sizes = [
+  { label: '48 / Display', px: 48, weight: Math.max(...weights) },
+  { label: '32 / H1', px: 32, weight: weights.includes(700) ? 700 : Math.max(...weights) },
+  { label: '24 / H2', px: 24, weight: weights.includes(600) ? 600 : weights.includes(500) ? 500 : 400 },
+  { label: '16 / Body', px: 16, weight: 400 },
+  { label: '13 / Caption', px: 13, weight: 400 },
+];
+const tracking = [
+  { label: 'tight -0.02em', em: '-0.02em' },
+  { label: 'normal 0', em: '0' },
+  { label: 'wide 0.15em', em: '0.15em' },
+];
+const leading = [
+  { label: 'tight 1.2', lh: 1.2 },
+  { label: 'normal 1.6', lh: 1.6 },
+  { label: 'loose 2.0', lh: 2 },
+];
+---
+
+<div data-demo-lang={lang} hidden={hidden} lang={lang}>
+  <!-- Hero -->
+  <section class="border-b border-line/8 px-6 py-14 text-center sm:py-20">
+    <p class="chip mx-auto bg-amber/10 text-amber">{copy.badge}</p>
+    <h1 class="mx-auto mt-5 max-w-3xl text-4xl leading-tight sm:text-6xl" style={`font-weight:${Math.max(...weights)}`}>
+      {copy.title}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-ink-soft" style="line-height:1.8">{copy.lead}</p>
+    <div class="mt-8 flex justify-center gap-3">
+      <span class="btn-primary">{copy.ctaPrimary}</span>
+      <span class="btn-ghost">{copy.ctaSecondary}</span>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="px-6 py-12">
+    <h2 class="text-center text-2xl" style={`font-weight:${weights.includes(700) ? 700 : Math.max(...weights)}`}>
+      {copy.featuresTitle}
+    </h2>
+    <div class="mx-auto mt-8 grid max-w-4xl gap-5 sm:grid-cols-3">
+      {
+        copy.features.map((f) => (
+          <div class="rounded-xl border border-line/12 bg-paper-soft p-5">
+            <h3 class="text-lg font-semibold">{f.title}</h3>
+            <p class="mt-2 text-ink-soft" style="line-height:1.7">{f.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Article -->
+  <section class="mx-auto max-w-2xl px-6 py-12">
+    <h2 class="text-3xl" style={`font-weight:${weights.includes(700) ? 700 : Math.max(...weights)}`}>{copy.articleTitle}</h2>
+    {copy.paragraphs.map((p) => <p class="mt-5 text-lg text-ink-soft" style="line-height:1.9">{p}</p>)}
+    <blockquote class="mt-8 border-l-4 border-amber pl-5 text-xl italic text-ink" style="line-height:1.6">
+      {copy.quote}
+      <footer class="mt-2 text-sm not-italic text-ink-muted">{copy.quoteBy}</footer>
+    </blockquote>
+  </section>
+
+  <!-- Specimen：字級 × 字重 -->
+  <section class="mx-auto max-w-3xl px-6 py-12">
+    <h2 class="text-2xl" style={`font-weight:${weights.includes(700) ? 700 : Math.max(...weights)}`}>{copy.specimenTitle}</h2>
+
+    <div class="mt-6 space-y-4">
+      {
+        sizes.map((s) => (
+          <div class="flex items-baseline gap-4 border-b border-line/8 pb-3">
+            <span class="w-24 shrink-0 text-xs text-ink-muted">{s.label}</span>
+            <span style={`font-size:${s.px}px;font-weight:${s.weight};line-height:1.3`}>{copy.pangram}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <h3 class="mt-10 text-sm font-semibold text-ink-muted">{copy.weightsHeading}</h3>
+    <div class="mt-3 space-y-2">
+      {
+        weights.map((w) => (
+          <p class="flex items-baseline gap-4">
+            <span class="w-12 shrink-0 text-xs text-ink-muted">{w}</span>
+            <span class="text-2xl" style={`font-weight:${w}`}>{copy.pangram}</span>
+          </p>
+        ))
+      }
+    </div>
+
+    <h3 class="mt-10 text-sm font-semibold text-ink-muted">{copy.trackingHeading}</h3>
+    <div class="mt-3 space-y-2">
+      {
+        tracking.map((t) => (
+          <p class="flex items-baseline gap-4">
+            <span class="w-28 shrink-0 text-xs text-ink-muted">{t.label}</span>
+            <span class="text-xl" style={`letter-spacing:${t.em}`}>{copy.pangram}</span>
+          </p>
+        ))
+      }
+    </div>
+
+    <h3 class="mt-10 text-sm font-semibold text-ink-muted">{copy.leadingHeading}</h3>
+    <div class="mt-3 space-y-4">
+      {
+        leading.map((l) => (
+          <div class="flex gap-4">
+            <span class="w-24 shrink-0 text-xs text-ink-muted">{l.label}</span>
+            <p class="text-base text-ink-soft" style={`line-height:${l.lh}`}>
+              {copy.paragraphs[0]}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 自訂文字 -->
+  <section class="mx-auto max-w-3xl px-6 pb-16">
+    <div class="rounded-2xl border border-line/12 bg-paper-soft p-6">
+      <h2 class="text-xl font-semibold">{copy.customTitle}</h2>
+      <p class="mt-1 text-sm text-ink-muted">{copy.customHint}</p>
+      <textarea
+        data-custom-input
+        rows="2"
+        class="mt-4 w-full resize-y rounded-lg border border-line/15 bg-surface p-3 text-2xl outline-none focus:border-amber"
+        style="font-family:inherit"
+        placeholder={copy.customPlaceholder}
+      >{copy.pangram}</textarea>
+      <div
+        data-custom-output
+        class="mt-4 min-h-16 break-words text-4xl leading-snug"
+        aria-live="polite"
+      >{copy.pangram}</div>
+    </div>
+  </section>
+</div>

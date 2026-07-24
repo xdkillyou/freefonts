@@ -1,0 +1,30 @@
+{
+  "name": {
+    "zh": "Bitter",
+    "en": "Bitter"
+  },
+  "designer": "Huerta Tipográfica",
+  "category": "serif",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Bitter"
+  },
+  "previewText": "Slab Serif for Screens",
+  "downloadUrl": "https://fonts.google.com/specimen/Bitter",
+  "featured": false,
+  "italic": true
+}

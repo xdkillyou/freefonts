@@ -1,0 +1,33 @@
+{
+  "name": {
+    "zh": "源樣明體",
+    "en": "GenYoMin TW"
+  },
+  "designer": "ButTaiwan",
+  "category": "serif",
+  "scripts": [
+    "zh-Hant",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400,
+    500,
+    600,
+    700,
+    900
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "GenYoMinTW",
+    "cssUrl": "https://font.emtech.cc/css/GenYoMinTW"
+  },
+  "previewText": "源樣明體 Serif",
+  "downloadUrl": "https://font.emtech.cc/fonts/GenYoMinTW",
+  "featured": false,
+  "italic": false
+}

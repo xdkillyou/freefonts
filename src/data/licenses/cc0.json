@@ -1,0 +1,32 @@
+{
+  "name": "CC0 1.0（公眾領域貢獻）",
+  "spdxId": "CC0-1.0",
+  "commercialOk": true,
+  "modifyOk": true,
+  "embedOk": true,
+  "attributionRequired": false,
+  "shareAlike": false,
+  "tldr": {
+    "zh-Hant": "等同公眾領域，完全放生——任意商用、修改，連署名都免。",
+    "en": "Effectively public domain — use and modify however you like, no attribution needed.",
+    "ja": "実質パブリックドメイン。商用・改変も自由で、表示すら不要です。"
+  },
+  "summary": {
+    "zh-Hant": "作者放棄所有著作權，等同公眾領域。可任意商用、修改、嵌入、再散布，且不需標示作者。",
+    "en": "The author waives all copyright, effectively public domain. Use it commercially, modify, embed and redistribute freely, with no attribution required.",
+    "ja": "作者がすべての著作権を放棄した、実質パブリックドメイン。商用利用・改変・埋め込み・再配布が自由で、作者表示も不要です。"
+  },
+  "notes": {
+    "zh-Hant": [
+      "限制最少的授權之一，連署名都非必要（但仍建議尊重作者標示來源）。"
+    ],
+    "en": [
+      "One of the least restrictive licenses — attribution isn’t even required (though crediting the author is still appreciated)."
+    ],
+    "ja": [
+      "最も制限の少ないライセンスの一つで、表示すら必須ではありません（それでも作者へのクレジットは歓迎されます）。"
+    ]
+  },
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "order": 4
+}

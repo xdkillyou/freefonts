@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "俐方體 11 號",
+    "en": "Cubic 11"
+  },
+  "designer": "ACh",
+  "category": "display",
+  "scripts": [
+    "zh-Hant",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "Cubic11",
+    "cssUrl": "https://font.emtech.cc/css/Cubic11"
+  },
+  "previewText": "點陣像素 Pixel 11",
+  "downloadUrl": "https://font.emtech.cc/fonts/Cubic11",
+  "featured": false,
+  "italic": false
+}

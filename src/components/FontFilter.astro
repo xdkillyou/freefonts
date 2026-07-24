@@ -1,0 +1,227 @@
+---
+import { getUI } from '@/i18n/ui';
+import type { Locale } from '@/lib/i18n';
+import type { FontData } from '@/lib/fonts';
+
+interface Props {
+  locale: Locale;
+  categories: FontData['category'][];
+  scripts: string[];
+  total: number;
+}
+const { locale, categories, scripts, total } = Astro.props;
+const t = getUI(locale);
+---
+
+<div class="flex flex-col gap-3" data-font-filter>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <label class="relative block w-full sm:max-w-xs">
+      <span class="sr-only">{t.filter.search}</span>
+      <span class="i-ph:magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true"></span>
+      <input
+        type="search"
+        data-filter-search
+        aria-label={t.filter.search}
+        placeholder={t.filter.search}
+        class="w-full rounded-full border border-line/15 bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-amber"
+      />
+    </label>
+    <div class="flex items-center gap-3">
+      <label class="flex items-center gap-1.5 text-sm text-ink-muted">
+        <span>{t.filter.sortLabel}</span>
+        <select data-filter-sort class="rounded-md border border-line/15 bg-surface px-2 py-1 text-sm text-ink outline-none focus:border-amber">
+          <option value="featured">{t.filter.sortFeatured}</option>
+          <option value="name">{t.filter.sortName}</option>
+          <option value="weights">{t.filter.sortWeights}</option>
+        </select>
+      </label>
+      <p class="shrink-0 text-sm text-ink-muted">
+        {t.filter.countPrefix} <span data-filter-count>{total}</span> {t.filter.countSuffix}
+      </p>
+    </div>
+  </div>
+
+  <!-- 即時預覽文字：輸入後同步套用到所有卡片 -->
+  <label class="relative block">
+    <span class="sr-only">{t.filter.preview}</span>
+    <span class="i-ph:text-aa absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true"></span>
+    <input
+      type="text"
+      data-preview-input
+      aria-label={t.filter.preview}
+      placeholder={t.filter.previewPlaceholder}
+      autocomplete="off"
+      class="w-full rounded-full border border-line/15 bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-amber"
+    />
+  </label>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="text-xs font-semibold text-ink-muted">{t.filter.category}</span>
+    <button type="button" class="filter-chip is-active" data-filter="category" data-value="all">{t.filter.all}</button>
+    {
+      categories.map((c) => (
+        <button type="button" class="filter-chip" data-filter="category" data-value={c}>
+          {t.categories[c]}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="text-xs font-semibold text-ink-muted">{t.filter.script}</span>
+    <button type="button" class="filter-chip is-active" data-filter="script" data-value="all">{t.filter.all}</button>
+    {
+      scripts.map((s) => (
+        <button type="button" class="filter-chip" data-filter="script" data-value={s}>
+          {t.scripts[s] ?? s}
+        </button>
+      ))
+    }
+  </div>
+
+  <p data-filter-empty hidden class="py-8 text-center text-ink-muted">{t.filter.empty}</p>
+</div>
+
+<style>
+  .filter-chip {
+    --uno: 'rounded-full border border-line/15 px-3 py-1 text-sm text-ink-soft transition-colors hover:bg-line/5';
+  }
+  .filter-chip.is-active {
+    --uno: 'border-amber bg-amber text-white hover:bg-amber';
+  }
+</style>
+
+<script>
+  import { injectFontCss } from '@/lib/loadFont';
+
+  function setupFilter() {
+    const root = document.querySelector<HTMLElement>('[data-font-filter]');
+    const grid = document.querySelector<HTMLElement>('[data-font-grid]');
+    if (!root || !grid) return;
+
+    const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-font-item]'));
+    items.forEach((el, i) => (el.dataset.order = String(i))); // 原始（推薦）順序
+    const countEl = root.querySelector<HTMLElement>('[data-filter-count]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-filter-empty]');
+    const searchEl = root.querySelector<HTMLInputElement>('[data-filter-search]');
+    const sortEl = root.querySelector<HTMLSelectElement>('[data-filter-sort]');
+    const previewEl = root.querySelector<HTMLInputElement>('[data-preview-input]');
+
+    let previewText = '';
+
+    // 依輸入文字更新「目前可見」卡片的預覽（google 卡片重建 &text= 子集）
+    function updatePreviews() {
+      const text = previewText.trim();
+      for (const item of items) {
+        if (item.hidden) continue;
+        const el = item.querySelector<HTMLElement>('.font-preview');
+        if (!el) continue;
+        if (!text) {
+          el.textContent = el.dataset.origPreview || '';
+          if (el.dataset.origHref) el.dataset.fontHref = el.dataset.origHref;
+          continue;
+        }
+        el.textContent = text;
+        if (el.dataset.fontSource === 'google') {
+          const fam = (el.dataset.fontFamily || '').trim().replace(/\s+/g, '+');
+          const w = el.dataset.fontWeight || '400';
+          const url = `https://fonts.googleapis.com/css2?family=${fam}:wght@${w}&display=swap&text=${encodeURIComponent(text)}`;
+          el.dataset.fontHref = url;
+          injectFontCss(url); // URL 去重；舊子集仍保留於快取
+        }
+        // cdn(emfont) 為完整 unicode-range 子集，換字即可顯示
+      }
+    }
+
+    let previewTimer: ReturnType<typeof setTimeout> | undefined;
+    previewEl?.addEventListener('input', () => {
+      previewText = previewEl.value;
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(updatePreviews, 250);
+    });
+
+    const state = { category: 'all', script: 'all', q: '', sort: 'featured' };
+
+    // 從網址還原
+    const params = new URLSearchParams(location.search);
+    state.category = params.get('category') || 'all';
+    state.script = params.get('script') || 'all';
+    state.q = (params.get('q') || '').toLowerCase();
+    state.sort = params.get('sort') || 'featured';
+
+    function reflectUI() {
+      if (searchEl) searchEl.value = state.q;
+      if (sortEl) sortEl.value = state.sort;
+      (['category', 'script'] as const).forEach((group) => {
+        root!
+          .querySelectorAll<HTMLButtonElement>(`.filter-chip[data-filter="${group}"]`)
+          .forEach((b) => b.classList.toggle('is-active', b.dataset.value === state[group]));
+      });
+    }
+
+    function syncURL() {
+      const p = new URLSearchParams();
+      if (state.category !== 'all') p.set('category', state.category);
+      if (state.script !== 'all') p.set('script', state.script);
+      if (state.q) p.set('q', state.q);
+      if (state.sort !== 'featured') p.set('sort', state.sort);
+      const qs = p.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    }
+
+    function sortItems() {
+      const arr = [...items];
+      arr.sort((a, b) => {
+        if (state.sort === 'name') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        if (state.sort === 'weights')
+          return Number(b.dataset.weights || 0) - Number(a.dataset.weights || 0);
+        return Number(a.dataset.order) - Number(b.dataset.order);
+      });
+      arr.forEach((el) => grid!.appendChild(el));
+    }
+
+    function apply() {
+      let visible = 0;
+      for (const item of items) {
+        const okCat = state.category === 'all' || (item.dataset.category ?? '') === state.category;
+        const okScript =
+          state.script === 'all' || (item.dataset.scripts ?? '').split(',').includes(state.script);
+        const okQ = state.q === '' || (item.dataset.name ?? '').includes(state.q);
+        const show = okCat && okScript && okQ;
+        item.hidden = !show;
+        if (show) visible++;
+      }
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+      syncURL();
+      if (previewText.trim()) updatePreviews(); // 篩選後讓新出現的卡片也套用自訂文字
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('.filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.filter as 'category' | 'script';
+        state[group] = btn.dataset.value!;
+        root
+          .querySelectorAll<HTMLButtonElement>(`.filter-chip[data-filter="${group}"]`)
+          .forEach((b) => b.classList.toggle('is-active', b === btn));
+        apply();
+      });
+    });
+    searchEl?.addEventListener('input', () => {
+      state.q = searchEl.value.trim().toLowerCase();
+      apply();
+    });
+    sortEl?.addEventListener('change', () => {
+      state.sort = sortEl.value;
+      sortItems();
+      syncURL();
+    });
+
+    reflectUI();
+    sortItems();
+    apply();
+  }
+
+  setupFilter();
+  document.addEventListener('astro:page-load', setupFilter);
+</script>

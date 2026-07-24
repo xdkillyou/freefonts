@@ -1,0 +1,57 @@
+---
+import { site } from '@/lib/site';
+
+interface Props {
+  slot?: string;
+  class?: string;
+}
+const { slot = '', class: className = '' } = Astro.props;
+const client = site.ads.adsenseClient;
+// 未設定 AdSense client 時完全不渲染，開發期與 CWV 不受影響
+const enabled = Boolean(client);
+---
+
+{
+  enabled && (
+    <div class={`ad-slot my-8 flex min-h-[90px] items-center justify-center ${className}`} data-ad-slot={slot}>
+      <ins
+        class="adsbygoogle block w-full"
+        style="display:block"
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </div>
+  )
+}
+
+{
+  enabled && (
+    <script is:inline define:vars={{ client }}>
+      // 廣告在瀏覽器閒置時才載入，避免拖累 Core Web Vitals
+      (function () {
+        function load() {
+          const s = document.createElement('script');
+          s.async = true;
+          s.src =
+            'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+          s.crossOrigin = 'anonymous';
+          s.onload = function () {
+            document.querySelectorAll('.adsbygoogle').forEach(function () {
+              try {
+                (window.adsbygoogle = window.adsbygoogle || []).push({});
+              } catch (e) {}
+            });
+          };
+          document.head.appendChild(s);
+        }
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(load, { timeout: 3000 });
+        } else {
+          setTimeout(load, 2000);
+        }
+      })();
+    </script>
+  )
+}

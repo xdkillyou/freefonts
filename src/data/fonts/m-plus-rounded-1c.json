@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "M PLUS 圓體 1c",
+    "en": "M PLUS Rounded 1c"
+  },
+  "designer": "Coji Morishita / M+ FONTS",
+  "category": "rounded",
+  "scripts": ["ja", "latin", "number"],
+  "weights": [100, 300, 400, 500, 700, 800, 900],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "M PLUS Rounded 1c"
+  },
+  "previewText": "やさしい 丸ゴシック 0123",
+  "downloadUrl": "https://fonts.google.com/specimen/M+PLUS+Rounded+1c",
+  "featured": true,
+  "italic": false
+}

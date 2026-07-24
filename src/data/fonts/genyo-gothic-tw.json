@@ -1,0 +1,33 @@
+{
+  "name": {
+    "zh": "源樣黑體",
+    "en": "GenYoGothic TW"
+  },
+  "designer": "ButTaiwan",
+  "category": "sans",
+  "scripts": [
+    "zh-Hant",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    700,
+    900
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "GenYoGothicTW",
+    "cssUrl": "https://font.emtech.cc/css/GenYoGothicTW"
+  },
+  "previewText": "源樣黑體 Gothic",
+  "downloadUrl": "https://font.emtech.cc/fonts/GenYoGothicTW",
+  "featured": false,
+  "italic": false
+}

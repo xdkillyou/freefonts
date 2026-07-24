@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh": "Roboto Mono",
+    "en": "Roboto Mono"
+  },
+  "designer": "Christian Robertson",
+  "category": "mono",
+  "scripts": [
+    "latin",
+    "number",
+    "symbol"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    700
+  ],
+  "license": {
+    "id": "apache-2.0",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Roboto Mono"
+  },
+  "previewText": "const x = 0xFF; // mono",
+  "downloadUrl": "https://fonts.google.com/specimen/Roboto+Mono",
+  "featured": false,
+  "italic": true
+}

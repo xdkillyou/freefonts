@@ -1,0 +1,30 @@
+{
+  "name": {
+    "zh": "Rubik",
+    "en": "Rubik"
+  },
+  "designer": "Hubert & Fischer",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Rubik"
+  },
+  "previewText": "Rounded Corner Sans",
+  "downloadUrl": "https://fonts.google.com/specimen/Rubik",
+  "featured": false,
+  "italic": true
+}

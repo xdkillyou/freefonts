@@ -1,0 +1,30 @@
+{
+  "name": {
+    "zh": "Lato",
+    "en": "Lato"
+  },
+  "designer": "Łukasz Dziedzic",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    300,
+    400,
+    700,
+    900
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Lato"
+  },
+  "previewText": "Warm Neutral Sans",
+  "downloadUrl": "https://fonts.google.com/specimen/Lato",
+  "featured": false,
+  "italic": true
+}

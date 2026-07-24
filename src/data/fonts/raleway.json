@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh": "Raleway",
+    "en": "Raleway"
+  },
+  "designer": "Matt McInerney",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Raleway"
+  },
+  "previewText": "Elegant Thin Display",
+  "downloadUrl": "https://fonts.google.com/specimen/Raleway",
+  "featured": false,
+  "italic": true
+}

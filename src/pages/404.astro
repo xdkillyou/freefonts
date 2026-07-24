@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout locale="en" title="Page not found 找不到頁面" path="/404">
+  <section class="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+    <p class="text-7xl font-black text-amber">404</p>
+    <h1 class="mt-4 text-2xl font-bold text-ink">找不到這個頁面</h1>
+    <p class="mt-1 text-ink-muted">This page could not be found.</p>
+    <p class="mt-4 max-w-md text-sm text-ink-soft">
+      頁面可能已移除或網址有誤。回到字體庫繼續探索免費商用字體吧。<br />
+      The page may have moved. Head back to the library to keep exploring.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-primary">回到字體庫 / Fonts</a>
+      <a href="/license" class="btn-ghost">授權說明 / Licenses</a>
+    </div>
+  </section>
+</BaseLayout>

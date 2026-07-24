@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "小賴等寬",
+    "en": "Xiaolai Mono"
+  },
+  "designer": "Lxgw",
+  "category": "mono",
+  "scripts": [
+    "zh-Hant",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "XiaoLaiMono",
+    "cssUrl": "https://font.emtech.cc/css/XiaoLaiMono"
+  },
+  "previewText": "小賴等寬 Mono 0123",
+  "downloadUrl": "https://font.emtech.cc/fonts/XiaoLaiMono",
+  "featured": false,
+  "italic": false
+}

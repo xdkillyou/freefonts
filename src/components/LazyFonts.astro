@@ -1,0 +1,31 @@
+---
+// 全站字型 lazy loader：只有當帶 data-font-href 的元素接近視窗時才注入字型 CSS。
+// 對 CJK 而言配合 Google Fonts &text= 子集，單張卡片預覽僅數 KB。
+---
+
+<script>
+  import { injectFontCss } from '@/lib/loadFont';
+
+  function observe() {
+    const els = document.querySelectorAll<HTMLElement>('[data-font-href]');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => injectFontCss(el.dataset.fontHref!));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          injectFontCss(el.dataset.fontHref!);
+          obs.unobserve(el);
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+  }
+
+  observe();
+  document.addEventListener('astro:page-load', observe);
+</script>

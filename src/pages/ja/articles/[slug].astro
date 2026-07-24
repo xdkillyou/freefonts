@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ArticlePage from '@/components/pages/ArticlePage.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('articles');
+  return posts
+    .filter((p) => p.data.lang === 'ja' && !p.data.draft)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticlePage locale="ja" entry={entry} />

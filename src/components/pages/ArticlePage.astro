@@ -1,0 +1,171 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getUI } from '@/i18n/ui';
+import { type Locale, localizedPath } from '@/lib/i18n';
+import { site } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'articles'>;
+}
+const { locale, entry } = Astro.props;
+const t = getUI(locale);
+const d = entry.data;
+const { Content } = await render(entry);
+
+const intlLocale: Record<Locale, string> = { en: 'en-US', 'zh-Hant': 'zh-Hant', ja: 'ja-JP' };
+const fmtDate = (dt: Date) =>
+  new Intl.DateTimeFormat(intlLocale[locale], { year: 'numeric', month: 'long', day: 'numeric' }).format(dt);
+
+const listUrl = new URL(localizedPath('/articles', locale), site.url).href;
+const selfUrl = new URL(localizedPath(`/articles/${entry.id}`, locale), site.url).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    inLanguage: locale,
+    datePublished: d.pubDate.toISOString(),
+    dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    url: selfUrl,
+    mainEntityOfPage: selfUrl,
+    keywords: d.tags.join(', '),
+    publisher: { '@type': 'Organization', name: site.author, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.articles.title, item: listUrl },
+      { '@type': 'ListItem', position: 2, name: d.title, item: selfUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout locale={locale} title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+  <article class="container-page max-w-3xl py-10">
+    <!-- 麵包屑 -->
+    <nav aria-label="breadcrumb" class="flex items-center gap-1.5 text-sm text-ink-muted">
+      <a href={localizedPath('/articles', locale)} class="hover:text-ink">{t.articles.title}</a>
+      <span class="i-ph:caret-right text-xs"></span>
+      <span class="truncate text-ink-soft">{d.title}</span>
+    </nav>
+
+    <header class="mt-4">
+      <h1 class="text-3xl font-black leading-tight text-ink sm:text-4xl">{d.title}</h1>
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="i-ph:calendar-blank"></span>
+          <span>{t.articles.published} <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time></span>
+        </span>
+        {
+          d.updatedDate && (
+            <span>
+              {t.articles.updated} <time datetime={d.updatedDate.toISOString()}>{fmtDate(d.updatedDate)}</time>
+            </span>
+          )
+        }
+      </div>
+      {
+        d.tags.length > 0 && (
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            {d.tags.map((tag) => (
+              <span class="chip bg-line/5 text-ink-muted">#{tag}</span>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="article-body mt-8">
+      <Content />
+    </div>
+
+    {
+      d.source && (
+        <div class="mt-8 flex items-start gap-3 rounded-xl border border-line/12 bg-paper-soft p-4 text-sm">
+          <span class="i-ph:arrow-square-out mt-0.5 shrink-0 text-amber" />
+          <span class="text-ink-soft">
+            {t.articles.sourceLabel}：
+            <a href={d.source.url} target="_blank" rel="noopener" class="text-amber hover:underline">
+              {d.source.label}
+            </a>
+          </span>
+        </div>
+      )
+    }
+
+    <div class="mt-10">
+      <a href={localizedPath('/articles', locale)} class="inline-flex items-center gap-1.5 text-sm font-medium text-amber hover:underline">
+        <span class="i-ph:arrow-left"></span> {t.articles.backToList}
+      </a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* 主題感知的文章排版（顏色走 CSS 變數，深色自動切換） */
+  .article-body {
+    color: rgb(var(--ink-soft));
+    line-height: 1.85;
+    font-size: 1.0625rem;
+  }
+  .article-body :global(h2) {
+    --uno: 'mt-10 mb-3 text-2xl font-bold';
+    color: rgb(var(--ink));
+  }
+  .article-body :global(h3) {
+    --uno: 'mt-8 mb-2 text-xl font-bold';
+    color: rgb(var(--ink));
+  }
+  .article-body :global(p) {
+    --uno: 'my-4';
+  }
+  .article-body :global(a) {
+    color: rgb(var(--amber));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .article-body :global(strong) {
+    color: rgb(var(--ink));
+    font-weight: 700;
+  }
+  .article-body :global(ul) {
+    --uno: 'my-4 list-disc space-y-1.5 pl-6';
+  }
+  .article-body :global(ol) {
+    --uno: 'my-4 list-decimal space-y-1.5 pl-6';
+  }
+  .article-body :global(blockquote) {
+    --uno: 'my-5 border-l-4 pl-4 italic';
+    border-color: rgb(var(--amber));
+    color: rgb(var(--ink-muted));
+  }
+  .article-body :global(code) {
+    --uno: 'rounded px-1.5 py-0.5 text-sm';
+    background: rgb(var(--line) / 0.1);
+    color: rgb(var(--ink));
+  }
+  .article-body :global(pre) {
+    --uno: 'my-5 overflow-x-auto rounded-lg p-4 text-sm';
+    background: rgb(var(--code-bg));
+    color: rgb(var(--code-fg));
+    border: 1px solid rgb(var(--line) / 0.15);
+  }
+  .article-body :global(pre code) {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+  .article-body :global(img) {
+    --uno: 'my-6 max-w-full rounded-lg';
+  }
+  .article-body :global(hr) {
+    --uno: 'my-8';
+    border-color: rgb(var(--line) / 0.15);
+  }
+</style>

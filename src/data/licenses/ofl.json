@@ -1,0 +1,41 @@
+{
+  "name": "SIL Open Font License 1.1",
+  "spdxId": "OFL-1.1",
+  "commercialOk": true,
+  "modifyOk": true,
+  "embedOk": true,
+  "attributionRequired": false,
+  "shareAlike": true,
+  "tldr": {
+    "zh-Hant": "要免費商用就選這個——可商用、可修改、可嵌入，只要別單獨賣字型檔就好。",
+    "en": "The go-to for commercial use — use, modify and embed freely; just don’t sell the font files alone.",
+    "ja": "商用無料ならこれ——商用・改変・埋め込み自由。フォントファイル単体で売らなければ OK。"
+  },
+  "summary": {
+    "zh-Hant": "專為字體設計的開源授權，也是目前最常見的免費商用字體授權。可自由用於商業專案、印刷、嵌入網頁與 App，並可修改。",
+    "en": "An open-source license made specifically for fonts, and the most common free-for-commercial font license today. Free to use in commercial projects, print, web and app embedding, and may be modified.",
+    "ja": "フォント専用に作られたオープンソースライセンスで、現在最も一般的な商用無料フォントのライセンスです。商用プロジェクト・印刷・ウェブやアプリへの埋め込みに自由に使え、改変も可能です。"
+  },
+  "notes": {
+    "zh-Hant": [
+      "不可單獨販售字型檔本身（可隨產品/文件一起散布）。",
+      "「保留授權聲明」具體怎麼做：把字型下載時附帶的授權檔（通常是 OFL.txt 或 LICENSE.txt，內含版權那一行與整份 OFL 條文）原封不動、一起放進你要散布的東西裡。例如網站/App 把它放進專案的 fonts 或 licenses 資料夾，或在「開源授權」頁列出字體名稱＋該授權全文連結；別刪改那份檔案。注意：只有你「散布字型檔本身」時才需要，單純用字體排出來的圖文成品不用附。",
+      "修改後的衍生字型不可使用原字型的保留名稱（Reserved Font Name）。",
+      "以字體『排版產出的內容（文件、圖片、產品）』不受授權限制，可自由商用。"
+    ],
+    "en": [
+      "You may not sell the font files by themselves (you may bundle them with products/documents).",
+      "What “keep the license notice” means in practice: take the license file that came with the font (usually OFL.txt or LICENSE.txt, which holds the copyright line and the full OFL text) and ship it unmodified alongside whatever you distribute — e.g. drop it in your project’s fonts/licenses folder, or list the font name plus a link to its full license on an “Open-source licenses” page. Don’t alter it. This only applies when you distribute the font files themselves — not to images/documents you merely set with the font.",
+      "Modified derivatives may not use the original’s Reserved Font Name.",
+      "Content typeset with the font (documents, images, products) is unrestricted and free for commercial use."
+    ],
+    "ja": [
+      "フォントファイル単体での販売は不可（製品や書類に同梱しての配布は可能）。",
+      "「ライセンス表示を保持する」の具体的なやり方：フォントに付属するライセンスファイル（通常は OFL.txt または LICENSE.txt。著作権の行と OFL 全文を含む）を改変せず、配布物に同梱します。例えばサイトやアプリではプロジェクトの fonts / licenses フォルダに入れる、または「オープンソースライセンス」ページにフォント名とライセンス全文へのリンクを記載。フォントファイル自体を配布するときのみ必要で、フォントで組んだだけの画像・文書には不要です。",
+      "改変した派生フォントは、元フォントの予約名（Reserved Font Name）を使えません。",
+      "フォントで組版した内容（文書・画像・製品）はライセンスの制限を受けず、自由に商用利用できます。"
+    ]
+  },
+  "url": "https://openfontlicense.org/",
+  "order": 1
+}

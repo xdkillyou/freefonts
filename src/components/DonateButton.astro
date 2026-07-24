@@ -1,0 +1,28 @@
+---
+import { site } from '@/lib/site';
+import { getUI } from '@/i18n/ui';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: className = '' } = Astro.props;
+const t = getUI(locale);
+const kofi = site.donate.kofi;
+const href = kofi ? `https://ko-fi.com/${kofi}` : '';
+---
+
+{
+  href ? (
+    <a href={href} target="_blank" rel="noopener" class={`btn-primary ${className}`}>
+      <span class="i-ph:coffee-fill"></span>
+      {t.donate.active}
+    </a>
+  ) : (
+    <span class={`btn-ghost cursor-not-allowed opacity-60 ${className}`} title={t.donate.notSet}>
+      <span class="i-ph:coffee"></span>
+      {t.donate.inactive}
+    </span>
+  )
+}

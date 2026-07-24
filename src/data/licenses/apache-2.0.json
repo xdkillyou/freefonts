@@ -1,0 +1,38 @@
+{
+  "name": "Apache License 2.0",
+  "spdxId": "Apache-2.0",
+  "commercialOk": true,
+  "modifyOk": true,
+  "embedOk": true,
+  "attributionRequired": true,
+  "shareAlike": false,
+  "tldr": {
+    "zh-Hant": "寬鬆好用，可自由商用；散布字型檔時記得保留授權聲明即可。",
+    "en": "Permissive and easy — free for commercial use; just keep the license notice when distributing the font files.",
+    "ja": "寛容で扱いやすく商用無料。フォントファイルを配布する際にライセンス表示を保持するだけ。"
+  },
+  "summary": {
+    "zh-Hant": "寬鬆的開源授權，常見於 Google 早期字體（如 Roboto）。可自由商用、修改、嵌入與再散布。",
+    "en": "A permissive open-source license, common in early Google fonts (e.g. Roboto). Free to use commercially, modify, embed and redistribute.",
+    "ja": "寛容なオープンソースライセンスで、初期の Google フォント（Roboto など）でよく使われます。商用利用・改変・埋め込み・再配布が自由です。"
+  },
+  "notes": {
+    "zh-Hant": [
+      "「保留授權聲明」具體怎麼做：把字型附帶的 LICENSE 檔（Apache-2.0 全文）與版權聲明，以及若有的 NOTICE 檔，原封不動一起放進你散布的成品裡——例如放進專案的 licenses 資料夾，或在網站頁尾／App「開源授權」頁列出字體名稱與授權連結；別刪改。只有散布字型檔本身時才需要，排版成品不用。",
+      "無衍生開源義務，你的產品可維持封閉。",
+      "以字體排版產出的內容可自由商用。"
+    ],
+    "en": [
+      "What “keep the license notice” means in practice: ship the font’s LICENSE file (the full Apache-2.0 text) and its copyright line — plus the NOTICE file if one is included — unmodified alongside what you distribute, e.g. in a licenses folder or on an “Open-source licenses” page listing the font name and license link. Don’t alter it. Only needed when distributing the font files themselves, not typeset output.",
+      "No copyleft obligation — your product can stay closed-source.",
+      "Content typeset with the font is free for commercial use."
+    ],
+    "ja": [
+      "「ライセンス表示を保持する」の具体的なやり方：フォントに付属する LICENSE ファイル（Apache-2.0 全文）と著作権表示、そして NOTICE ファイルがあればそれも、改変せず配布物に同梱します——例えばプロジェクトの licenses フォルダに入れる、またはサイトのフッターやアプリの「オープンソースライセンス」ページにフォント名とライセンスへのリンクを記載。フォントファイル自体を配布するときのみ必要で、組版した成果物には不要です。",
+      "コピーレフト義務はなく、あなたの製品はクローズドのままで構いません。",
+      "フォントで組版した内容は自由に商用利用できます。"
+    ]
+  },
+  "url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "order": 2
+}

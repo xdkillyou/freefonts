@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "DM Sans",
+    "en": "DM Sans"
+  },
+  "designer": "Colophon",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400,
+    500,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "DM Sans"
+  },
+  "previewText": "Low-contrast Geometric",
+  "downloadUrl": "https://fonts.google.com/specimen/DM+Sans",
+  "featured": false,
+  "italic": true
+}

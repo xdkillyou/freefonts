@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FontCard from '@/components/FontCard.astro';
+import FontFilter from '@/components/FontFilter.astro';
+import LazyFonts from '@/components/LazyFonts.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { getUI } from '@/i18n/ui';
+import { type Locale, localizedPath } from '@/lib/i18n';
+import { site } from '@/lib/site';
+import type { FontData } from '@/lib/fonts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getUI(locale);
+
+const fonts = await getCollection('fonts');
+const licenses = await getCollection('licenses');
+const licenseName = new Map(licenses.map((l) => [l.id, l.data.name]));
+
+// 精選優先，其次依英文名排序（穩定、與 locale 無關）
+const sorted = [...fonts].sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return a.data.name.en.localeCompare(b.data.name.en);
+});
+
+const categories = [...new Set(fonts.map((f) => f.data.category))] as FontData['category'][];
+const scripts = [...new Set(fonts.flatMap((f) => f.data.scripts))];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: t.site.name,
+    description: site.description,
+    url: new URL(localizedPath('/', locale), site.url).href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    numberOfItems: sorted.length,
+    itemListElement: sorted.map((f, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${f.data.name.zh} ${f.data.name.en}`,
+      url: new URL(localizedPath(`/font/${f.id}`, locale), site.url).href,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: t.site.name,
+    url: new URL(localizedPath('/', locale), site.url).href,
+    inLanguage: locale,
+    publisher: { '@type': 'Organization', name: site.author, url: site.url },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${new URL(localizedPath('/', locale), site.url).href}?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+---
+
+<BaseLayout locale={locale} title={t.home.metaTitle} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="container-page pt-12 pb-8 text-center sm:pt-16">
+    <p class="chip mx-auto bg-amber/10 text-amber">{t.home.badge}</p>
+    <h1 class="mx-auto mt-4 max-w-2xl text-4xl font-black leading-tight text-ink sm:text-5xl">
+      {t.home.titleA}{locale === 'en' ? ' ' : ''}<span class="text-amber">{t.home.titleHi}</span>
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-ink-muted">{t.home.lead}</p>
+  </section>
+
+  <!-- 篩選 -->
+  <section class="container-page mb-6">
+    <FontFilter locale={locale} categories={categories} scripts={scripts} total={sorted.length} />
+  </section>
+
+  <!-- 卡片牆 -->
+  <section class="container-page">
+    <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" data-font-grid role="list">
+      {
+        sorted.map((font) => (
+          <li
+            data-font-item
+            data-category={font.data.category}
+            data-scripts={font.data.scripts.join(',')}
+            data-name={`${font.data.name.zh} ${font.data.name.en}`.toLowerCase()}
+            data-weights={font.data.weights.length}
+            data-featured={font.data.featured ? '1' : '0'}
+          >
+            <FontCard
+              locale={locale}
+              font={font}
+              licenseName={licenseName.get(font.data.license.id) ?? font.data.license.id}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="container-page">
+    <AdSlot />
+  </div>
+
+  <LazyFonts />
+</BaseLayout>

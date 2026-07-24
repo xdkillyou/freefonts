@@ -1,0 +1,38 @@
+{
+  "name": "Creative Commons 姓名標示 4.0（CC BY 4.0）",
+  "spdxId": "CC-BY-4.0",
+  "commercialOk": true,
+  "modifyOk": true,
+  "embedOk": true,
+  "attributionRequired": true,
+  "shareAlike": false,
+  "tldr": {
+    "zh-Hant": "可自由商用與修改，但一定要標示原作者姓名與來源。",
+    "en": "Free to use commercially and modify — but you must credit the original author and source.",
+    "ja": "商用利用・改変は自由。ただし原作者名と出典の表示が必須です。"
+  },
+  "summary": {
+    "zh-Hant": "可自由商用、修改與再散布，但必須標示原作者姓名與來源。",
+    "en": "Free to use commercially, modify and redistribute, but you must credit the original author and source.",
+    "ja": "商用利用・改変・再配布は自由ですが、原作者名と出典の表示が必須です。"
+  },
+  "notes": {
+    "zh-Hant": [
+      "「標示原作者姓名與來源」具體怎麼做：在成品明顯處（網站頁尾、App 的關於頁、影片說明欄、文件版權頁）寫出四樣：字體名稱、作者、授權（CC BY 4.0）、原始來源連結。例如：「字體：Xxx by 某某，CC BY 4.0，來源 https://…」。若你有修改字體，也要註明「已修改」。",
+      "與前述不同，這個署名義務不只散布字型檔時，連你用它做出的商業成品也建議標示。",
+      "CC 授權原非為字體設計，實務上仍以此散布的免費商用字體不少；使用前建議確認作者說明。"
+    ],
+    "en": [
+      "What “credit the author and source” means in practice: in a visible spot (site footer, app About screen, video description, document credits) state four things: the font name, the author, the license (CC BY 4.0) and a link to the original source. For example: “Font: Xxx by Author, CC BY 4.0, source: https://…”. If you modified the font, note that it was changed.",
+      "Unlike the others, this attribution applies not only when distributing the font file but is also recommended on the commercial work you make with it.",
+      "CC licenses weren’t originally designed for fonts, but many free-commercial fonts still use them; check the author’s notes before use."
+    ],
+    "ja": [
+      "「原作者名と出典を表示する」の具体的なやり方：成果物の目立つ場所（サイトのフッター、アプリの About 画面、動画の説明欄、文書のクレジット）に 4 点を記載します：フォント名、作者、ライセンス（CC BY 4.0）、原典へのリンク。例：「フォント：Xxx by 某某、CC BY 4.0、出典 https://…」。フォントを改変した場合は「改変あり」と明記します。",
+      "他とは異なり、この表示義務はフォントファイルの配布時だけでなく、それで作った商用成果物にも表示することが推奨されます。",
+      "CC ライセンスは元々フォント向けではありませんが、実際にこれで配布される商用無料フォントも少なくありません。使用前に作者の説明を確認しましょう。"
+    ]
+  },
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "order": 5
+}
