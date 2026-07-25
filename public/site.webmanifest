@@ -1,7 +1,7 @@
 {
-  "name": "免費商用字體庫 Free Commercial Fonts",
-  "short_name": "字體庫",
-  "description": "精選可免費商用的中英文字體，即時預覽並在示範網站看實際效果。",
+  "name": "Free Commercial Fonts | 免費商用字體庫",
+  "short_name": "Fonts",
+  "description": "Curated free-for-commercial CJK & Latin fonts with live previews.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf8f4",

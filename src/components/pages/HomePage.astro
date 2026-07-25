@@ -34,14 +34,14 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: t.site.name,
-    description: site.description,
+    description: t.home.metaDesc,
     url: new URL(localizedPath('/', locale), site.url).href,
   },
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     numberOfItems: sorted.length,
-    itemListElement: sorted.map((f, i) => ({
+    itemListElement: sorted.slice(0, 12).map((f, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: `${f.data.name.zh} ${f.data.name.en}`,
@@ -67,7 +67,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout locale={locale} title={t.home.metaTitle} jsonLd={jsonLd}>
+<BaseLayout locale={locale} title={t.home.metaTitle} description={t.home.metaDesc} jsonLd={jsonLd}>
   <!-- Hero -->
   <section class="container-page pt-12 pb-8 text-center sm:pt-16">
     <p class="chip mx-auto bg-amber/10 text-amber">{t.home.badge}</p>

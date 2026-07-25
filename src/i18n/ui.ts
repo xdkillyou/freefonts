@@ -23,6 +23,8 @@ export const ui = {
     },
     home: {
       metaTitle: '免費商用中英文字體庫',
+      metaDesc:
+        '精選可免費商用的中英文字體，卡片即時預覽字體樣貌，點進去還能在示範網站中看到各種字級、字重、字距與行高的實際效果。所有字體皆確認為免費商用授權。',
       badge: '100% 免費商用授權',
       titleA: '挑選可安心商用的',
       titleHi: '中英文字體',
@@ -161,6 +163,12 @@ export const ui = {
       tocRelated: '更多文章',
     },
     ads: { label: '廣告' },
+    notFound: {
+      title: '找不到頁面',
+      heading: '找不到這個頁面',
+      lead: '頁面可能已移除或網址有誤。回到字體庫繼續探索免費商用字體吧。',
+      home: '回到字體庫',
+    },
     a11y: {
       skipToContent: '跳到主要內容',
       backToTop: '回到頂端',
@@ -190,6 +198,8 @@ export const ui = {
     },
     home: {
       metaTitle: 'Free-for-commercial CJK & Latin Font Library',
+      metaDesc:
+        'Curated free-for-commercial CJK & Latin fonts. Preview each typeface on cards, then open a demo site to see real sizes, weights, letter-spacing and line-height. Every font is verified free for commercial use.',
       badge: '100% free for commercial use',
       titleA: 'Pick fonts you can safely use',
       titleHi: 'in commercial work',
@@ -329,6 +339,12 @@ export const ui = {
       tocRelated: 'More articles',
     },
     ads: { label: 'Advertisement' },
+    notFound: {
+      title: 'Page not found',
+      heading: 'Page not found',
+      lead: 'This page may have been removed or the URL is incorrect. Head back to the library to keep exploring free commercial fonts.',
+      home: 'Back to library',
+    },
     a11y: {
       skipToContent: 'Skip to content',
       backToTop: 'Back to top',
@@ -358,6 +374,8 @@ export const ui = {
     },
     home: {
       metaTitle: '商用無料の日本語・中国語・欧文フォントライブラリ',
+      metaDesc:
+        '商用無料の日本語・中国語・欧文フォントを厳選。カードで即プレビューし、デモサイトで級数・ウェイト・字間・行間の見え方を確認。掲載フォントはすべて商用利用可として確認済みです。',
       badge: '100% 商用利用可',
       titleA: '安心して商用利用できる',
       titleHi: 'フォントを選ぶ',
@@ -496,6 +514,12 @@ export const ui = {
       tocRelated: 'ほかの記事',
     },
     ads: { label: '広告' },
+    notFound: {
+      title: 'ページが見つかりません',
+      heading: 'ページが見つかりません',
+      lead: 'ページが削除されたか、URL が誤っている可能性があります。フォント一覧に戻って商用フリーフォントを探し続けましょう。',
+      home: 'フォント一覧へ戻る',
+    },
     a11y: {
       skipToContent: 'メインコンテンツへスキップ',
       backToTop: 'トップへ戻る',

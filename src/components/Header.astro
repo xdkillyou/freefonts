@@ -1,4 +1,5 @@
 ---
+import BrandMark from '@/components/BrandMark.astro';
 import { getUI } from '@/i18n/ui';
 import { type Locale, locales, localeName, localizedPath, stripLocale, alternatePath } from '@/lib/i18n';
 
@@ -19,6 +20,11 @@ const links = [
 ];
 const isActive = (b: string) => (b === '/' ? base === '/' : base.startsWith(b));
 
+// 文章詳情頁僅單語存在：語系切換改指向該語系列表，避免 404
+const isArticleDetail = /^\/articles\/[^/]+/.test(base);
+const langHref = (l: Locale) =>
+  isArticleDetail ? localizedPath('/articles', l) : alternatePath(path, l);
+
 // 語系切換：其餘語系連結（點擊時記住選擇）
 const otherLocales = locales.filter((l) => l !== locale);
 ---
@@ -26,8 +32,8 @@ const otherLocales = locales.filter((l) => l !== locale);
 <header class="sticky top-0 z-40 border-b border-line/8 bg-paper/85 backdrop-blur">
   <div class="container-page flex h-14 items-center justify-between gap-3">
     <a href={localizedPath('/', locale)} class="flex items-center gap-2 font-bold text-ink">
-      <span class="i-ph:text-aa-bold text-amber text-xl"></span>
-      <span class="hidden sm:inline">{t.site.name}</span>
+      <BrandMark class="h-9 w-9 shrink-0" />
+      <span class="max-w-[9rem] truncate text-sm sm:max-w-none sm:text-base">{t.site.name}</span>
     </a>
     <nav aria-label="primary" class="flex items-center gap-0.5 text-sm sm:gap-1">
       <!-- 桌機：inline 連結 -->
@@ -94,7 +100,7 @@ const otherLocales = locales.filter((l) => l !== locale);
             otherLocales.map((l) => (
               <li>
                 <a
-                  href={alternatePath(path, l)}
+                  href={langHref(l)}
                   data-lang-choice={l}
                   class="block px-3 py-1.5 text-sm text-ink-soft transition-colors hover:bg-line/5 hover:text-ink"
                 >

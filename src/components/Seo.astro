@@ -18,6 +18,10 @@ interface Props {
   path?: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** If set, only these locales get hreflang (default: all locales). Use for mono-locale content. */
+  hreflangLocales?: Locale[];
+  /** Soft 404 / utility pages that should not be indexed */
+  noindex?: boolean;
 }
 
 const {
@@ -27,33 +31,47 @@ const {
   path = new URL(Astro.request.url).pathname,
   type = 'website',
   jsonLd,
+  hreflangLocales,
+  noindex = false,
 } = Astro.props;
 
 const t = getUI(locale);
 const desc = description ?? site.description;
 const fullTitle = title ? `${title}｜${t.site.name}` : `${t.site.name}｜${t.site.tagline}`;
 
+/** Canonical/hreflang paths match sitemap trailing-slash style. */
+function ensureTrailingSlash(pathname: string): string {
+  if (pathname.endsWith('/')) return pathname;
+  return `${pathname}/`;
+}
+
 const basePath = stripLocale(path);
-const canonical = new URL(localizedPath(basePath, locale), site.url).href;
+const hreflangSet = hreflangLocales ?? locales;
+const canonical = new URL(ensureTrailingSlash(localizedPath(basePath, locale)), site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 
-// hreflang 交互連結（各語系 + x-default 指向預設語系）
+// hreflang 交互連結（指定語系 + x-default）
+const xDefaultLocale = hreflangSet.includes(defaultLocale) ? defaultLocale : locale;
 const alternates: { hreflang: string; href: string }[] = [
-  ...locales.map((l) => ({
+  ...hreflangSet.map((l) => ({
     hreflang: l,
-    href: new URL(localizedPath(basePath, l), site.url).href,
+    href: new URL(ensureTrailingSlash(localizedPath(basePath, l)), site.url).href,
   })),
-  { hreflang: 'x-default', href: new URL(localizedPath(basePath, defaultLocale), site.url).href },
+  {
+    hreflang: 'x-default',
+    href: new URL(ensureTrailingSlash(localizedPath(basePath, xDefaultLocale)), site.url).href,
+  },
 ];
 
-// og:locale:alternate 列出其餘語系
-const altLocales = locales.filter((l) => l !== locale);
+// og:locale:alternate 僅列出 hreflang 集合內的其餘語系
+const altLocales = hreflangSet.filter((l) => l !== locale);
 
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={desc} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <link rel="canonical" href={canonical} />
 
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}

@@ -46,7 +46,14 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout locale={locale} title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+<BaseLayout
+  locale={locale}
+  title={d.title}
+  description={d.description}
+  type="article"
+  jsonLd={jsonLd}
+  hreflangLocales={[locale]}
+>
   <article class="container-page max-w-3xl py-10">
     <!-- 麵包屑 -->
     <nav aria-label="breadcrumb" class="flex items-center gap-1.5 text-sm text-ink-muted">

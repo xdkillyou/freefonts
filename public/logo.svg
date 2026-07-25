@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Aa type mark">
+  <!-- Aa + amber bar only; transparent bg, scaled up -->
+  <text
+    x="64"
+    y="78"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="72"
+    font-weight="700"
+    fill="#1a1a1a"
+    letter-spacing="-2"
+  >Aa</text>
+  <rect x="28" y="92" width="72" height="8" rx="4" fill="#e0a94a"/>
+</svg>

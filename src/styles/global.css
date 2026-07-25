@@ -57,21 +57,33 @@
   border-radius: 3px;
 }
 
-/* 主題切換鈕：淺色顯示月亮（切深色），深色顯示太陽（切淺色） */
-[data-theme-toggle] .icon-sun {
+/* 主題切換鈕：淺色顯示月亮（切深色），深色顯示太陽（切淺色）
+   一律明確指定 display，避免 icon span 在 light 時尺寸塌成 0 而「消失」 */
+[data-theme-toggle] .icon-sun,
+[data-theme-toggle] .icon-moon {
   display: none;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: middle;
 }
+
+/* light（含預設、data-theme=light）：月亮 */
+:root[data-theme='light'] [data-theme-toggle] .icon-moon,
+:root:not([data-theme]) [data-theme-toggle] .icon-moon {
+  display: inline-block;
+}
+
+/* dark：太陽 */
 :root[data-theme='dark'] [data-theme-toggle] .icon-sun {
   display: inline-block;
 }
-:root[data-theme='dark'] [data-theme-toggle] .icon-moon {
-  display: none;
-}
+
+/* 無 data-theme 且系統為深色（JS 未跑時的後備） */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) [data-theme-toggle] .icon-sun {
-    display: inline-block;
-  }
-  :root:not([data-theme='light']) [data-theme-toggle] .icon-moon {
+  :root:not([data-theme]) [data-theme-toggle] .icon-moon {
     display: none;
+  }
+  :root:not([data-theme]) [data-theme-toggle] .icon-sun {
+    display: inline-block;
   }
 }

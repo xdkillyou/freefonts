@@ -16,9 +16,25 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** demo/組合器頁在 head 載入的字體 CSS 網址（preload + 套用） */
   fontCss?: string;
+  /** If set, only these locales get hreflang (default: all locales). Use for mono-locale content. */
+  hreflangLocales?: Locale[];
+  noindex?: boolean;
+  /** 是否顯示 Header / Footer / BackToTop（404 等自管 chrome 時可關） */
+  chrome?: boolean;
 }
 
-const { locale, title, description, path, type, jsonLd, fontCss } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  path,
+  type,
+  jsonLd,
+  fontCss,
+  hreflangLocales,
+  noindex,
+  chrome = true,
+} = Astro.props;
 const currentPath = path ?? new URL(Astro.request.url).pathname;
 const t = getUI(locale);
 ---
@@ -34,40 +50,69 @@ const t = getUI(locale);
     <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16161a" media="(prefers-color-scheme: dark)" />
 
-    <!-- 先設定主題，避免深/淺色切換閃爍（FOUC） -->
+    <!-- 主題：手動偏好 > 瀏覽器 prefers-color-scheme > 預設 light（抓不到時） -->
     <script is:inline>
       (function () {
+        var theme = 'light';
         try {
-          var t = localStorage.getItem('theme');
-          if (t !== 'dark' && t !== 'light') {
-            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var stored = localStorage.getItem('theme');
+          if (stored === 'dark' || stored === 'light') {
+            theme = stored;
+          } else if (typeof matchMedia === 'function') {
+            try {
+              theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            } catch (e) {
+              theme = 'light';
+            }
           }
-          document.documentElement.dataset.theme = t;
-        } catch (e) {}
+        } catch (e) {
+          theme = 'light';
+        }
+        document.documentElement.dataset.theme = theme;
       })();
     </script>
 
-    <!-- 依瀏覽器語系自動導向（預設英文）：僅在英文根路徑、每 session 一次、尊重手動選擇 -->
+    <!-- 語系導向：僅 `/`。手動偏好 > 瀏覽器語系 > 預設 en（抓不到時）；深層 EN 路徑不劫持 -->
     <script is:inline>
       (function () {
         try {
           var p = location.pathname;
-          // 已在 zh-Hant / ja 前綴則不處理
           if (p === '/zh-Hant' || p.indexOf('/zh-Hant/') === 0 || p === '/ja' || p.indexOf('/ja/') === 0)
             return;
-          var chosen = localStorage.getItem('lang');
-          var target;
+          if (p !== '/') return;
+
+          var target = 'en';
+          var chosen = null;
+          try {
+            chosen = localStorage.getItem('lang');
+          } catch (e) {}
+
           if (chosen === 'en' || chosen === 'zh-Hant' || chosen === 'ja') {
-            target = chosen; // 尊重手動選擇
+            target = chosen;
           } else {
-            if (sessionStorage.getItem('langRedirected')) return; // 每 session 只自動導向一次
-            var nav = (navigator.language || 'en').toLowerCase();
-            target = nav.indexOf('zh') === 0 ? 'zh-Hant' : nav.indexOf('ja') === 0 ? 'ja' : 'en';
+            try {
+              if (sessionStorage.getItem('langRedirected')) return;
+            } catch (e) {}
+            var nav = '';
+            try {
+              nav = (
+                navigator.language ||
+                (navigator.languages && navigator.languages[0]) ||
+                ''
+              ).toLowerCase();
+            } catch (e) {
+              nav = '';
+            }
+            if (nav.indexOf('zh') === 0) target = 'zh-Hant';
+            else if (nav.indexOf('ja') === 0) target = 'ja';
+            else target = 'en'; // 抓不到或非 zh/ja → 英文
           }
-          sessionStorage.setItem('langRedirected', '1');
+
           if (target !== 'en') {
-            var rest = p === '/' ? '/' : p;
-            location.replace('/' + target + rest + location.search + location.hash);
+            try {
+              sessionStorage.setItem('langRedirected', '1');
+            } catch (e) {}
+            location.replace('/' + target + '/' + location.search + location.hash);
           }
         } catch (e) {}
       })();
@@ -88,20 +133,26 @@ const t = getUI(locale);
       path={currentPath}
       type={type}
       jsonLd={jsonLd}
+      hreflangLocales={hreflangLocales}
+      noindex={noindex}
     />
   </head>
   <body class="min-h-screen bg-paper font-sans text-ink antialiased">
-    <a
-      href="#main"
-      class="sr-only rounded-lg bg-amber px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50"
-    >
-      {t.a11y.skipToContent}
-    </a>
-    <Header locale={locale} path={currentPath} />
+    {
+      chrome && (
+        <a
+          href="#main"
+          class="sr-only rounded-lg bg-amber px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50"
+        >
+          {t.a11y.skipToContent}
+        </a>
+      )
+    }
+    {chrome && <Header locale={locale} path={currentPath} />}
     <main id="main" tabindex="-1" class="outline-none">
       <slot />
     </main>
-    <Footer locale={locale} />
-    <BackToTop label={t.a11y.backToTop} />
+    {chrome && <Footer locale={locale} />}
+    {chrome && <BackToTop label={t.a11y.backToTop} />}
   </body>
 </html>
