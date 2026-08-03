@@ -164,5 +164,15 @@ const t = getUI(locale);
     </main>
     {chrome && <Footer locale={locale} />}
     {chrome && <BackToTop label={t.a11y.backToTop} />}
+
+    {/*
+      Vercel Web Analytics。腳本與回報端點都在同源 /_vercel/insights/*，
+      故 CSP 的 script-src 'self' 與 connect-src 'self' 已涵蓋，不需放寬。
+      本站是 MPA（每次導覽都是完整換頁），腳本內建的自動追蹤即足夠，
+      不必引入 @vercel/analytics 套件（那主要是為 SPA 的路由變更追蹤而設）。
+      需在 Vercel 專案的 Analytics 分頁啟用後才會有資料；未啟用時此路徑 404，
+      不影響頁面。本機開發不存在此路徑，同樣無害。
+    */}
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>

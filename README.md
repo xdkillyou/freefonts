@@ -157,6 +157,14 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 
 再開首頁抽驗一張 **emfont 字體卡**（台北黑體、得意黑），確認有套用字型而非掉回 fallback。
 
+### Web Analytics
+
+`BaseLayout.astro` body 尾端有一行 `<script defer src="/_vercel/insights/script.js">`，需在 **Vercel 專案的 Analytics 分頁按啟用**才會開始收資料（未啟用時該路徑 404，不影響頁面；本機開發同樣無害）。
+
+刻意用原生 script tag 而非 `@vercel/analytics` 套件：本站是 MPA（每次導覽都完整換頁），腳本內建的自動追蹤已足夠，而套件主要是為 SPA 的路由變更追蹤而設，會多 2.1 KB gzip 的 JS 與一個相依套件。目前這個作法**不增加任何 bundle 體積**。
+
+腳本與回報端點都在同源 `/_vercel/insights/*`，所以 CSP 的 `script-src 'self'` 與 `connect-src 'self'` 已涵蓋，**不需要放寬**。Vercel Web Analytics 是 cookieless 的，不需要 cookie 同意橫幅。
+
 ### 待填設定（`src/lib/site.ts`）
 
 | 欄位 | 留空時的行為 |
