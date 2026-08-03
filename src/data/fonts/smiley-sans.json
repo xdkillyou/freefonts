@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "得意黑",
+    "en": "Smiley Sans"
+  },
+  "designer": "atelier anchor",
+  "category": "display",
+  "scripts": [
+    "zh-Hans",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "cdn",
+    "family": "SmileySans",
+    "cssUrl": "https://font.emtech.cc/css/SmileySans"
+  },
+  "previewText": "得意黑 Smiley 2026",
+  "downloadUrl": "https://github.com/atelier-anchor/smiley-sans",
+  "featured": false,
+  "italic": false
+}

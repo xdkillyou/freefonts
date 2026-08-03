@@ -18,22 +18,7 @@ export default defineConfig({
   ],
   transformers: [transformerDirectives(), transformerVariantGroup()],
   // 資料驅動（來自 content.ts）的圖示 class 需 safelist，UnoCSS 才會產生
-  safelist: [
-    'i-ph:cards',
-    'i-ph:browser',
-    'i-ph:stack',
-    'i-ph:seal-check',
-    'i-ph:text-italic',
-    'i-ph:sun-bold',
-    'i-ph:moon-bold',
-    'i-ph:globe-hemisphere-west',
-    'i-ph:caret-down',
-    'i-ph:caret-right',
-    'i-ph:article',
-    'i-ph:calendar-blank',
-    'i-ph:arrow-square-out',
-    'i-ph:list',
-  ],
+  safelist: ['i-ph:cards', 'i-ph:browser', 'i-ph:stack', 'i-ph:seal-check'],
   theme: {
     colors: {
       // 品牌色以 CSS 變數表示，供淺/深色主題切換（值定義於 src/styles/global.css）
@@ -45,7 +30,11 @@ export default defineConfig({
       amber: {
         DEFAULT: 'rgb(var(--amber) / <alpha-value>)',
         soft: 'rgb(var(--amber-soft) / <alpha-value>)',
+        // 紙面上的 amber 文字（小字亦達 AA）
+        text: 'rgb(var(--amber-text) / <alpha-value>)',
       },
+      // amber 底色上的前景色（淺色為白、深色為近黑）
+      'on-amber': 'rgb(var(--on-amber) / <alpha-value>)',
       paper: {
         DEFAULT: 'rgb(var(--paper) / <alpha-value>)',
         soft: 'rgb(var(--paper-soft) / <alpha-value>)',
@@ -72,8 +61,11 @@ export default defineConfig({
     'container-page': 'max-w-6xl mx-auto px-4 sm:px-6',
     'chip': 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium',
     'btn': 'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-colors',
-    'btn-primary': 'btn bg-amber text-white hover:bg-amber-soft',
+    'btn-primary': 'btn bg-amber text-on-amber hover:bg-amber-soft',
     'btn-ghost': 'btn border border-line/15 text-ink-soft hover:bg-line/5',
+    // 「我有興趣」星星鈕：兩個 icon 都輸出，由 aria-pressed 決定顯示哪一個（見 global.css）
+    'fav-btn':
+      'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg text-ink-muted transition-colors hover:bg-line/10 hover:text-amber-text',
     // 主題感知的程式碼區塊：深底＋淺色描邊，深/淺色皆清楚（值見 global.css）
     'code-block': 'overflow-x-auto rounded-lg border border-line/15 bg-[rgb(var(--code-bg))] p-4 text-sm text-[rgb(var(--code-fg))]',
   },

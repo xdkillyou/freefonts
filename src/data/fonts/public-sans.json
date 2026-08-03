@@ -1,0 +1,33 @@
+{
+  "name": {
+    "zh": "Public Sans",
+    "en": "Public Sans"
+  },
+  "designer": "USWDS / Dan Williams",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number",
+    "symbol"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    900
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Public Sans"
+  },
+  "previewText": "Neutral Public Interest",
+  "downloadUrl": "https://fonts.google.com/specimen/Public+Sans",
+  "featured": false,
+  "italic": true
+}

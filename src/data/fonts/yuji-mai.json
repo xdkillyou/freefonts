@@ -1,0 +1,28 @@
+{
+  "name": {
+    "zh": "佑字 舞",
+    "en": "Yuji Mai"
+  },
+  "designer": "Kinuta Font Factory",
+  "category": "handwriting",
+  "scripts": [
+    "ja",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Yuji Mai"
+  },
+  "previewText": "舞うような 走り書き",
+  "downloadUrl": "https://fonts.google.com/specimen/Yuji+Mai",
+  "featured": false,
+  "italic": false
+}

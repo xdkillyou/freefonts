@@ -1,4 +1,4 @@
-// 用戶端字型載入工具：注入字型 CSS <link>，以網址去重，且不阻塞渲染。
+// 用戶端字體載入工具：注入字體 CSS <link>，以網址去重，且不阻塞渲染。
 // 供 LazyFonts（卡片）與字體組合器共用。
 const loaded = new Set<string>();
 

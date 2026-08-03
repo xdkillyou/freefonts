@@ -2,9 +2,10 @@
 import { defineConfig } from 'astro/config';
 import UnoCSS from 'unocss/astro';
 import sitemap from '@astrojs/sitemap';
+import { site } from './src/lib/site.ts';
 
-// 站台正式網址（部署到 Vercel 後可改成自訂網域）
-const SITE = 'https://font-web.vercel.app';
+// 站台正式網址的唯一來源為 src/lib/site.ts（robots.txt 與 canonical 也讀同一份）
+const SITE = site.url;
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,6 +21,8 @@ export default defineConfig({
   integrations: [
     UnoCSS({ injectReset: true }),
     sitemap({
+      // 「我有興趣」是 noindex 的個人化頁面，不該進 sitemap（否則與 noindex 自相矛盾）
+      filter: (page) => !page.includes('/favorites'),
       i18n: {
         defaultLocale: 'en',
         locales: {

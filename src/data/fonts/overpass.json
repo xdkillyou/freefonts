@@ -1,0 +1,33 @@
+{
+  "name": {
+    "zh": "Overpass",
+    "en": "Overpass"
+  },
+  "designer": "Delve Withrington / Thomas Jockin",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number",
+    "symbol"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    900
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Overpass"
+  },
+  "previewText": "Highway Signage Sans",
+  "downloadUrl": "https://fonts.google.com/specimen/Overpass",
+  "featured": false,
+  "italic": true
+}

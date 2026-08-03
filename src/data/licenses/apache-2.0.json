@@ -7,7 +7,7 @@
   "attributionRequired": true,
   "shareAlike": false,
   "tldr": {
-    "zh-Hant": "寬鬆好用，可自由商用；散布字型檔時記得保留授權聲明即可。",
+    "zh-Hant": "寬鬆好用，可自由商用；散布字體檔時記得保留授權聲明即可。",
     "en": "Permissive and easy — free for commercial use; just keep the license notice when distributing the font files.",
     "ja": "寛容で扱いやすく商用無料。フォントファイルを配布する際にライセンス表示を保持するだけ。"
   },
@@ -18,7 +18,7 @@
   },
   "notes": {
     "zh-Hant": [
-      "「保留授權聲明」具體怎麼做：把字型附帶的 LICENSE 檔（Apache-2.0 全文）與版權聲明，以及若有的 NOTICE 檔，原封不動一起放進你散布的成品裡——例如放進專案的 licenses 資料夾，或在網站頁尾／App「開源授權」頁列出字體名稱與授權連結；別刪改。只有散布字型檔本身時才需要，排版成品不用。",
+      "「保留授權聲明」具體怎麼做：把字體附帶的 LICENSE 檔（Apache-2.0 全文）與版權聲明，以及若有的 NOTICE 檔，原封不動一起放進你散布的成品裡——例如放進專案的 licenses 資料夾，或在網站頁尾／App「開源授權」頁列出字體名稱與授權連結；別刪改。只有散布字體檔本身時才需要，排版成品不用。",
       "無衍生開源義務，你的產品可維持封閉。",
       "以字體排版產出的內容可自由商用。"
     ],

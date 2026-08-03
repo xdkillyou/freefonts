@@ -1,0 +1,28 @@
+{
+  "name": {
+    "zh": "佑字 肅",
+    "en": "Yuji Syuku"
+  },
+  "designer": "Kinuta Font Factory",
+  "category": "handwriting",
+  "scripts": [
+    "ja",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Yuji Syuku"
+  },
+  "previewText": "端正な 楷書の趣",
+  "downloadUrl": "https://fonts.google.com/specimen/Yuji+Syuku",
+  "featured": false,
+  "italic": false
+}

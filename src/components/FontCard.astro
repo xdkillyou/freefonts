@@ -19,19 +19,30 @@ const href = previewCssUrl(d);
 const family = fontFamilyStack(d);
 const weight = pickPreviewWeight(d.weights);
 const name = locale === 'zh-Hant' ? d.name.zh : d.name.en;
-const subName = locale === 'zh-Hant' ? d.name.en : d.name.zh;
+// 英/日語系只在中文名確實不同時才顯示為副標，避免出現「Roboto / Roboto」這種重複
+const subName =
+  locale === 'zh-Hant' ? d.name.en : d.name.zh === d.name.en ? undefined : d.name.zh;
 ---
 
 <article
-  class="group flex flex-col overflow-hidden rounded-2xl border border-line/12 bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+  class="group relative flex flex-col overflow-hidden rounded-2xl border border-line/12 bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
   style="content-visibility:auto;contain-intrinsic-size:auto 300px"
 >
-  <a
-    href={localizedPath(`/font/${font.id}`, locale)}
-    class="flex flex-1 flex-col"
-    aria-label={`${name} — ${t.card.viewDemo}`}
+  {/* 「我有興趣」：需 z-10 疊在 stretched link 的 ::after 之上才點得到 */}
+  <button
+    type="button"
+    class="fav-btn absolute right-1.5 top-1.5 z-10 bg-surface/70 backdrop-blur-sm"
+    data-fav={font.id}
+    aria-pressed="false"
+    aria-label={t.fav.add}
+    title={t.fav.add}
   >
-    <!-- 上半部：字體預覽（字型 lazy load，未載入時以 fallback 呈現） -->
+    <span class="icon-star i-ph:star" aria-hidden="true"></span>
+    <span class="icon-star-fill i-ph:star-fill" aria-hidden="true"></span>
+  </button>
+
+  <div class="flex flex-1 flex-col">
+    <!-- 上半部：字體預覽（字體 lazy load，未載入時以 fallback 呈現） -->
     <div
       class="font-preview flex min-h-40 items-center justify-center bg-paper-soft px-5 py-6 text-center text-3xl leading-tight text-ink"
       data-font-href={href}
@@ -50,8 +61,17 @@ const subName = locale === 'zh-Hant' ? d.name.en : d.name.zh;
     <div class="flex flex-1 flex-col gap-3.5 border-t border-line/8 p-4">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0 space-y-1">
-          <h3 class="font-bold leading-tight text-ink">{name}</h3>
-          <p class="text-xs leading-tight text-ink-muted">{subName}</p>
+          <h3 class="font-bold leading-tight text-ink">
+            {/* 覆蓋整張卡的 stretched link：卡片可點，但只有這一個可聚焦連結 */}
+            <a
+              href={localizedPath(`/font/${font.id}`, locale)}
+              class="rounded after:absolute after:inset-0 after:content-['']"
+              aria-label={`${name} — ${t.card.viewDemo}`}
+            >
+              {name}
+            </a>
+          </h3>
+          {subName && <p class="text-xs leading-tight text-ink-muted">{subName}</p>}
           {d.designer && <p class="text-xs leading-tight text-ink-muted/75">{d.designer}</p>}
         </div>
         <span class="chip bg-line/5 text-ink-muted shrink-0">{t.categories[d.category]}</span>
@@ -63,7 +83,7 @@ const subName = locale === 'zh-Hant' ? d.name.en : d.name.zh;
         ))}
       </div>
 
-      <div class="mt-auto flex items-center justify-between gap-2 border-t border-line/8 pt-3">
+      <div class="relative z-10 mt-auto flex items-center justify-between gap-2 border-t border-line/8 pt-3">
         <LicenseBadge locale={locale} licenseId={d.license.id} name={licenseName} />
         <div class="flex shrink-0 items-center gap-2 text-xs text-ink-muted">
           {d.italic && (
@@ -75,5 +95,5 @@ const subName = locale === 'zh-Hant' ? d.name.en : d.name.zh;
         </div>
       </div>
     </div>
-  </a>
+  </div>
 </article>

@@ -10,7 +10,7 @@ const { label } = Astro.props;
   data-back-to-top
   aria-label={label}
   title={label}
-  class="fixed bottom-5 right-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-line/12 bg-surface text-ink shadow-md transition-opacity hover:bg-paper-soft"
+  class="fixed bottom-5 right-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-line/12 bg-surface text-ink shadow-md transition-colors hover:bg-paper-soft"
 >
   <span class="i-ph:arrow-up text-lg"></span>
 </button>
@@ -19,15 +19,33 @@ const { label } = Astro.props;
   function setupBackToTop() {
     const btn = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
     if (!btn) return;
+    let shown: boolean | undefined;
     const toggle = () => {
       const show = window.scrollY > window.innerHeight;
+      if (show === shown) return; // 只在狀態真的改變時才碰 DOM
+      shown = show;
       btn.classList.toggle('hidden', !show);
       btn.classList.toggle('flex', show);
     };
-    window.addEventListener('scroll', toggle, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    // rAF 節流，避免每個 scroll 事件都做一次 classList 運算
+    let scheduled = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+          scheduled = false;
+          toggle();
+        });
+      },
+      { passive: true }
+    );
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    btn.addEventListener('click', () =>
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+    );
     toggle();
   }
   setupBackToTop();
-  document.addEventListener('astro:page-load', setupBackToTop);
 </script>

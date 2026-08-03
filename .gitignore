@@ -13,3 +13,5 @@ npm-debug.log*
 .DS_Store
 # vercel
 .vercel
+# 本機工具設定（個人權限白名單，不進版控）
+.claude/settings.local.json

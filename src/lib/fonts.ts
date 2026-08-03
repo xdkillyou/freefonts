@@ -4,7 +4,7 @@ export type FontEntry = CollectionEntry<'fonts'>;
 export type FontData = FontEntry['data'];
 
 /** 預設中英混合預覽樣句（字體未指定 previewText 時使用） */
-export const DEFAULT_PREVIEW = '字型之美 Typeface 0123';
+export const DEFAULT_PREVIEW = '字體之美 Typeface 0123';
 
 const GF_BASE = 'https://fonts.googleapis.com/css2';
 

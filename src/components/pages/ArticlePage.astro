@@ -14,7 +14,7 @@ const t = getUI(locale);
 const d = entry.data;
 const { Content } = await render(entry);
 
-const intlLocale: Record<Locale, string> = { en: 'en-US', 'zh-Hant': 'zh-Hant', ja: 'ja-JP' };
+const intlLocale: Record<Locale, string> = { en: 'en-US', 'zh-Hant': 'zh-TW', ja: 'ja-JP' };
 const fmtDate = (dt: Date) =>
   new Intl.DateTimeFormat(intlLocale[locale], { year: 'numeric', month: 'long', day: 'numeric' }).format(dt);
 
@@ -33,7 +33,10 @@ const jsonLd = [
     url: selfUrl,
     mainEntityOfPage: selfUrl,
     keywords: d.tags.join(', '),
+    // author 為 Article rich result 的必要欄位
+    author: { '@type': 'Organization', name: site.author, url: site.url },
     publisher: { '@type': 'Organization', name: site.author, url: site.url },
+    image: new URL('/og.png', site.url).href,
   },
   {
     '@context': 'https://schema.org',
@@ -98,7 +101,7 @@ const jsonLd = [
           <span class="i-ph:arrow-square-out mt-0.5 shrink-0 text-amber" />
           <span class="text-ink-soft">
             {t.articles.sourceLabel}：
-            <a href={d.source.url} target="_blank" rel="noopener" class="text-amber hover:underline">
+            <a href={d.source.url} target="_blank" rel="noopener" class="text-amber-text hover:underline">
               {d.source.label}
             </a>
           </span>
@@ -107,7 +110,7 @@ const jsonLd = [
     }
 
     <div class="mt-10">
-      <a href={localizedPath('/articles', locale)} class="inline-flex items-center gap-1.5 text-sm font-medium text-amber hover:underline">
+      <a href={localizedPath('/articles', locale)} class="inline-flex items-center gap-1.5 text-sm font-medium text-amber-text hover:underline">
         <span class="i-ph:arrow-left"></span> {t.articles.backToList}
       </a>
     </div>

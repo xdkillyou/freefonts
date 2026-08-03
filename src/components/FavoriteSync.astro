@@ -1,0 +1,26 @@
+---
+// 「我有興趣」星星鈕的共用行為：以事件委派處理點擊，並在收藏變動時
+// 重刷頁面上所有 [data-fav] 的 aria-pressed。無標記，只有 script（比照 LazyFonts）。
+---
+
+<script>
+  import { read, toggle, subscribe } from '@/lib/favorites';
+
+  function paint(ids: string[]) {
+    const set = new Set(ids);
+    document.querySelectorAll<HTMLButtonElement>('[data-fav]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(set.has(btn.dataset.fav!)));
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-fav]');
+    if (!btn) return;
+    // 卡片整張是 stretched link，按下星星不該連帶導航
+    e.preventDefault();
+    toggle(btn.dataset.fav!);
+  });
+
+  subscribe(paint);
+  paint(read());
+</script>

@@ -13,7 +13,7 @@ interface Service {
   desc: string;
 }
 
-/** About 頁 FAQ（雙語） */
+/** About 頁 FAQ（三語系） */
 export const faqs: Record<Locale, QA[]> = {
   'zh-Hant': [
     {
@@ -22,7 +22,7 @@ export const faqs: Record<Locale, QA[]> = {
     },
     {
       q: '字體檔案存放在哪裡？我要怎麼在自己的網站用？',
-      a: '本站不轉存字型檔，而是透過 Google Fonts 與官方 CDN 載入。你可透過每款字體的「取得字體」連結前往官方來源下載或取得嵌入語法。以 Google Fonts 為例，在網頁加入下列兩段即可：',
+      a: '本站不轉存字體檔，而是透過 Google Fonts 與官方 CDN 載入。你可透過每款字體的「取得字體」連結前往官方來源下載或取得嵌入語法。以 Google Fonts 為例，在網頁加入下列兩段即可：',
       code: '<!-- 放在 <head> -->\n<link rel="stylesheet"\n  href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&display=swap">\n\n/* CSS */\nbody { font-family: "Noto Sans TC", sans-serif; }',
     },
     {
@@ -62,45 +62,45 @@ export const faqs: Record<Locale, QA[]> = {
   ],
 };
 
-/** About 頁介紹段落（雙語，聚焦本站提供的服務與價值） */
+/** About 頁介紹段落（三語系，聚焦本站提供的服務與價值） */
 export const aboutIntro: Record<Locale, string[]> = {
   'zh-Hant': [
     '本站是一個精選「免費商用」中英文字體的字庫。我們只收錄確認可免費用於商業用途的字體，替你把授權這關先把好，讓你不必再一款一款查證是否踩雷。',
-    '除了瀏覽字體，你還能點進任一款字體，在一個真實的示範網站裡看它套用在各種字級、字重、字距與行高下的實際樣子，甚至輸入自己的文字試打——所見即所得，挑字更有把握。',
+    '除了瀏覽字體，你還能點進任一款字體，在一個真實的示範網站裡看它套用在各種字級、字重、字距與行高下的實際樣子，也看得到它用在介面元件、數字與表格時的表現——所見即所得，挑字更有把握。',
   ],
   en: [
     'This is a curated library of CJK and Latin fonts that are free for commercial use. We only list fonts verified as OK for commercial work, so you don’t have to vet each one’s license yourself.',
-    'Beyond browsing, you can open any font inside a real demo site to see it across sizes, weights, letter-spacing and line-height — and even type your own text. What you see is what you get, so you can pick with confidence.',
+    'Beyond browsing, you can open any font inside a real demo site to see it across sizes, weights, letter-spacing and line-height — plus how it holds up in interface elements, numerals and tables. What you see is what you get, so you can pick with confidence.',
   ],
   ja: [
     '本サイトは「商用無料」の日本語・中国語・欧文フォントを厳選したライブラリです。商用利用可と確認できたフォントだけを掲載し、ライセンス確認の手間を肩代わりします。一つずつ地雷を踏まないか調べる必要はありません。',
-    '閲覧だけでなく、任意のフォントを実際のデモサイトで開き、各級数・ウェイト・字間・行間での見え方を確認できます。自分の文字を入力して試すことも可能。見たままが結果なので、安心して選べます。',
+    '閲覧だけでなく、任意のフォントを実際のデモサイトで開き、各文字サイズ・ウェイト・字間・行間での見え方を確認できます。UI パーツや数字・表組みでの見え方まで確認可能。見たままが結果なので、安心して選べます。',
   ],
 };
 
-/** About 頁「本站服務」清單（雙語） */
+/** About 頁「本站服務」清單（三語系） */
 export const aboutServices: Record<Locale, Service[]> = {
   'zh-Hant': [
     { icon: 'i-ph:cards', title: '字體庫即時預覽', desc: '以卡片瀏覽數十款可免費商用的中英字體，捲到哪就即時預覽到哪，還能依分類、字集與關鍵字篩選。' },
-    { icon: 'i-ph:browser', title: '示範網站 Demo', desc: '點進任一字體，在一個假的示範網站看它套用在各種字級、字重、字距與行高下的效果，並可輸入自己的文字試打。' },
+    { icon: 'i-ph:browser', title: '示範網站 Demo', desc: '點進任一字體，在一個假的示範網站看它套用在各種字級、字重、字距與行高下的效果，也看得到介面元件、數字與表格的表現。' },
     { icon: 'i-ph:stack', title: '字體組合器', desc: '把多款字體拼成一組 font-family，看看中英夾雜時排列順序如何影響呈現，並可一鍵複製 CSS。' },
     { icon: 'i-ph:seal-check', title: '授權說明', desc: '一次搞懂 OFL、Apache、CC 等常見授權，附懶人包與常見誤區，讓你安心把字體用在商業專案上。' },
   ],
   en: [
     { icon: 'i-ph:cards', title: 'Live font library', desc: 'Browse dozens of free-for-commercial CJK & Latin fonts as cards with instant previews, filtered by category, script and keyword.' },
-    { icon: 'i-ph:browser', title: 'Demo site preview', desc: 'Open any font inside a mock website to see it across sizes, weights, letter-spacing and line-height — and type your own text.' },
+    { icon: 'i-ph:browser', title: 'Demo site preview', desc: 'Open any font inside a mock website to see it across sizes, weights, letter-spacing and line-height — plus interface elements, numerals and tables.' },
     { icon: 'i-ph:stack', title: 'Font stack playground', desc: 'Compose fonts into one font-family, see how ordering affects mixed CJK/Latin text, and copy the CSS in one click.' },
     { icon: 'i-ph:seal-check', title: 'License guide', desc: 'Understand OFL, Apache, CC and more — with quick summaries and common pitfalls — so you can use fonts commercially with confidence.' },
   ],
   ja: [
     { icon: 'i-ph:cards', title: 'ライブフォント一覧', desc: '数十種の商用無料フォントをカードで閲覧、スクロールに応じて即プレビュー。カテゴリ・文字種・キーワードで絞り込めます。' },
-    { icon: 'i-ph:browser', title: 'デモサイトプレビュー', desc: '任意のフォントを疑似サイトで開き、各級数・ウェイト・字間・行間での見え方を確認。自分の文字も試せます。' },
+    { icon: 'i-ph:browser', title: 'デモサイトプレビュー', desc: '任意のフォントを疑似サイトで開き、各文字サイズ・ウェイト・字間・行間での見え方を確認。UI パーツや数字・表組みも試せます。' },
     { icon: 'i-ph:stack', title: 'フォント組み合わせ', desc: '複数フォントを一つの font-family に組み立て、和欧混植で並び順が与える影響を確認、CSS をワンクリックでコピー。' },
     { icon: 'i-ph:seal-check', title: 'ライセンス解説', desc: 'OFL・Apache・CC などを要点と誤解ポイント付きで一気に理解。商用プロジェクトでも安心して使えます。' },
   ],
 };
 
-/** 授權頁「常見誤區」（雙語） */
+/** 授權頁「常見誤區」（三語系） */
 export const misconceptions: Record<Locale, QA[]> = {
   'zh-Hant': [
     {
@@ -109,11 +109,11 @@ export const misconceptions: Record<Locale, QA[]> = {
     },
     {
       q: '用免費字體排版的成品，可以拿去賣嗎？',
-      a: '可以。OFL、Apache、CC0 等授權限制的是「字型檔本身」的散布，你用字體排出來的海報、商品、網站內容都可自由商用。',
+      a: '可以。OFL、Apache、CC0 等授權限制的是「字體檔本身」的散布，你用字體排出來的海報、商品、網站內容都可自由商用。',
     },
     {
       q: 'OFL 字體可以單獨打包賣嗎？',
-      a: '不行。OFL 明確禁止單獨販售字型檔，但可隨你的產品或文件一起散布，並保留授權聲明。',
+      a: '不行。OFL 明確禁止單獨販售字體檔，但可隨你的產品或文件一起散布，並保留授權聲明。',
     },
     {
       q: 'Google Fonts 上的字體都能商用嗎？',

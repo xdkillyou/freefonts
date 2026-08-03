@@ -20,7 +20,9 @@ const officialSources = {
   'genwan-min-tw': 'https://github.com/ButTaiwan/genwan-font',
   'genyo-gothic-tw': 'https://github.com/ButTaiwan/genyog-font',
   'genyo-min-tw': 'https://github.com/ButTaiwan/genyo-font',
+  'genseki-gothic-tw': 'https://github.com/ButTaiwan/genseki-font',
   iansui: 'https://github.com/ButTaiwan/iansui',
+  'smiley-sans': 'https://github.com/atelier-anchor/smiley-sans',
   'mantou-sans': 'https://github.com/mant0u0/MantouSans',
   'xiaolai-mono': 'https://github.com/lxgw/kose-font',
   'taipei-sans-tc': 'https://sites.google.com/view/jtfoundry/',
@@ -67,9 +69,9 @@ const uiWired =
   /href=\{d\.downloadUrl\}/.test(demoSrc);
 
 const errors = [];
-if (rows.length !== 60) errors.push(`expected 60 fonts, got ${rows.length}`);
+if (rows.length !== 83) errors.push(`expected 83 fonts, got ${rows.length}`);
 if (missing.length) errors.push(`fonts missing downloadUrl: ${missing.map((r) => r.id).join(',')}`);
-if (google.length !== 49) errors.push(`expected 49 Google hosts, got ${google.length}`);
+if (google.length !== 70) errors.push(`expected 70 Google hosts, got ${google.length}`);
 if (emtech.length !== 0) {
   errors.push(
     `expected 0 emtech downloadUrl (user wants no middle hop), got ${emtech.length}: ${emtech

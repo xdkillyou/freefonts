@@ -11,9 +11,16 @@ interface Props {
 }
 const { locale, categories, scripts, total } = Astro.props;
 const t = getUI(locale);
+// 英文需要單複數；中日文無此區別
+const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
 ---
 
-<div class="flex flex-col gap-3" data-font-filter>
+<div
+  class="flex flex-col gap-3"
+  data-font-filter
+  data-count-suffix={t.filter.countSuffix}
+  data-count-suffix-one={countSuffixOne}
+>
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <label class="relative block w-full sm:max-w-xs">
       <span class="sr-only">{t.filter.search}</span>
@@ -23,20 +30,21 @@ const t = getUI(locale);
         data-filter-search
         aria-label={t.filter.search}
         placeholder={t.filter.search}
-        class="w-full rounded-full border border-line/15 bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-amber"
+        class="w-full rounded-full border border-line/15 bg-surface py-2 pl-9 pr-3 text-sm focus:border-amber"
       />
     </label>
     <div class="flex items-center gap-3">
       <label class="flex items-center gap-1.5 text-sm text-ink-muted">
         <span>{t.filter.sortLabel}</span>
-        <select data-filter-sort class="rounded-md border border-line/15 bg-surface px-2 py-1 text-sm text-ink outline-none focus:border-amber">
+        <select data-filter-sort class="rounded-md border border-line/15 bg-surface px-2 py-1 text-sm text-ink focus:border-amber">
           <option value="featured">{t.filter.sortFeatured}</option>
           <option value="name">{t.filter.sortName}</option>
           <option value="weights">{t.filter.sortWeights}</option>
         </select>
       </label>
-      <p class="shrink-0 text-sm text-ink-muted">
-        {t.filter.countPrefix} <span data-filter-count>{total}</span> {t.filter.countSuffix}
+      <p class="shrink-0 text-sm text-ink-muted" aria-live="polite">
+        {t.filter.countPrefix} <span data-filter-count>{total}</span>{' '}
+        <span data-filter-count-suffix>{total === 1 ? countSuffixOne : t.filter.countSuffix}</span>
       </p>
     </div>
   </div>
@@ -51,17 +59,17 @@ const t = getUI(locale);
       aria-label={t.filter.preview}
       placeholder={t.filter.previewPlaceholder}
       autocomplete="off"
-      class="w-full rounded-full border border-line/15 bg-surface py-2 pl-9 pr-3 text-sm outline-none focus:border-amber"
+      class="w-full rounded-full border border-line/15 bg-surface py-2 pl-9 pr-3 text-sm focus:border-amber"
     />
   </label>
 
   <div class="flex flex-col gap-1.5">
-    <span class="text-xs font-semibold text-ink-muted">{t.filter.category}</span>
-    <div class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-      <button type="button" class="filter-chip shrink-0 is-active" data-filter="category" data-value="all">{t.filter.all}</button>
+    <span id="filter-category-label" class="text-xs font-semibold text-ink-muted">{t.filter.category}</span>
+    <div role="group" aria-labelledby="filter-category-label" class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+      <button type="button" class="filter-chip shrink-0 is-active" aria-pressed="true" data-filter="category" data-value="all">{t.filter.all}</button>
       {
         categories.map((c) => (
-          <button type="button" class="filter-chip shrink-0" data-filter="category" data-value={c}>
+          <button type="button" class="filter-chip shrink-0" aria-pressed="false" data-filter="category" data-value={c}>
             {t.categories[c]}
           </button>
         ))
@@ -70,12 +78,12 @@ const t = getUI(locale);
   </div>
 
   <div class="flex flex-col gap-1.5">
-    <span class="text-xs font-semibold text-ink-muted">{t.filter.script}</span>
-    <div class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-      <button type="button" class="filter-chip shrink-0 is-active" data-filter="script" data-value="all">{t.filter.all}</button>
+    <span id="filter-script-label" class="text-xs font-semibold text-ink-muted">{t.filter.script}</span>
+    <div role="group" aria-labelledby="filter-script-label" class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+      <button type="button" class="filter-chip shrink-0 is-active" aria-pressed="true" data-filter="script" data-value="all">{t.filter.all}</button>
       {
         scripts.map((s) => (
-          <button type="button" class="filter-chip shrink-0" data-filter="script" data-value={s}>
+          <button type="button" class="filter-chip shrink-0" aria-pressed="false" data-filter="script" data-value={s}>
             {t.scripts[s] ?? s}
           </button>
         ))
@@ -88,10 +96,10 @@ const t = getUI(locale);
 
 <style>
   .filter-chip {
-    --uno: 'rounded-full border border-line/15 px-3 py-1 text-sm text-ink-soft transition-colors hover:bg-line/5';
+    --uno: 'rounded-full border border-line/15 px-3.5 py-2 text-sm text-ink-soft transition-colors hover:bg-line/5';
   }
   .filter-chip.is-active {
-    --uno: 'border-amber bg-amber text-white hover:bg-amber';
+    --uno: 'border-amber bg-amber text-on-amber hover:bg-amber';
   }
 </style>
 
@@ -106,6 +114,7 @@ const t = getUI(locale);
     const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-font-item]'));
     items.forEach((el, i) => (el.dataset.order = String(i))); // 原始（推薦）順序
     const countEl = root.querySelector<HTMLElement>('[data-filter-count]');
+    const countSuffixEl = root.querySelector<HTMLElement>('[data-filter-count-suffix]');
     const emptyEl = root.querySelector<HTMLElement>('[data-filter-empty]');
     const searchEl = root.querySelector<HTMLInputElement>('[data-filter-search]');
     const sortEl = root.querySelector<HTMLSelectElement>('[data-filter-sort]');
@@ -113,11 +122,19 @@ const t = getUI(locale);
 
     let previewText = '';
 
+    // 只處理「目前在視窗附近」的卡片，避免一次輸入就對 ~50 張卡發出請求
+    function nearViewport(el: HTMLElement) {
+      const r = el.getBoundingClientRect();
+      return r.bottom > -600 && r.top < window.innerHeight + 600;
+    }
+
     // 依輸入文字更新「目前可見」卡片的預覽（google 卡片重建 &text= 子集）
     function updatePreviews() {
       const text = previewText.trim();
       for (const item of items) {
         if (item.hidden) continue;
+        // 還原不發請求，所以不限視窗範圍；套用自訂文字才需要限制
+        if (text && !nearViewport(item)) continue;
         const el = item.querySelector<HTMLElement>('.font-preview');
         if (!el) continue;
         if (!text) {
@@ -141,16 +158,33 @@ const t = getUI(locale);
     previewEl?.addEventListener('input', () => {
       previewText = previewEl.value;
       clearTimeout(previewTimer);
-      previewTimer = setTimeout(updatePreviews, 250);
+      previewTimer = setTimeout(updatePreviews, 500);
     });
 
-    const state = { category: 'all', script: 'all', q: '', sort: 'featured' };
+    // 捲動時讓新進入視窗的卡片補上自訂文字（injectFontCss 已對 URL 去重）
+    let scrollScheduled = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!previewText.trim() || scrollScheduled) return;
+        scrollScheduled = true;
+        requestAnimationFrame(() => {
+          scrollScheduled = false;
+          updatePreviews();
+        });
+      },
+      { passive: true }
+    );
+
+    // q 保留使用者輸入的原字（顯示用），qLower 供比對用
+    const state = { category: 'all', script: 'all', q: '', qLower: '', sort: 'featured' };
 
     // 從網址還原
     const params = new URLSearchParams(location.search);
     state.category = params.get('category') || 'all';
     state.script = params.get('script') || 'all';
-    state.q = (params.get('q') || '').toLowerCase();
+    state.q = params.get('q') || '';
+    state.qLower = state.q.trim().toLowerCase();
     state.sort = params.get('sort') || 'featured';
 
     function reflectUI() {
@@ -159,7 +193,11 @@ const t = getUI(locale);
       (['category', 'script'] as const).forEach((group) => {
         root!
           .querySelectorAll<HTMLButtonElement>(`.filter-chip[data-filter="${group}"]`)
-          .forEach((b) => b.classList.toggle('is-active', b.dataset.value === state[group]));
+          .forEach((b) => {
+            const on = b.dataset.value === state[group];
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
       });
     }
 
@@ -181,7 +219,10 @@ const t = getUI(locale);
           return Number(b.dataset.weights || 0) - Number(a.dataset.weights || 0);
         return Number(a.dataset.order) - Number(b.dataset.order);
       });
-      arr.forEach((el) => grid!.appendChild(el));
+      // 一次性搬移，避免每張卡各觸發一次 layout
+      const frag = document.createDocumentFragment();
+      arr.forEach((el) => frag.appendChild(el));
+      grid!.appendChild(frag);
     }
 
     function apply() {
@@ -190,12 +231,18 @@ const t = getUI(locale);
         const okCat = state.category === 'all' || (item.dataset.category ?? '') === state.category;
         const okScript =
           state.script === 'all' || (item.dataset.scripts ?? '').split(',').includes(state.script);
-        const okQ = state.q === '' || (item.dataset.name ?? '').includes(state.q);
+        const okQ = state.qLower === '' || (item.dataset.name ?? '').includes(state.qLower);
         const show = okCat && okScript && okQ;
         item.hidden = !show;
         if (show) visible++;
       }
       if (countEl) countEl.textContent = String(visible);
+      if (countSuffixEl) {
+        countSuffixEl.textContent =
+          visible === 1
+            ? root!.dataset.countSuffixOne || ''
+            : root!.dataset.countSuffix || '';
+      }
       if (emptyEl) emptyEl.hidden = visible !== 0;
       syncURL();
       if (previewText.trim()) updatePreviews(); // 篩選後讓新出現的卡片也套用自訂文字
@@ -207,12 +254,16 @@ const t = getUI(locale);
         state[group] = btn.dataset.value!;
         root
           .querySelectorAll<HTMLButtonElement>(`.filter-chip[data-filter="${group}"]`)
-          .forEach((b) => b.classList.toggle('is-active', b === btn));
+          .forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
         apply();
       });
     });
     searchEl?.addEventListener('input', () => {
-      state.q = searchEl.value.trim().toLowerCase();
+      state.q = searchEl.value;
+      state.qLower = searchEl.value.trim().toLowerCase();
       apply();
     });
     sortEl?.addEventListener('change', () => {
@@ -227,5 +278,4 @@ const t = getUI(locale);
   }
 
   setupFilter();
-  document.addEventListener('astro:page-load', setupFilter);
 </script>

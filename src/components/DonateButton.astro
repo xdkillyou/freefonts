@@ -13,16 +13,12 @@ const kofi = site.donate.kofi;
 const href = kofi ? `https://ko-fi.com/${kofi}` : '';
 ---
 
+{/* 未設定 Ko-fi 時完全不渲染，避免把開發期的 disabled 狀態帶上線 */}
 {
-  href ? (
+  href && (
     <a href={href} target="_blank" rel="noopener" class={`btn-primary ${className}`}>
       <span class="i-ph:coffee-fill"></span>
       {t.donate.active}
     </a>
-  ) : (
-    <span class={`btn-ghost cursor-not-allowed opacity-60 ${className}`} title={t.donate.notSet}>
-      <span class="i-ph:coffee"></span>
-      {t.donate.inactive}
-    </span>
   )
 }

@@ -1,0 +1,28 @@
+{
+  "name": {
+    "zh": "Dela 哥德體 One",
+    "en": "Dela Gothic One"
+  },
+  "designer": "artakana",
+  "category": "display",
+  "scripts": [
+    "ja",
+    "latin",
+    "number"
+  ],
+  "weights": [
+    400
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Dela Gothic One"
+  },
+  "previewText": "極太 見出し 0123",
+  "downloadUrl": "https://fonts.google.com/specimen/Dela+Gothic+One",
+  "featured": false,
+  "italic": false
+}

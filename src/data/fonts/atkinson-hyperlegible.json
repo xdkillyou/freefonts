@@ -1,0 +1,29 @@
+{
+  "name": {
+    "zh": "Atkinson Hyperlegible",
+    "en": "Atkinson Hyperlegible"
+  },
+  "designer": "Braille Institute / Applied Design Works",
+  "category": "sans",
+  "scripts": [
+    "latin",
+    "number",
+    "symbol"
+  ],
+  "weights": [
+    400,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Atkinson Hyperlegible"
+  },
+  "previewText": "Legible for everyone I l 1 0 O",
+  "downloadUrl": "https://fonts.google.com/specimen/Atkinson+Hyperlegible",
+  "featured": false,
+  "italic": true
+}

@@ -5,6 +5,7 @@ import DemoSite from '@/components/DemoSite.astro';
 import LicenseBadge from '@/components/LicenseBadge.astro';
 import FontCard from '@/components/FontCard.astro';
 import LazyFonts from '@/components/LazyFonts.astro';
+import FavoriteSync from '@/components/FavoriteSync.astro';
 import { demoCopy, type DemoCopy } from '@/lib/demoCopy';
 import { demoCssUrl, fontFamilyStack, embedSnippet, type FontEntry } from '@/lib/fonts';
 import { getUI } from '@/i18n/ui';
@@ -27,9 +28,13 @@ const family = fontFamilyStack(d);
 const sortedWeights = [...d.weights].sort((a, b) => a - b);
 
 const name = locale === 'zh-Hant' ? d.name.zh : d.name.en;
-const subName = locale === 'zh-Hant' ? d.name.en : d.name.zh;
+// 英/日語系只在中文名確實不同時才顯示為副標，避免出現「Roboto / Roboto」這種重複
+const subName =
+  locale === 'zh-Hant' ? d.name.en : d.name.zh === d.name.en ? undefined : d.name.zh;
+// 結構化資料用的完整名稱（兩名相同時不重複）
+const fullName = d.name.zh === d.name.en ? d.name.en : `${d.name.zh} ${d.name.en}`;
 
-// 預覽樣本語言：只顯示該字型支援的字集，英文為基準
+// 預覽樣本語言：只顯示該字體支援的字集，英文為基準
 type SampleLang = 'zh-Hant' | 'en' | 'ja';
 const hasZh = d.scripts.includes('zh-Hant') || d.scripts.includes('zh-Hans');
 const hasJa = d.scripts.includes('ja');
@@ -37,7 +42,7 @@ const sampleLangs: { key: SampleLang; label: string; copy: DemoCopy }[] = [];
 if (hasJa) sampleLangs.push({ key: 'ja', label: '日本語', copy: demoCopy.ja });
 if (hasZh) sampleLangs.push({ key: 'zh-Hant', label: '繁體中文', copy: demoCopy['zh-Hant'] });
 sampleLangs.push({ key: 'en', label: 'English', copy: demoCopy.en });
-// 依目前語系挑預設樣本（該字型有支援才選，否則退回英文）
+// 依目前語系挑預設樣本（該字體有支援才選，否則退回英文）
 const prefOrder: SampleLang[] =
   locale === 'ja' ? ['ja', 'zh-Hant', 'en'] : locale === 'zh-Hant' ? ['zh-Hant', 'ja', 'en'] : ['en', 'ja', 'zh-Hant'];
 const defaultSample: SampleLang =
@@ -48,7 +53,7 @@ const { html: embedHtml, css: embedCss } = embedSnippet(d);
 // 相關字體（同分類）＋ 上一個/下一個（穩定排序：featured → 英文名）
 const all = await getCollection('fonts');
 const licenses = await getCollection('licenses');
-const licenseName2 = new Map(licenses.map((l) => [l.id, l.data.name]));
+const licenseNames = new Map(licenses.map((l) => [l.id, l.data.name]));
 const ordered = [...all].sort((a, b) => {
   if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
   return a.data.name.en.localeCompare(b.data.name.en);
@@ -61,13 +66,13 @@ const related = ordered.filter((f) => f.id !== font.id && f.data.category === d.
 const homeUrl = new URL(localizedPath('/', locale), site.url).href;
 const selfUrl = new URL(localizedPath(`/font/${font.id}`, locale), site.url).href;
 
-const description = t.demo.metaDesc(d.name.zh, d.name.en, licenseName);
+const description = t.demo.metaDesc(name, licenseName);
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: `${d.name.zh} ${d.name.en}`,
+    name: fullName,
     creator: d.designer ? { '@type': 'Organization', name: d.designer } : undefined,
     license: license?.data.url,
     url: selfUrl,
@@ -106,7 +111,7 @@ const jsonLd = [
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h1 class="text-3xl font-black text-ink">{name}</h1>
-        <p class="text-ink-muted">{subName}{d.designer ? `・${d.designer}` : ''}</p>
+        <p class="text-ink-muted">{[subName, d.designer].filter(Boolean).join('・')}</p>
         <div class="mt-3 flex flex-wrap items-center gap-2">
           <LicenseBadge locale={locale} licenseId={d.license.id} name={licenseName} />
           <span class="chip bg-line/5 text-ink-muted">{t.categories[d.category]}</span>
@@ -114,23 +119,37 @@ const jsonLd = [
         </div>
       </div>
 
-      {
-        d.downloadUrl && (
-          <a href={d.downloadUrl} target="_blank" rel="noopener" class="btn-ghost shrink-0">
-            <span class="i-ph:download-simple"></span> {t.demo.getFont}
-          </a>
-        )
-      }
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          class="fav-btn border border-line/15"
+          data-fav={font.id}
+          aria-pressed="false"
+          aria-label={t.fav.add}
+          title={t.fav.add}
+        >
+          <span class="icon-star i-ph:star" aria-hidden="true"></span>
+          <span class="icon-star-fill i-ph:star-fill" aria-hidden="true"></span>
+        </button>
+        {
+          d.downloadUrl && (
+            <a href={d.downloadUrl} target="_blank" rel="noopener" class="btn-ghost">
+              <span class="i-ph:download-simple"></span> {t.demo.getFont}
+            </a>
+          )
+        }
+      </div>
     </div>
 
-    <!-- 預覽樣本語言切換（只列該字型支援的字集） -->
+    <!-- 預覽樣本語言切換（只列該字體支援的字集） -->
     {
       sampleLangs.length > 1 && (
         <div class="mt-5 flex items-center gap-2">
           <span class="text-xs text-ink-muted">{t.demo.previewLang}</span>
-          <div class="inline-flex rounded-lg border border-line/15 bg-surface p-1" role="tablist" aria-label={t.demo.previewLang}>
+          {/* 用 aria-pressed 的按鈕群組，而非不完整的 tablist（無 tabpanel／方向鍵） */}
+          <div class="inline-flex rounded-lg border border-line/15 bg-surface p-1" role="group" aria-label={t.demo.previewLang}>
             {sampleLangs.map((s) => (
-              <button type="button" class="lang-btn" role="tab" data-lang-btn={s.key} aria-selected={defaultSample === s.key}>
+              <button type="button" class="lang-btn" data-lang-btn={s.key} aria-pressed={defaultSample === s.key}>
                 {s.label}
               </button>
             ))}
@@ -204,7 +223,7 @@ const jsonLd = [
               <FontCard
                 locale={locale}
                 font={f}
-                licenseName={licenseName2.get(f.data.license.id) ?? f.data.license.id}
+                licenseName={licenseNames.get(f.data.license.id) ?? f.data.license.id}
               />
             </li>
           ))}
@@ -234,14 +253,15 @@ const jsonLd = [
   </section>
 
   <LazyFonts />
+  <FavoriteSync />
 </BaseLayout>
 
 <style>
   .lang-btn {
     --uno: 'rounded-md px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors';
   }
-  .lang-btn[aria-selected='true'] {
-    --uno: 'bg-amber text-white';
+  .lang-btn[aria-pressed='true'] {
+    --uno: 'bg-amber text-on-amber';
   }
   .copy-btn {
     --uno: 'inline-flex items-center gap-1 rounded-md border border-line/15 px-2 py-1 text-xs text-ink-soft transition-colors hover:bg-line/5';
@@ -257,15 +277,8 @@ const jsonLd = [
       btns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const lang = btn.dataset.langBtn!;
-          btns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
           panels.forEach((p) => (p.hidden = p.dataset.demoLang !== lang));
-        });
-      });
-      canvas.querySelectorAll<HTMLTextAreaElement>('[data-custom-input]').forEach((input) => {
-        const output = input.parentElement?.querySelector<HTMLElement>('[data-custom-output]');
-        if (!output) return;
-        input.addEventListener('input', () => {
-          output.textContent = input.value || input.placeholder;
         });
       });
     }
@@ -289,5 +302,4 @@ const jsonLd = [
   }
 
   setupDemo();
-  document.addEventListener('astro:page-load', setupDemo);
 </script>

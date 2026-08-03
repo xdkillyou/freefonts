@@ -2,10 +2,11 @@
 import { site } from '@/lib/site';
 
 interface Props {
-  slot?: string;
+  /** AdSense 版位 id。不可命名為 `slot` —— 那是 Astro 保留屬性，不會傳進元件 */
+  adSlot?: string;
   class?: string;
 }
-const { slot = '', class: className = '' } = Astro.props;
+const { adSlot = '', class: className = '' } = Astro.props;
 const client = site.ads.adsenseClient;
 // 未設定 AdSense client 時完全不渲染，開發期與 CWV 不受影響
 const enabled = Boolean(client);
@@ -13,12 +14,12 @@ const enabled = Boolean(client);
 
 {
   enabled && (
-    <div class={`ad-slot my-8 flex min-h-[90px] items-center justify-center ${className}`} data-ad-slot={slot}>
+    <div class={`ad-slot my-8 flex min-h-[90px] items-center justify-center ${className}`} data-ad-slot={adSlot}>
       <ins
         class="adsbygoogle block w-full"
         style="display:block"
         data-ad-client={client}
-        data-ad-slot={slot}
+        data-ad-slot={adSlot}
         data-ad-format="auto"
         data-full-width-responsive="true"
       />

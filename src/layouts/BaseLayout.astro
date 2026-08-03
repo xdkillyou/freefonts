@@ -123,8 +123,18 @@ const t = getUI(locale);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
 
+    {/*
+      demo/組合器頁的字體 CSS 常是完整 CJK 家族，直接用 <link rel=stylesheet>
+      會讓第三方來源阻塞首次繪製。改以 media=print → onload 切回 all，
+      維持非阻塞（與 src/lib/loadFont.ts 的手法一致）。
+    */}
     {fontCss && <link rel="preload" as="style" href={fontCss} />}
-    {fontCss && <link rel="stylesheet" href={fontCss} />}
+    {
+      fontCss && (
+        <link rel="stylesheet" href={fontCss} media="print" onload="this.media='all'" />
+      )
+    }
+    {fontCss && <noscript><link rel="stylesheet" href={fontCss} /></noscript>}
 
     <Seo
       locale={locale}
@@ -142,7 +152,7 @@ const t = getUI(locale);
       chrome && (
         <a
           href="#main"
-          class="sr-only rounded-lg bg-amber px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50"
+          class="sr-only rounded-lg bg-amber px-4 py-2 text-on-amber focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50"
         >
           {t.a11y.skipToContent}
         </a>

@@ -1,0 +1,32 @@
+{
+  "name": {
+    "zh": "Source Code Pro",
+    "en": "Source Code Pro"
+  },
+  "designer": "Paul D. Hunt",
+  "category": "mono",
+  "scripts": [
+    "latin",
+    "number",
+    "symbol"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Source Code Pro"
+  },
+  "previewText": "const src = code[0];",
+  "downloadUrl": "https://fonts.google.com/specimen/Source+Code+Pro",
+  "featured": false,
+  "italic": true
+}

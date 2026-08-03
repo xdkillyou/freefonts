@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import FontCard from '@/components/FontCard.astro';
 import FontFilter from '@/components/FontFilter.astro';
 import LazyFonts from '@/components/LazyFonts.astro';
+import FavoriteSync from '@/components/FavoriteSync.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import { getUI } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
@@ -29,6 +30,9 @@ const sorted = [...fonts].sort((a, b) => {
 const categories = [...new Set(fonts.map((f) => f.data.category))] as FontData['category'][];
 const scripts = [...new Set(fonts.flatMap((f) => f.data.scripts))];
 
+// ItemList 只列前 12 筆，numberOfItems 必須與實際列出的數量一致
+const listed = sorted.slice(0, 12);
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -40,11 +44,15 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    numberOfItems: sorted.length,
-    itemListElement: sorted.slice(0, 12).map((f, i) => ({
+    numberOfItems: listed.length,
+    itemListElement: listed.map((f, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: `${f.data.name.zh} ${f.data.name.en}`,
+      // 兩個名稱相同時不重複（避免產生 "Roboto Roboto"）
+      name:
+        f.data.name.zh === f.data.name.en
+          ? f.data.name.en
+          : `${f.data.name.zh} ${f.data.name.en}`,
       url: new URL(localizedPath(`/font/${f.id}`, locale), site.url).href,
     })),
   },
@@ -70,7 +78,7 @@ const jsonLd = [
 <BaseLayout locale={locale} title={t.home.metaTitle} description={t.home.metaDesc} jsonLd={jsonLd}>
   <!-- Hero -->
   <section class="container-page pt-12 pb-8 text-center sm:pt-16">
-    <p class="chip mx-auto bg-amber/10 text-amber">{t.home.badge}</p>
+    <p class="chip mx-auto bg-amber/10 text-amber-text">{t.home.badge}</p>
     <h1 class="mx-auto mt-4 max-w-2xl text-4xl font-black leading-tight text-ink sm:text-5xl">
       {t.home.titleA}{locale === 'en' ? ' ' : ''}<span class="text-amber">{t.home.titleHi}</span>
     </h1>
@@ -83,7 +91,9 @@ const jsonLd = [
   </section>
 
   <!-- 卡片牆 -->
-  <section class="container-page">
+  <section class="container-page" aria-labelledby="font-grid-heading">
+    {/* 卡片為 h3，這裡補上 h2 讓標題層級不跳級（視覺上不需要，故僅供輔助技術） */}
+    <h2 id="font-grid-heading" class="sr-only">{t.home.gridHeading}</h2>
     <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" data-font-grid role="list">
       {
         sorted.map((font) => (
@@ -93,7 +103,6 @@ const jsonLd = [
             data-scripts={font.data.scripts.join(',')}
             data-name={`${font.data.name.zh} ${font.data.name.en}`.toLowerCase()}
             data-weights={font.data.weights.length}
-            data-featured={font.data.featured ? '1' : '0'}
           >
             <FontCard
               locale={locale}
@@ -111,4 +120,5 @@ const jsonLd = [
   </div>
 
   <LazyFonts />
+  <FavoriteSync />
 </BaseLayout>

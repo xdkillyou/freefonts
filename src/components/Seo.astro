@@ -1,6 +1,7 @@
 ---
 import { site } from '@/lib/site';
 import { getUI } from '@/i18n/ui';
+import { jsonScript } from '@/lib/html';
 import {
   type Locale,
   locales,
@@ -36,7 +37,8 @@ const {
 } = Astro.props;
 
 const t = getUI(locale);
-const desc = description ?? site.description;
+// fallback 需跟著語系走，否則英/日頁會拿到中文的站台描述
+const desc = description ?? t.site.tagline;
 const fullTitle = title ? `${title}｜${t.site.name}` : `${t.site.name}｜${t.site.tagline}`;
 
 /** Canonical/hreflang paths match sitemap trailing-slash style. */
@@ -50,18 +52,18 @@ const hreflangSet = hreflangLocales ?? locales;
 const canonical = new URL(ensureTrailingSlash(localizedPath(basePath, locale)), site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 
-// hreflang 交互連結（指定語系 + x-default）
-const xDefaultLocale = hreflangSet.includes(defaultLocale) ? defaultLocale : locale;
-const alternates: { hreflang: string; href: string }[] = [
-  ...hreflangSet.map((l) => ({
-    hreflang: l,
-    href: new URL(ensureTrailingSlash(localizedPath(basePath, l)), site.url).href,
-  })),
-  {
+// hreflang 交互連結。x-default 只在該頁確實有預設語系版本時才發出——
+// 單一語系內容（如日文文章）若指向自己，等於宣告它是全球後備，並不正確。
+const alternates: { hreflang: string; href: string }[] = hreflangSet.map((l) => ({
+  hreflang: l,
+  href: new URL(ensureTrailingSlash(localizedPath(basePath, l)), site.url).href,
+}));
+if (hreflangSet.includes(defaultLocale)) {
+  alternates.push({
     hreflang: 'x-default',
-    href: new URL(ensureTrailingSlash(localizedPath(basePath, xDefaultLocale)), site.url).href,
-  },
-];
+    href: new URL(ensureTrailingSlash(localizedPath(basePath, defaultLocale)), site.url).href,
+  });
+}
 
 // og:locale:alternate 僅列出 hreflang 集合內的其餘語系
 const altLocales = hreflangSet.filter((l) => l !== locale);
@@ -72,9 +74,13 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <title>{fullTitle}</title>
 <meta name="description" content={desc} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
-<link rel="canonical" href={canonical} />
 
-{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+{/* noindex 頁（404 等）不宣告 canonical / hreflang，避免與 noindex 互相矛盾 */}
+{!noindex && <link rel="canonical" href={canonical} />}
+{
+  !noindex &&
+    alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)
+}
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={t.site.name} />
@@ -93,4 +99,4 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:image:alt" content={t.site.name} />
 
-{jsonLdList.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+{jsonLdList.map((data) => <script type="application/ld+json" set:html={jsonScript(data)} />)}

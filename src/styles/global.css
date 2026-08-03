@@ -5,8 +5,13 @@
   --ink: 26 26 26;
   --ink-soft: 61 61 61;
   --ink-muted: 90 90 90;
-  --amber: 200 129 29;
-  --amber-soft: 224 169 74;
+  /* 壓深至 WCAG AA：白字於此底色為 4.60:1 */
+  --amber: 164 104 20;
+  --amber-soft: 200 129 29;
+  /* amber 底色上的前景色（按鈕、啟用中的 chip） */
+  --on-amber: 255 255 255;
+  /* 紙面上的 amber 文字（小字亦需 4.5:1） */
+  --amber-text: 150 95 16;
   --surface: 255 255 255;
   --line: 0 0 0;
   /* 程式碼區塊：淺色時為深塊配淺字 */
@@ -24,6 +29,9 @@
   --ink-muted: 156 154 147;
   --amber: 224 169 74;
   --amber-soft: 236 197 128;
+  /* 深色的 amber 較亮，白字僅 2.1:1 → 改放近黑字（>10:1） */
+  --on-amber: 24 24 27;
+  --amber-text: 224 169 74;
   --surface: 35 35 41;
   --line: 255 255 255;
   /* 程式碼區塊：深色時為最深層，靠淺色描邊浮出 */
@@ -42,11 +50,34 @@
     --ink-muted: 156 154 147;
     --amber: 224 169 74;
     --amber-soft: 236 197 128;
+    /* 深色的 amber 較亮，白字僅 2.1:1 → 改放近黑字（>10:1） */
+    --on-amber: 24 24 27;
+    --amber-text: 224 169 74;
     --surface: 35 35 41;
     --line: 255 255 255;
     --code-bg: 13 13 17;
     --code-fg: 237 237 240;
     color-scheme: dark;
+  }
+}
+
+/* 尊重系統的「減少動態效果」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* 卡片 hover 位移在此偏好下不套用 */
+  .group:hover,
+  a:hover {
+    transform: none !important;
   }
 }
 
@@ -86,4 +117,20 @@
   :root:not([data-theme]) [data-theme-toggle] .icon-sun {
     display: inline-block;
   }
+}
+
+/* 「我有興趣」星星鈕：未選取顯示空心星、選取顯示實心星並轉為 amber。
+   兩個 icon 都在 DOM 裡，明確指定尺寸避免 span 塌成 0（同主題切換鈕的處理）。 */
+.fav-btn .icon-star,
+.fav-btn .icon-star-fill {
+  display: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+.fav-btn[aria-pressed='false'] .icon-star,
+.fav-btn[aria-pressed='true'] .icon-star-fill {
+  display: inline-block;
+}
+.fav-btn[aria-pressed='true'] {
+  color: rgb(var(--amber-text));
 }

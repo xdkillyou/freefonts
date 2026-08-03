@@ -1,0 +1,32 @@
+{
+  "name": {
+    "zh": "Source Serif 4",
+    "en": "Source Serif 4"
+  },
+  "designer": "Frank Grießhammer",
+  "category": "serif",
+  "scripts": [
+    "latin",
+    "number",
+    "symbol"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": {
+    "id": "ofl",
+    "commercialOk": true
+  },
+  "source": {
+    "type": "google",
+    "family": "Source Serif 4"
+  },
+  "previewText": "Long-form Reading Serif",
+  "downloadUrl": "https://fonts.google.com/specimen/Source+Serif+4",
+  "featured": false,
+  "italic": true
+}

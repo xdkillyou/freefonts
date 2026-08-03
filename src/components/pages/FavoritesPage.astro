@@ -1,0 +1,322 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FontCard from '@/components/FontCard.astro';
+import DemoSite from '@/components/DemoSite.astro';
+import LazyFonts from '@/components/LazyFonts.astro';
+import FavoriteSync from '@/components/FavoriteSync.astro';
+import { demoCopy } from '@/lib/demoCopy';
+import { demoCssUrl, fontFamilyStack } from '@/lib/fonts';
+import { jsonScript } from '@/lib/html';
+import { getUI } from '@/i18n/ui';
+import { type Locale, localizedPath } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getUI(locale);
+
+const fonts = await getCollection('fonts');
+const licenses = await getCollection('licenses');
+const licenseName = new Map(licenses.map((l) => [l.id, l.data.name]));
+
+// 與首頁同一套排序，收藏清單的呈現順序才不會在頁面之間跳動
+const sorted = [...fonts].sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return a.data.name.en.localeCompare(b.data.name.en);
+});
+
+// 對比區用的字體資料（手法沿用 MixPage：以 application/json 內嵌給用戶端）
+const fontMeta = sorted.map((f) => ({
+  id: f.id,
+  zh: f.data.name.zh,
+  en: f.data.name.en,
+  stack: fontFamilyStack(f.data),
+  css: demoCssUrl(f.data),
+  weights: [...f.data.weights].sort((a, b) => a - b),
+  scripts: f.data.scripts,
+}));
+
+// 兩欄各含三個語言面板，切換時同步；預設英文（所有字體都有拉丁字符）
+const sampleLangs = [
+  { key: 'ja', label: '日本語', copy: demoCopy.ja },
+  { key: 'zh-Hant', label: '繁體中文', copy: demoCopy['zh-Hant'] },
+  { key: 'en', label: 'English', copy: demoCopy.en },
+] as const;
+const sides = [
+  { key: 'a', label: t.fav.sideA },
+  { key: 'b', label: t.fav.sideB },
+] as const;
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.fav.metaTitle}
+  description={t.fav.metaDesc}
+  path={localizedPath('/favorites', locale)}
+  noindex
+>
+  <section class="container-page py-10">
+    <h1 class="text-4xl font-black text-ink">{t.fav.title}</h1>
+    <p class="mt-3 max-w-2xl text-ink-muted" style="line-height:1.8">{t.fav.lead}</p>
+
+    <!-- 收藏清單 -->
+    <div class="mt-8 flex items-center justify-between gap-3">
+      <h2 class="text-xl font-bold text-ink">
+        {t.fav.listTitle} <span class="text-ink-muted tabular-nums" data-fav-total>0</span>
+      </h2>
+      <button type="button" data-fav-clear hidden class="btn-ghost text-sm">
+        <span class="i-ph:trash"></span> {t.fav.clear}
+      </button>
+    </div>
+
+    <p data-fav-empty class="mt-4 rounded-xl border border-line/12 bg-surface p-6 text-ink-soft">
+      {t.fav.empty}{' '}
+      <a href={localizedPath('/', locale)} class="font-semibold text-amber-text underline">
+        {t.fav.emptyCta}
+      </a>
+    </p>
+
+    {/* 全部卡片都渲染但預設隱藏，由 JS 只顯示收藏的那幾張。
+        隱藏元素不會觸發 LazyFonts 的 IntersectionObserver，未收藏的字體不發任何請求。 */}
+    <ul class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {
+        sorted.map((f) => (
+          <li data-fav-item={f.id} hidden>
+            <FontCard
+              locale={locale}
+              font={f}
+              licenseName={licenseName.get(f.data.license.id) ?? f.data.license.id}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 左右 1:1 對比 -->
+  <section class="container-page pb-14">
+    <h2 class="text-xl font-bold text-ink">{t.fav.compareTitle}</h2>
+    <p class="mt-1 max-w-2xl text-sm text-ink-muted" style="line-height:1.7">{t.fav.compareHint}</p>
+
+    <p data-cmp-need-two class="mt-4 rounded-xl border border-line/12 bg-surface p-6 text-ink-soft">
+      {t.fav.compareNeedTwo}
+    </p>
+
+    <div data-cmp-grid hidden>
+      <!-- 樣本語言（兩欄共用，只列兩款字體都支援的語言） -->
+      <div class="mt-4 flex items-center gap-2">
+        <span class="text-xs text-ink-muted">{t.fav.previewLang}</span>
+        <div class="inline-flex rounded-lg border border-line/15 bg-surface p-1" role="group" aria-label={t.fav.previewLang}>
+          {
+            sampleLangs.map((s) => (
+              <button type="button" class="lang-btn" data-cmp-lang={s.key} aria-pressed={s.key === 'en'}>
+                {s.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* 欄位需 min-w-0：grid 項目預設 min-width:auto，會被示範網站內的寬表格撐破 */}
+      <div class="mt-4 grid gap-4 lg:grid-cols-2">
+        {
+          sides.map((side) => (
+            <div data-cmp-pane={side.key} class="min-w-0">
+              {/* sticky 放在 overflow-hidden 的畫布之外，才不會失效 */}
+              <div class="sticky top-14 z-20 flex items-center gap-2 rounded-t-xl border border-line/15 bg-paper/95 px-3 py-2 backdrop-blur">
+                <label class="sr-only" for={`cmp-${side.key}`}>{side.label}</label>
+                <span class="shrink-0 text-xs font-semibold text-ink-muted">{side.label}</span>
+                <select
+                  id={`cmp-${side.key}`}
+                  data-cmp-select={side.key}
+                  class="min-w-0 flex-1 rounded-md border border-line/15 bg-surface px-2 py-1.5 text-sm text-ink focus:border-amber"
+                ></select>
+              </div>
+              <div class="overflow-hidden rounded-b-xl border border-t-0 border-line/15 bg-surface" data-cmp-canvas>
+                {sampleLangs.map((s) => (
+                  <DemoSite copy={s.copy} lang={s.key} hidden={s.key !== 'en'} />
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" data-fav-fonts set:html={jsonScript(fontMeta)}></script>
+
+  <LazyFonts />
+  <FavoriteSync />
+</BaseLayout>
+
+<style>
+  .lang-btn {
+    --uno: 'rounded-md px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors';
+  }
+  .lang-btn[aria-pressed='true'] {
+    --uno: 'bg-amber text-on-amber';
+  }
+</style>
+
+<script>
+  import { read, clear, subscribe } from '@/lib/favorites';
+  import { injectFontCss } from '@/lib/loadFont';
+  import { esc } from '@/lib/html';
+
+  type SampleLang = 'ja' | 'zh-Hant' | 'en';
+
+  interface FavFont {
+    id: string;
+    zh: string;
+    en: string;
+    stack: string;
+    css: string;
+    weights: number[];
+    scripts: string[];
+  }
+
+  function setupFavorites() {
+    const dataEl = document.querySelector('[data-fav-fonts]');
+    if (!dataEl) return;
+    const fonts: FavFont[] = JSON.parse(dataEl.textContent || '[]');
+    const byId = new Map(fonts.map((f) => [f.id, f]));
+    const isZh = document.documentElement.lang === 'zh-Hant';
+
+    const totalEl = document.querySelector<HTMLElement>('[data-fav-total]')!;
+    const emptyEl = document.querySelector<HTMLElement>('[data-fav-empty]')!;
+    const clearBtn = document.querySelector<HTMLButtonElement>('[data-fav-clear]')!;
+    const needTwo = document.querySelector<HTMLElement>('[data-cmp-need-two]')!;
+    const grid = document.querySelector<HTMLElement>('[data-cmp-grid]')!;
+    const selects: Record<string, HTMLSelectElement> = {
+      a: document.querySelector<HTMLSelectElement>('[data-cmp-select="a"]')!,
+      b: document.querySelector<HTMLSelectElement>('[data-cmp-select="b"]')!,
+    };
+    const panes: Record<string, HTMLElement> = {
+      a: document.querySelector<HTMLElement>('[data-cmp-pane="a"]')!,
+      b: document.querySelector<HTMLElement>('[data-cmp-pane="b"]')!,
+    };
+    const langBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmp-lang]'));
+
+    let lang: SampleLang = 'en';
+
+    // 中英名相同時不重複（避免「Bebas Neue（Bebas Neue）」）；
+    // 分隔用「・」而非括號，因為字體名本身可能已含括號（如「思源黑體（日文）」）
+    const label = (f: FavFont) =>
+      f.zh === f.en ? f.en : isZh ? `${f.zh}・${f.en}` : `${f.en}・${f.zh}`;
+
+    /** 該字體是否支援此樣本語言（en 一律視為支援，所有字體都含拉丁字符） */
+    function supports(f: FavFont, l: SampleLang): boolean {
+      if (l === 'en') return true;
+      if (l === 'ja') return f.scripts.includes('ja');
+      return f.scripts.includes('zh-Hant') || f.scripts.includes('zh-Hans');
+    }
+
+    function applyLang() {
+      langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cmpLang === lang)));
+      document.querySelectorAll<HTMLElement>('[data-cmp-canvas] [data-demo-lang]').forEach((p) => {
+        p.hidden = p.dataset.demoLang !== lang;
+      });
+    }
+
+    /** 只留兩款字體都支援的語言；目前語言若失效則退回英文 */
+    function syncLangOptions(a: FavFont, b: FavFont) {
+      let stillOk = false;
+      for (const btn of langBtns) {
+        const l = btn.dataset.cmpLang as SampleLang;
+        const ok = supports(a, l) && supports(b, l);
+        btn.hidden = !ok;
+        if (ok && l === lang) stillOk = true;
+      }
+      if (!stillOk) lang = 'en';
+      applyLang();
+    }
+
+    function applyPane(key: 'a' | 'b') {
+      const f = byId.get(selects[key].value);
+      if (!f) return;
+      injectFontCss(f.css);
+      const pane = panes[key];
+      const ws = f.weights;
+      const max = Math.max(...ws);
+      const bold = ws.includes(700) ? 700 : max;
+      const h2 = ws.includes(600) ? 600 : ws.includes(500) ? 500 : 400;
+
+      pane.querySelectorAll<HTMLElement>('[data-demo-lang]').forEach((p) => {
+        p.style.fontFamily = f.stack;
+        p.style.setProperty('--w-max', String(max));
+        p.style.setProperty('--w-bold', String(bold));
+        p.style.setProperty('--w-h2', String(h2));
+      });
+
+      // 「所有可用字重」逐款不同，只能在此渲染（對應 DemoSite 未傳 weights 的分支）
+      pane.querySelectorAll<HTMLElement>('[data-demo-weights]').forEach((el) => {
+        const pangram = esc(el.dataset.pangram || '');
+        el.innerHTML = ws
+          .map(
+            (w) =>
+              `<p class="flex items-baseline gap-4"><span class="w-12 shrink-0 text-xs text-ink-muted">${w}</span><span class="text-2xl" style="font-weight:${w}">${pangram}</span></p>`,
+          )
+          .join('');
+      });
+    }
+
+    function renderCompare(ids: string[]) {
+      const favs = ids.map((id) => byId.get(id)).filter(Boolean) as FavFont[];
+      needTwo.hidden = favs.length >= 2;
+      grid.hidden = favs.length < 2;
+      if (favs.length < 2) return;
+
+      for (const key of ['a', 'b'] as const) {
+        const sel = selects[key];
+        const prev = sel.value;
+        sel.innerHTML = favs
+          .map((f) => `<option value="${esc(f.id)}">${esc(label(f))}</option>`)
+          .join('');
+        sel.value = favs.some((f) => f.id === prev) ? prev : (key === 'a' ? favs[0] : favs[1]).id;
+      }
+      applyPane('a');
+      applyPane('b');
+      syncLangOptions(byId.get(selects.a.value)!, byId.get(selects.b.value)!);
+    }
+
+    function renderList(ids: string[]) {
+      const set = new Set(ids);
+      document.querySelectorAll<HTMLElement>('[data-fav-item]').forEach((el) => {
+        el.hidden = !set.has(el.dataset.favItem!);
+      });
+      totalEl.textContent = String(ids.length);
+      emptyEl.hidden = ids.length > 0;
+      clearBtn.hidden = ids.length === 0;
+    }
+
+    function render(ids: string[]) {
+      renderList(ids);
+      renderCompare(ids);
+    }
+
+    for (const key of ['a', 'b'] as const) {
+      selects[key].addEventListener('change', () => {
+        applyPane(key);
+        syncLangOptions(byId.get(selects.a.value)!, byId.get(selects.b.value)!);
+      });
+    }
+
+    langBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.hidden) return; // 兩款字體不都支援時該按鈕已隱藏
+        lang = btn.dataset.cmpLang as SampleLang;
+        applyLang();
+      });
+    });
+
+    clearBtn.addEventListener('click', () => clear());
+
+    subscribe(render);
+    render(read());
+  }
+
+  setupFavorites();
+</script>

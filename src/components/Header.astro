@@ -13,17 +13,13 @@ const t = getUI(locale);
 const base = stripLocale(path);
 const links = [
   { base: '/', label: t.nav.library },
-  { base: '/articles', label: t.nav.articles },
   { base: '/mix', label: t.nav.mixer },
   { base: '/license', label: t.nav.license },
   { base: '/about', label: t.nav.about },
 ];
 const isActive = (b: string) => (b === '/' ? base === '/' : base.startsWith(b));
 
-// 文章詳情頁僅單語存在：語系切換改指向該語系列表，避免 404
-const isArticleDetail = /^\/articles\/[^/]+/.test(base);
-const langHref = (l: Locale) =>
-  isArticleDetail ? localizedPath('/articles', l) : alternatePath(path, l);
+const langHref = (l: Locale) => alternatePath(path, l);
 
 // 語系切換：其餘語系連結（點擊時記住選擇）
 const otherLocales = locales.filter((l) => l !== locale);
@@ -33,7 +29,8 @@ const otherLocales = locales.filter((l) => l !== locale);
   <div class="container-page flex h-14 items-center justify-between gap-3">
     <a href={localizedPath('/', locale)} class="flex items-center gap-2 font-bold text-ink">
       <BrandMark class="h-9 w-9 shrink-0" />
-      <span class="max-w-[9rem] truncate text-sm sm:max-w-none sm:text-base">{t.site.name}</span>
+      {/* 行動版導覽多了「我有興趣」入口，站名需再收窄才不會撐破 header */}
+      <span class="max-w-[6.5rem] truncate text-sm sm:max-w-none sm:text-base">{t.site.name}</span>
     </a>
     <nav aria-label="primary" class="flex items-center gap-0.5 text-sm sm:gap-1">
       <!-- 桌機：inline 連結 -->
@@ -58,7 +55,7 @@ const otherLocales = locales.filter((l) => l !== locale);
       <!-- 行動版：漢堡選單 -->
       <details class="nav-menu relative sm:hidden">
         <summary
-          class="flex cursor-pointer list-none items-center rounded-md border border-line/15 p-1.5 text-ink-muted transition-colors hover:text-ink"
+          class="flex cursor-pointer list-none items-center justify-center rounded-md border border-line/15 h-10 w-10 text-ink-muted transition-colors hover:text-ink"
           aria-label={t.a11y.menu}
         >
           <span class="i-ph:list text-lg" aria-hidden="true"></span>
@@ -84,9 +81,25 @@ const otherLocales = locales.filter((l) => l !== locale);
         </ul>
       </details>
 
+      {/* 「我有興趣」入口：不佔導覽列版位，改用圖示＋數量徽章 */}
+      <a
+        href={localizedPath('/favorites', locale)}
+        aria-current={isActive('/favorites') ? 'page' : undefined}
+        aria-label={t.fav.navLabel}
+        title={t.fav.navLabel}
+        class="relative ml-1 inline-flex h-10 w-10 items-center justify-center rounded-md border border-line/15 text-ink-muted transition-colors hover:text-ink"
+      >
+        <span class="i-ph:star" aria-hidden="true"></span>
+        <span
+          data-fav-count
+          hidden
+          class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber px-1 text-[11px] font-bold tabular-nums text-on-amber"
+        >0</span>
+      </a>
+
       <details class="lang-menu relative ml-1">
         <summary
-          class="flex cursor-pointer list-none items-center gap-1 rounded-md border border-line/15 px-2 py-1.5 text-ink-muted transition-colors hover:text-ink"
+          class="flex cursor-pointer list-none items-center gap-1 rounded-md border border-line/15 px-2.5 h-10 text-ink-muted transition-colors hover:text-ink"
           aria-label={t.langSwitch.label}
         >
           <span class="i-ph:globe-hemisphere-west" aria-hidden="true"></span>
@@ -102,7 +115,7 @@ const otherLocales = locales.filter((l) => l !== locale);
                 <a
                   href={langHref(l)}
                   data-lang-choice={l}
-                  class="block px-3 py-1.5 text-sm text-ink-soft transition-colors hover:bg-line/5 hover:text-ink"
+                  class="block px-3 py-2.5 text-sm text-ink-soft transition-colors hover:bg-line/5 hover:text-ink"
                 >
                   {localeName[l]}
                 </a>
@@ -114,7 +127,7 @@ const otherLocales = locales.filter((l) => l !== locale);
       <button
         type="button"
         data-theme-toggle
-        class="rounded-md border border-line/15 p-1.5 text-ink-muted transition-colors hover:text-ink"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line/15 text-ink-muted transition-colors hover:text-ink"
         aria-label={t.a11y.toggleTheme}
         title={t.a11y.toggleTheme}
       >
@@ -126,10 +139,21 @@ const otherLocales = locales.filter((l) => l !== locale);
 </header>
 
 <script>
+  import { read, subscribe } from '@/lib/favorites';
+
+  function setupFavCount() {
+    const badge = document.querySelector<HTMLElement>('[data-fav-count]');
+    if (!badge) return;
+    const paint = (ids: string[]) => {
+      badge.textContent = String(ids.length);
+      badge.hidden = ids.length === 0;
+    };
+    subscribe(paint);
+    paint(read());
+  }
+
   function setupThemeToggle() {
     document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
-      if (btn.dataset.bound) return;
-      btn.dataset.bound = '1';
       btn.addEventListener('click', () => {
         const isDark = document.documentElement.dataset.theme === 'dark';
         const next = isDark ? 'light' : 'dark';
@@ -144,8 +168,6 @@ const otherLocales = locales.filter((l) => l !== locale);
   function setupLangMenu() {
     // 手動選擇語系時記住偏好，避免之後被瀏覽器語系自動導向覆蓋
     document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]').forEach((a) => {
-      if (a.dataset.bound) return;
-      a.dataset.bound = '1';
       a.addEventListener('click', () => {
         try {
           localStorage.setItem('lang', a.dataset.langChoice!);
@@ -153,22 +175,16 @@ const otherLocales = locales.filter((l) => l !== locale);
       });
     });
     // 點選單外收合（語系下拉與行動版漢堡）
-    if (!(document as any).__menuCloseBound) {
-      (document as any).__menuCloseBound = true;
-      document.addEventListener('click', (e) => {
-        document
-          .querySelectorAll<HTMLDetailsElement>('details.lang-menu[open], details.nav-menu[open]')
-          .forEach((d) => {
-            if (!d.contains(e.target as Node)) d.open = false;
-          });
-      });
-    }
+    document.addEventListener('click', (e) => {
+      document
+        .querySelectorAll<HTMLDetailsElement>('details.lang-menu[open], details.nav-menu[open]')
+        .forEach((d) => {
+          if (!d.contains(e.target as Node)) d.open = false;
+        });
+    });
   }
 
-  function setup() {
-    setupThemeToggle();
-    setupLangMenu();
-  }
-  setup();
-  document.addEventListener('astro:page-load', setup);
+  setupThemeToggle();
+  setupLangMenu();
+  setupFavCount();
 </script>

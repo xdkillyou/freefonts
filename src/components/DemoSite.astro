@@ -4,17 +4,28 @@ import type { DemoCopy } from '@/lib/demoCopy';
 interface Props {
   copy: DemoCopy;
   lang: 'zh-Hant' | 'en' | 'ja';
-  weights: number[];
+  /**
+   * 該字體的可用字重。省略時（左右對比頁）字重改由前端設定 --w-* 變數並
+   * 填入 [data-demo-weights]，讓同一份標記可以在用戶端切換字體。
+   */
+  weights?: number[];
   hidden?: boolean;
 }
 const { copy, lang, weights, hidden = false } = Astro.props;
 
+// 三個語意字重以 CSS 變數承載，標記本身不綁死任何字體
+const weightVars = weights
+  ? `--w-max:${Math.max(...weights)};` +
+    `--w-bold:${weights.includes(700) ? 700 : Math.max(...weights)};` +
+    `--w-h2:${weights.includes(600) ? 600 : weights.includes(500) ? 500 : 400};`
+  : '--w-max:700;--w-bold:700;--w-h2:600;';
+
 const sizes = [
-  { label: '48 / Display', px: 48, weight: Math.max(...weights) },
-  { label: '32 / H1', px: 32, weight: weights.includes(700) ? 700 : Math.max(...weights) },
-  { label: '24 / H2', px: 24, weight: weights.includes(600) ? 600 : weights.includes(500) ? 500 : 400 },
-  { label: '16 / Body', px: 16, weight: 400 },
-  { label: '13 / Caption', px: 13, weight: 400 },
+  { label: '48 / Display', px: 48, weight: 'var(--w-max)' },
+  { label: '32 / H1', px: 32, weight: 'var(--w-bold)' },
+  { label: '24 / H2', px: 24, weight: 'var(--w-h2)' },
+  { label: '16 / Body', px: 16, weight: '400' },
+  { label: '13 / Caption', px: 13, weight: '400' },
 ];
 const tracking = [
   { label: 'tight -0.02em', em: '-0.02em' },
@@ -28,13 +39,13 @@ const leading = [
 ];
 ---
 
-<div data-demo-lang={lang} hidden={hidden} lang={lang}>
+<div data-demo-lang={lang} hidden={hidden} lang={lang} style={weightVars}>
   <!-- Hero -->
   <section class="border-b border-line/8 px-6 py-14 text-center sm:py-20">
-    <p class="chip mx-auto bg-amber/10 text-amber">{copy.badge}</p>
-    <h1 class="mx-auto mt-5 max-w-3xl text-4xl leading-tight sm:text-6xl" style={`font-weight:${Math.max(...weights)}`}>
+    <p class="chip mx-auto bg-amber/10 text-amber-text">{copy.badge}</p>
+    <p class="mx-auto mt-5 max-w-3xl text-4xl leading-tight sm:text-6xl" style="font-weight:var(--w-max)">
       {copy.title}
-    </h1>
+    </p>
     <p class="mx-auto mt-5 max-w-2xl text-lg text-ink-soft" style="line-height:1.8">{copy.lead}</p>
     <div class="mt-8 flex justify-center gap-3">
       <span class="btn-primary">{copy.ctaPrimary}</span>
@@ -44,14 +55,14 @@ const leading = [
 
   <!-- Features -->
   <section class="px-6 py-12">
-    <h2 class="text-center text-2xl" style={`font-weight:${weights.includes(700) ? 700 : Math.max(...weights)}`}>
+    <p class="text-center text-2xl" style="font-weight:var(--w-bold)">
       {copy.featuresTitle}
-    </h2>
+    </p>
     <div class="mx-auto mt-8 grid max-w-4xl gap-5 sm:grid-cols-3">
       {
         copy.features.map((f) => (
           <div class="rounded-xl border border-line/12 bg-paper-soft p-5">
-            <h3 class="text-lg font-semibold">{f.title}</h3>
+            <p class="text-lg font-semibold">{f.title}</p>
             <p class="mt-2 text-ink-soft" style="line-height:1.7">{f.desc}</p>
           </div>
         ))
@@ -61,7 +72,7 @@ const leading = [
 
   <!-- Article -->
   <section class="mx-auto max-w-2xl px-6 py-12">
-    <h2 class="text-3xl" style={`font-weight:${weights.includes(700) ? 700 : Math.max(...weights)}`}>{copy.articleTitle}</h2>
+    <p class="text-3xl" style="font-weight:var(--w-bold)">{copy.articleTitle}</p>
     {copy.paragraphs.map((p) => <p class="mt-5 text-lg text-ink-soft" style="line-height:1.9">{p}</p>)}
     <blockquote class="mt-8 border-l-4 border-amber pl-5 text-xl italic text-ink" style="line-height:1.6">
       {copy.quote}
@@ -69,9 +80,117 @@ const leading = [
     </blockquote>
   </section>
 
-  <!-- Specimen：字級 × 字重 -->
+  <!-- UI 元件：看字體在小尺寸介面下的可讀性（純視覺樣本，不可聚焦） -->
   <section class="mx-auto max-w-3xl px-6 py-12">
-    <h2 class="text-2xl" style={`font-weight:${weights.includes(700) ? 700 : Math.max(...weights)}`}>{copy.specimenTitle}</h2>
+    <p class="text-2xl" style="font-weight:var(--w-bold)">
+      {copy.uiTitle}
+    </p>
+
+    <!-- 導覽列 -->
+    <div class="mt-6 flex flex-wrap items-center gap-1 rounded-xl border border-line/12 bg-paper-soft p-2 text-sm">
+      {
+        copy.uiNav.map((item, i) => (
+          <span
+            class={`rounded-lg px-3 py-1.5 ${i === 0 ? 'bg-surface font-semibold text-ink shadow-sm' : 'text-ink-muted'}`}
+          >
+            {item}
+          </span>
+        ))
+      }
+    </div>
+
+    <!-- 按鈕 -->
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <span class="btn-primary">{copy.uiBtnPrimary}</span>
+      <span class="btn-ghost">{copy.uiBtnSecondary}</span>
+      <span class="text-sm font-medium text-amber-text underline">{copy.uiBtnText}</span>
+    </div>
+
+    <!-- 表單欄位 -->
+    <div class="mt-5 max-w-sm">
+      <span class="block text-sm font-medium text-ink">{copy.uiFieldLabel}</span>
+      <span class="mt-1.5 block rounded-lg border border-line/15 bg-surface px-3 py-2 text-sm text-ink-soft">
+        {copy.uiFieldValue}
+      </span>
+      <span class="mt-1.5 block text-xs text-ink-muted">{copy.uiFieldHint}</span>
+    </div>
+
+    <!-- 狀態標籤 -->
+    <div class="mt-5 flex flex-wrap gap-2">
+      {
+        copy.uiTags.map((tag, i) => (
+          <span
+            class={`chip ${
+              i === 0
+                ? 'bg-green-600/12 text-green-600'
+                : i === 1
+                  ? 'bg-amber/15 text-amber-text'
+                  : 'bg-line/8 text-ink-muted'
+            }`}
+          >
+            {tag}
+          </span>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 數字與表格：中日文字體的數字與全形標點差異最明顯之處 -->
+  <section class="mx-auto max-w-3xl px-6 py-12">
+    <p class="text-2xl" style="font-weight:var(--w-bold)">
+      {copy.numbersTitle}
+    </p>
+
+    <p class="mt-6 text-5xl tabular-nums" style="font-weight:var(--w-max)">0123456789</p>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      {
+        [
+          [copy.numbersPriceLabel, copy.numbersPrice],
+          [copy.numbersPercentLabel, copy.numbersPercent],
+          [copy.numbersDateLabel, copy.numbersDate],
+        ].map(([label, value]) => (
+          <div class="rounded-xl border border-line/12 bg-paper-soft p-5">
+            <span class="block text-xs text-ink-muted">{label}</span>
+            <span class="mt-1 block text-2xl tabular-nums text-ink" style="font-weight:600">
+              {value}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-6 overflow-x-auto rounded-xl border border-line/12">
+      <table class="w-full min-w-[420px] text-left text-sm">
+        <thead class="border-b border-line/12 bg-paper-soft text-ink-muted">
+          <tr>
+            {
+              copy.tableHeaders.map((h, i) => (
+                <th class={`p-3 font-semibold ${i === 0 ? '' : 'text-right'}`}>{h}</th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            copy.tableRows.map((row) => (
+              <tr class="border-b border-line/8 last:border-0">
+                {row.map((cell, i) => (
+                  <td class={`p-3 ${i === 0 ? 'text-ink' : 'text-right tabular-nums text-ink-soft'}`}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Specimen：字級 × 字重（放在最後，作為完整字體樣本收尾） -->
+  <section class="mx-auto max-w-3xl px-6 pb-16">
+    <p class="text-2xl" style="font-weight:var(--w-bold)">{copy.specimenTitle}</p>
 
     <div class="mt-6 space-y-4">
       {
@@ -84,10 +203,11 @@ const leading = [
       }
     </div>
 
-    <h3 class="mt-10 text-sm font-semibold text-ink-muted">{copy.weightsHeading}</h3>
-    <div class="mt-3 space-y-2">
+    <p class="mt-10 text-sm font-semibold text-ink-muted">{copy.weightsHeading}</p>
+    {/* 未傳 weights 時留空，由左右對比頁依選中的字體於用戶端填入 */}
+    <div class="mt-3 space-y-2" data-demo-weights data-pangram={copy.pangram}>
       {
-        weights.map((w) => (
+        weights?.map((w) => (
           <p class="flex items-baseline gap-4">
             <span class="w-12 shrink-0 text-xs text-ink-muted">{w}</span>
             <span class="text-2xl" style={`font-weight:${w}`}>{copy.pangram}</span>
@@ -96,7 +216,7 @@ const leading = [
       }
     </div>
 
-    <h3 class="mt-10 text-sm font-semibold text-ink-muted">{copy.trackingHeading}</h3>
+    <p class="mt-10 text-sm font-semibold text-ink-muted">{copy.trackingHeading}</p>
     <div class="mt-3 space-y-2">
       {
         tracking.map((t) => (
@@ -108,7 +228,7 @@ const leading = [
       }
     </div>
 
-    <h3 class="mt-10 text-sm font-semibold text-ink-muted">{copy.leadingHeading}</h3>
+    <p class="mt-10 text-sm font-semibold text-ink-muted">{copy.leadingHeading}</p>
     <div class="mt-3 space-y-4">
       {
         leading.map((l) => (
@@ -120,26 +240,6 @@ const leading = [
           </div>
         ))
       }
-    </div>
-  </section>
-
-  <!-- 自訂文字 -->
-  <section class="mx-auto max-w-3xl px-6 pb-16">
-    <div class="rounded-2xl border border-line/12 bg-paper-soft p-6">
-      <h2 class="text-xl font-semibold">{copy.customTitle}</h2>
-      <p class="mt-1 text-sm text-ink-muted">{copy.customHint}</p>
-      <textarea
-        data-custom-input
-        rows="2"
-        class="mt-4 w-full resize-y rounded-lg border border-line/15 bg-surface p-3 text-2xl outline-none focus:border-amber"
-        style="font-family:inherit"
-        placeholder={copy.customPlaceholder}
-      >{copy.pangram}</textarea>
-      <div
-        data-custom-output
-        class="mt-4 min-h-16 break-words text-4xl leading-snug"
-        aria-live="polite"
-      >{copy.pangram}</div>
     </div>
   </section>
 </div>

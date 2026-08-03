@@ -12,7 +12,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = getUI(locale);
 
-const intlLocale: Record<Locale, string> = { en: 'en-US', 'zh-Hant': 'zh-Hant', ja: 'ja-JP' };
+const intlLocale: Record<Locale, string> = { en: 'en-US', 'zh-Hant': 'zh-TW', ja: 'ja-JP' };
 const fmtDate = (d: Date) =>
   new Intl.DateTimeFormat(intlLocale[locale], { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
 
@@ -71,7 +71,7 @@ const jsonLd = [
                     ))}
                   </div>
                 )}
-                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-amber">
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-amber-text">
                   {t.articles.readMore} <span class="i-ph:caret-right text-xs"></span>
                 </span>
               </a>

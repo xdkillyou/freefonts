@@ -11,7 +11,11 @@ const { locale, licenseId, name, class: className = '' } = Astro.props;
 const href = `${localizedPath('/license', locale)}#${licenseId}`;
 ---
 
-<a href={href} class={`chip bg-amber/10 text-amber hover:bg-amber/20 ${className}`} title={name}>
+<a
+  href={href}
+  class={`chip relative z-10 py-1.5 bg-amber/10 text-amber-text hover:bg-amber/20 ${className}`}
+  title={name}
+>
   <span class="i-ph:seal-check-fill"></span>
   {name}
 </a>

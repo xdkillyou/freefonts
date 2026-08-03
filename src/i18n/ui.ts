@@ -1,6 +1,6 @@
 import type { Locale } from '@/lib/i18n';
 
-/** 全站 UI 與編輯性文案的雙語字典。用法：const t = ui[locale] */
+/** 全站 UI 與編輯性文案的三語系字典（zh-Hant / en / ja）。用法：const t = ui[locale] */
 export const ui = {
   'zh-Hant': {
     site: {
@@ -29,6 +29,7 @@ export const ui = {
       titleA: '挑選可安心商用的',
       titleHi: '中英文字體',
       lead: '即時預覽字體樣貌，點進去還能在示範網站看到各種字級、字重、字距與行高的實際效果。',
+      gridHeading: '字體列表',
     },
     filter: {
       category: '分類',
@@ -46,6 +47,24 @@ export const ui = {
       previewPlaceholder: '輸入文字，即時套用到所有卡片…',
     },
     card: { weightsSuffix: '種字重', viewDemo: '查看示範', italic: '斜體' },
+    fav: {
+      navLabel: '我有興趣',
+      title: '我有興趣',
+      metaTitle: '我有興趣的字體',
+      metaDesc: '你收藏的字體清單，並可左右並排比較兩款字體的示範網站。',
+      lead: '這裡是你標記過的字體。收藏兩款以上，就能在下方左右並排比較。',
+      add: '加入「我有興趣」',
+      clear: '清空收藏',
+      empty: '還沒有收藏任何字體。',
+      emptyCta: '去字體庫逛逛',
+      listTitle: '收藏的字體',
+      compareTitle: '左右對比',
+      compareHint: '選兩款字體並排看示範網站，整頁一起捲動，左右段落永遠對齊。',
+      compareNeedTwo: '至少收藏兩款字體才能開始對比。',
+      sideA: '左：字體 A',
+      sideB: '右：字體 B',
+      previewLang: '樣本語言',
+    },
     categories: {
       sans: '黑體 / Sans',
       serif: '襯線 / Serif',
@@ -68,8 +87,8 @@ export const ui = {
       back: '返回字體庫',
       getFont: '取得字體',
       previewLang: '預覽樣本語言',
-      metaDesc: (zh: string, en: string, lic: string) =>
-        `在示範網站中預覽 ${zh}（${en}）——查看它在各種字級、字重、字距與行高下的實際效果。授權：${lic}，可免費商用。`,
+      metaDesc: (name: string, lic: string) =>
+        `在示範網站中預覽 ${name}——查看它在各種字級、字重、字距與行高下的實際效果。授權：${lic}，可免費商用。`,
       titleSuffix: '字體示範',
       useTitle: '在你的網站使用',
       useHint: '複製下列語法即可在網頁套用這款字體。',
@@ -148,11 +167,11 @@ export const ui = {
       ],
     },
     articles: {
-      title: '字型文章',
-      metaTitle: '字型文章 — 時事與設計討論',
+      title: '字體文章',
+      metaTitle: '字體文章 — 時事與設計討論',
       metaDesc:
-        '分享字型相關的時事、設計討論與觀點，例如企業識別更換、字型爭議與趨勢觀察。不限免費或付費字型。',
-      lead: '字型不只是工具，也常是設計圈與大眾討論的焦點。這裡整理與字型有關的時事與觀點，題材不限免費或付費字型。',
+        '分享字體相關的時事、設計討論與觀點，例如企業識別更換、字體爭議與趨勢觀察。不限免費或付費字體。',
+      lead: '字體不只是工具，也常是設計圈與大眾討論的焦點。這裡整理與字體有關的時事與觀點，題材不限免費或付費字體。',
       empty: '目前還沒有文章，敬請期待。',
       readMore: '閱讀全文',
       backToList: '回到文章列表',
@@ -204,6 +223,7 @@ export const ui = {
       titleA: 'Pick fonts you can safely use',
       titleHi: 'in commercial work',
       lead: 'Preview each typeface instantly, then open it inside a demo site to see it across real sizes, weights, letter-spacing and line-height.',
+      gridHeading: 'Font list',
     },
     filter: {
       category: 'Category',
@@ -221,6 +241,25 @@ export const ui = {
       previewPlaceholder: 'Type to preview on every card…',
     },
     card: { weightsSuffix: 'weights', viewDemo: 'View demo', italic: 'Italic' },
+    fav: {
+      navLabel: 'Shortlist',
+      title: 'Shortlist',
+      metaTitle: 'Your font shortlist',
+      metaDesc: 'The fonts you starred, plus a side-by-side comparison of two demo sites.',
+      lead: 'Fonts you have starred. Star two or more to compare them side by side below.',
+      add: 'Add to shortlist',
+      clear: 'Clear shortlist',
+      empty: 'You haven’t starred any fonts yet.',
+      emptyCta: 'Browse the library',
+      listTitle: 'Starred fonts',
+      compareTitle: 'Side-by-side',
+      compareHint:
+        'Pick two fonts and view their demo sites in parallel — one page scroll keeps both columns aligned.',
+      compareNeedTwo: 'Star at least two fonts to start comparing.',
+      sideA: 'Left: font A',
+      sideB: 'Right: font B',
+      previewLang: 'Sample language',
+    },
     categories: {
       sans: 'Sans',
       serif: 'Serif',
@@ -242,9 +281,9 @@ export const ui = {
     demo: {
       back: 'Back to library',
       getFont: 'Get font',
-      previewLang: 'Preview sample',
-      metaDesc: (zh: string, en: string, lic: string) =>
-        `Preview ${en} (${zh}) inside a demo site — see it across sizes, weights, letter-spacing and line-height. License: ${lic}, free for commercial use.`,
+      previewLang: 'Preview language',
+      metaDesc: (name: string, lic: string) =>
+        `Preview ${name} inside a demo site — see it across sizes, weights, letter-spacing and line-height. License: ${lic}, free for commercial use.`,
       titleSuffix: 'font specimen',
       useTitle: 'Use it on your site',
       useHint: 'Copy the snippets below to apply this font on a web page.',
@@ -366,7 +405,7 @@ export const ui = {
       about: 'このサイト',
     },
     langSwitch: { label: '言語' },
-    donate: { active: 'コーヒーを奢る', inactive: '応援する', notSet: 'Ko-fi は未設定です' },
+    donate: { active: 'コーヒーを1杯おごる', inactive: '応援する', notSet: 'Ko-fi は未設定です' },
     footer: {
       note: '掲載フォントはすべて商用利用可として確認済みです。使用前に各フォントの公式ページで最新のライセンスをご確認ください。',
       license: 'ライセンス',
@@ -375,19 +414,20 @@ export const ui = {
     home: {
       metaTitle: '商用無料の日本語・中国語・欧文フォントライブラリ',
       metaDesc:
-        '商用無料の日本語・中国語・欧文フォントを厳選。カードで即プレビューし、デモサイトで級数・ウェイト・字間・行間の見え方を確認。掲載フォントはすべて商用利用可として確認済みです。',
+        '商用無料の日本語・中国語・欧文フォントを厳選。カードで即プレビューし、デモサイトで文字サイズ・ウェイト・字間・行間の見え方を確認。掲載フォントはすべて商用利用可として確認済みです。',
       badge: '100% 商用利用可',
       titleA: '安心して商用利用できる',
       titleHi: 'フォントを選ぶ',
-      lead: 'フォントをその場でプレビューし、デモサイトで実際の級数・ウェイト・字間・行間での見え方を確認できます。',
+      lead: 'フォントをその場でプレビューし、デモサイトで実際の文字サイズ・ウェイト・字間・行間での見え方を確認できます。',
+      gridHeading: 'フォント一覧',
     },
     filter: {
       category: 'カテゴリ',
-      script: '文字',
+      script: '文字種',
       all: 'すべて',
       search: 'フォント名で検索…',
       countPrefix: '',
-      countSuffix: '書体',
+      countSuffix: 'フォント',
       empty: '条件に合うフォントがありません',
       sortLabel: '並べ替え',
       sortFeatured: 'おすすめ',
@@ -397,6 +437,25 @@ export const ui = {
       previewPlaceholder: '入力するとすべてのカードに即反映…',
     },
     card: { weightsSuffix: 'ウェイト', viewDemo: 'デモを見る', italic: 'イタリック' },
+    fav: {
+      navLabel: '気になる',
+      title: '気になるフォント',
+      metaTitle: '気になるフォント',
+      metaDesc: 'お気に入りに入れたフォントの一覧と、2 つのデモサイトを左右で見比べる比較機能。',
+      lead: '星をつけたフォントの一覧です。2 つ以上あれば、下で左右に並べて比較できます。',
+      add: '「気になる」に追加',
+      clear: '一覧をクリア',
+      empty: 'まだフォントを登録していません。',
+      emptyCta: 'フォント一覧を見る',
+      listTitle: '登録したフォント',
+      compareTitle: '左右で比較',
+      compareHint:
+        '2 つのフォントを選ぶとデモサイトが並びます。ページ全体が一緒にスクロールするので、左右は常に揃います。',
+      compareNeedTwo: '比較するには 2 つ以上のフォントを登録してください。',
+      sideA: '左：フォント A',
+      sideB: '右：フォント B',
+      previewLang: 'サンプル言語',
+    },
     categories: {
       sans: 'ゴシック / Sans',
       serif: '明朝 / Serif',
@@ -419,8 +478,8 @@ export const ui = {
       back: 'フォント一覧へ戻る',
       getFont: 'フォントを入手',
       previewLang: 'プレビュー言語',
-      metaDesc: (zh: string, en: string, lic: string) =>
-        `${en}（${zh}）をデモサイトでプレビュー — 各級数・ウェイト・字間・行間での見え方を確認できます。ライセンス：${lic}、商用利用可。`,
+      metaDesc: (name: string, lic: string) =>
+        `${name} をデモサイトでプレビュー — 文字サイズ・ウェイト・字間・行間での見え方を確認できます。ライセンス：${lic}、商用利用可。`,
       titleSuffix: 'フォント見本',
       useTitle: 'あなたのサイトで使う',
       useHint: '下のコードをコピーすれば、ウェブページにこのフォントを適用できます。',
@@ -481,7 +540,7 @@ export const ui = {
       sampleDefault:
         'デザイン Design は旅 Journey、タイポグラフィ Typography は文字に 0123 の個性を与える。',
       sampleLabel: 'プレビュー文字',
-      sizeLabel: '級数',
+      sizeLabel: '文字サイズ',
       weightLabel: 'ウェイト',
       compareTitle: '並び順の比較',
       compareHint: '同じ文章を二つの並び順で、違いを見てみましょう。',

@@ -15,9 +15,26 @@ export interface DemoCopy {
   weightsHeading: string;
   trackingHeading: string;
   leadingHeading: string;
-  customTitle: string;
-  customHint: string;
-  customPlaceholder: string;
+  // UI 元件展示（小尺寸介面下的可讀性）
+  uiTitle: string;
+  uiNav: string[];
+  uiBtnPrimary: string;
+  uiBtnSecondary: string;
+  uiBtnText: string;
+  uiFieldLabel: string;
+  uiFieldValue: string;
+  uiFieldHint: string;
+  uiTags: string[];
+  // 數字與表格
+  numbersTitle: string;
+  numbersPriceLabel: string;
+  numbersPrice: string;
+  numbersPercentLabel: string;
+  numbersPercent: string;
+  numbersDateLabel: string;
+  numbersDate: string;
+  tableHeaders: string[];
+  tableRows: string[][];
 }
 
 export const demoCopy: Record<'zh-Hant' | 'en' | 'ja', DemoCopy> = {
@@ -45,9 +62,28 @@ export const demoCopy: Record<'zh-Hant' | 'en' | 'ja', DemoCopy> = {
     weightsHeading: '所有可用字重',
     trackingHeading: '字距 Letter-spacing',
     leadingHeading: '行高 Line-height',
-    customTitle: '試打你自己的文字',
-    customHint: '在下方輸入任何文字，即時以這款字體預覽。',
-    customPlaceholder: '在這裡輸入文字…',
+    uiTitle: '介面元件',
+    uiNav: ['總覽', '專案', '團隊成員', '設定'],
+    uiBtnPrimary: '建立專案',
+    uiBtnSecondary: '匯入檔案',
+    uiBtnText: '查看說明文件',
+    uiFieldLabel: '專案名稱',
+    uiFieldValue: '2025 年度品牌識別改版',
+    uiFieldHint: '名稱會顯示在側欄與分享連結中，之後可隨時修改。',
+    uiTags: ['已發佈', '待審核', '草稿'],
+    numbersTitle: '數字與表格',
+    numbersPriceLabel: '月費',
+    numbersPrice: 'NT$1,280',
+    numbersPercentLabel: '較上月成長',
+    numbersPercent: '+24.8%',
+    numbersDateLabel: '結算日',
+    numbersDate: '2025/03/31',
+    tableHeaders: ['方案', '用量', '價格'],
+    tableRows: [
+      ['入門', '10,000', 'NT$0'],
+      ['專業', '250,000', 'NT$1,280'],
+      ['企業', '3,600,000', 'NT$14,800'],
+    ],
   },
   en: {
     badge: 'Font Demo Site',
@@ -73,36 +109,74 @@ export const demoCopy: Record<'zh-Hant' | 'en' | 'ja', DemoCopy> = {
     weightsHeading: 'All available weights',
     trackingHeading: 'Letter-spacing',
     leadingHeading: 'Line-height',
-    customTitle: 'Type your own text',
-    customHint: 'Type anything below to preview it in this font instantly.',
-    customPlaceholder: 'Type something here…',
+    uiTitle: 'Interface elements',
+    uiNav: ['Overview', 'Projects', 'Members', 'Settings'],
+    uiBtnPrimary: 'Create project',
+    uiBtnSecondary: 'Import files',
+    uiBtnText: 'Read the docs',
+    uiFieldLabel: 'Project name',
+    uiFieldValue: 'Brand identity refresh 2025',
+    uiFieldHint: 'Shown in the sidebar and on shared links. You can change it later.',
+    uiTags: ['Published', 'In review', 'Draft'],
+    numbersTitle: 'Numerals & tables',
+    numbersPriceLabel: 'Monthly',
+    numbersPrice: '$39.00',
+    numbersPercentLabel: 'vs. last month',
+    numbersPercent: '+24.8%',
+    numbersDateLabel: 'Billing date',
+    numbersDate: '2025/03/31',
+    tableHeaders: ['Plan', 'Usage', 'Price'],
+    tableRows: [
+      ['Starter', '10,000', '$0'],
+      ['Pro', '250,000', '$39'],
+      ['Enterprise', '3,600,000', '$449'],
+    ],
   },
   ja: {
     badge: 'フォントデモサイト',
-    title: '良い書体で、物語をより良く語る',
-    lead: 'これはデモ用の架空サイトで、ページ全体に今選んだフォントが適用されています。下にスクロールして、各級数・ウェイト・字間・行間での見え方を確かめてください。',
+    title: '良いフォントで、物語をより良く語る',
+    lead: 'これはデモ用の架空サイトで、ページ全体に今選んだフォントが適用されています。下にスクロールして、各文字サイズ・ウェイト・字間・行間での見え方を確かめてください。',
     ctaPrimary: 'はじめる',
     ctaSecondary: '詳しく見る',
-    featuresTitle: 'なぜ書体が大切か',
+    featuresTitle: 'なぜフォントが大切か',
     features: [
-      { title: '可読性', desc: '良い本文書体は長文の読書を楽にし、目の疲れを軽減します。' },
+      { title: '可読性', desc: '良い本文用フォントは長文の読書を楽にし、目の疲れを軽減します。' },
       { title: '一貫性', desc: '豊富なウェイトが見出し・本文・キャプションの調和を保ちます。' },
-      { title: '個性', desc: '書体はブランドの声——一文字も読まれる前から語りかけます。' },
+      { title: '個性', desc: 'フォントはブランドの声——一文字も読まれる前から語りかけます。' },
     ],
     articleTitle: 'タイポグラフィについての覚え書き',
     paragraphs: [
-      '良いタイポグラフィは文字をあるべき場所に置き、読者が設計をほとんど意識せずに読み進められるようにします。級数が情報の軽重を決め、行間がリズムをつくり、字間が全体の質感を静かに整えます。',
-      '同じ書体でも、大きな見出しでは骨格と個性を見せ、本文サイズでは一歩下がって内容を支えます。だからこそ私たちはすべてのフォントを実際の文脈で見せます——使ってみて初めて、それがあなたのプロジェクトに合うか分かるのです。',
+      '良いタイポグラフィは文字をあるべき場所に置き、読者が設計をほとんど意識せずに読み進められるようにします。文字サイズが情報の軽重を決め、行間がリズムをつくり、字間が全体の質感を静かに整えます。',
+      '同じフォントでも、大きな見出しでは骨格と個性を見せ、本文サイズでは一歩下がって内容を支えます。だからこそ私たちはすべてのフォントを実際の文脈で見せます——使ってみて初めて、それがあなたのプロジェクトに合うか分かるのです。',
     ],
     quote: 'タイポグラフィは凍った音楽。リズムは文字と文字の間に潜んでいる。',
     quoteBy: '— 匿名の組版者',
-    specimenTitle: '級数とウェイト一覧',
+    specimenTitle: 'サイズとウェイト一覧',
     pangram: 'いろはにほへと 視覚デザイン Typography 0123456789',
     weightsHeading: '利用可能なすべてのウェイト',
     trackingHeading: '字間 Letter-spacing',
     leadingHeading: '行間 Line-height',
-    customTitle: '自分の文字を入力',
-    customHint: '下に文字を入力すると、このフォントで即プレビューします。',
-    customPlaceholder: 'ここに文字を入力…',
+    uiTitle: 'UI パーツ',
+    uiNav: ['概要', 'プロジェクト', 'メンバー', '設定'],
+    uiBtnPrimary: 'プロジェクトを作成',
+    uiBtnSecondary: 'ファイルを読み込む',
+    uiBtnText: 'ドキュメントを見る',
+    uiFieldLabel: 'プロジェクト名',
+    uiFieldValue: '2025年 ブランドリニューアル',
+    uiFieldHint: 'サイドバーと共有リンクに表示されます。あとから変更できます。',
+    uiTags: ['公開中', 'レビュー待ち', '下書き'],
+    numbersTitle: '数字と表組み',
+    numbersPriceLabel: '月額',
+    numbersPrice: '¥5,800',
+    numbersPercentLabel: '前月比',
+    numbersPercent: '+24.8%',
+    numbersDateLabel: '請求日',
+    numbersDate: '2025/03/31',
+    tableHeaders: ['プラン', '利用量', '料金'],
+    tableRows: [
+      ['スターター', '10,000', '¥0'],
+      ['プロ', '250,000', '¥5,800'],
+      ['エンタープライズ', '3,600,000', '¥66,000'],
+    ],
   },
 };
