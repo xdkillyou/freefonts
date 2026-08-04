@@ -159,11 +159,11 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 
 ### Web Analytics
 
-`BaseLayout.astro` body 尾端有一行 `<script defer src="/_vercel/insights/script.js">`，需在 **Vercel 專案的 Analytics 分頁按啟用**才會開始收資料（未啟用時該路徑 404，不影響頁面；本機開發同樣無害）。
+用官方套件 `@vercel/analytics`，在 `BaseLayout.astro` 以 `import Analytics from '@vercel/analytics/astro'` 引入並放在 body 尾端。需在 **Vercel 專案的 Analytics 分頁按啟用**才會開始收資料（未啟用時 `/_vercel/insights/script.js` 回 404，不影響頁面）。
 
-刻意用原生 script tag 而非 `@vercel/analytics` 套件：本站是 MPA（每次導覽都完整換頁），腳本內建的自動追蹤已足夠，而套件主要是為 SPA 的路由變更追蹤而設，會多 2.1 KB gzip 的 JS 與一個相依套件。目前這個作法**不增加任何 bundle 體積**。
+**體積成本**：該元件的 loader 會被 Astro **inline 進每一頁的 HTML**（不是抽成共用檔），約 2.9 KB raw／1.4 KB gzip per page。首頁因此從 18,981 → 20,343 bytes gzip。因為是 inline，換頁不會共用快取。若日後想省掉這段，可改回原生 `<script defer src="/_vercel/insights/script.js">`（本站是 MPA，腳本內建的自動追蹤已足夠，套件的 SPA 路由追蹤用不到）。
 
-腳本與回報端點都在同源 `/_vercel/insights/*`，所以 CSP 的 `script-src 'self'` 與 `connect-src 'self'` 已涵蓋，**不需要放寬**。Vercel Web Analytics 是 cookieless 的，不需要 cookie 同意橫幅。
+正式環境的腳本與回報端點都在同源 `/_vercel/insights/*`（套件內把 mode 寫死為 `production`），所以 CSP 的 `script-src 'self'` 與 `connect-src 'self'` 已涵蓋，**不需要放寬**。Vercel Web Analytics 是 cookieless 的，不需要 cookie 同意橫幅。
 
 ### 待填設定（`src/lib/site.ts`）
 
