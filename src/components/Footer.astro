@@ -17,6 +17,8 @@ const year = new Date().getFullYear();
       <p class="font-bold text-ink">{t.site.name}</p>
       <p class="mt-1 text-sm text-ink-muted">{t.footer.note}</p>
       <p class="mt-2 text-xs text-ink-muted">
+        <a class="underline hover:text-ink" href={localizedPath('/guide', locale)}>{t.nav.guide}</a>
+        ・
         <a class="underline hover:text-ink" href={localizedPath('/license', locale)}>{t.footer.license}</a>
         ・
         <a class="underline hover:text-ink" href={localizedPath('/about', locale)}>{t.footer.about}</a>

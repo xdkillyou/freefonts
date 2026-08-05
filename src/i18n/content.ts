@@ -13,6 +13,20 @@ interface Service {
   desc: string;
 }
 
+interface GuideItem {
+  title: string;
+  desc: string;
+  /** 容易誤解、或不講就不會發現的地方 */
+  note?: string;
+}
+
+interface GuideSection {
+  /** UnoCSS 圖示 class，需在 uno.config.ts 的 safelist 登記 */
+  icon: string;
+  title: string;
+  items: GuideItem[];
+}
+
 /** About 頁 FAQ（三語系） */
 export const faqs: Record<Locale, QA[]> = {
   'zh-Hant': [
@@ -97,6 +111,388 @@ export const aboutServices: Record<Locale, Service[]> = {
     { icon: 'i-ph:browser', title: 'デモサイトプレビュー', desc: '任意のフォントを疑似サイトで開き、各文字サイズ・ウェイト・字間・行間での見え方を確認。UI パーツや数字・表組みも試せます。' },
     { icon: 'i-ph:stack', title: 'フォント組み合わせ', desc: '複数フォントを一つの font-family に組み立て、和欧混植で並び順が与える影響を確認、CSS をワンクリックでコピー。' },
     { icon: 'i-ph:seal-check', title: 'ライセンス解説', desc: 'OFL・Apache・CC などを要点と誤解ポイント付きで一気に理解。商用プロジェクトでも安心して使えます。' },
+  ],
+};
+
+/**
+ * 使用說明頁的內容（三語系）。
+ *
+ * 收錄的原則：**只寫「不講就不會知道」的事**。畫面上已經有文字標示的功能
+ * （例如「排序」下拉、「取得字型」按鈕）不必重複，這裡專注在隱藏的網址參數、
+ * 看不出可互動的元件、以及容易誤解的行為。
+ */
+export const guideSections: Record<Locale, GuideSection[]> = {
+  'zh-Hant': [
+    {
+      icon: 'i-ph:cards',
+      title: '字體庫（首頁）',
+      items: [
+        {
+          title: '分類與字集是「單選」',
+          desc: '兩排標籤看起來像可以複選，其實每一排同時只有一個生效。點另一個標籤就會換過去，點「全部」則取消該排的篩選。',
+          note: '兩排之間是「且」的關係：可以同時限定「等寬」＋「繁體中文」。',
+        },
+        {
+          title: '預覽文字可以換成你自己的字',
+          desc: '搜尋框下方那個輸入框不是搜尋，是「預覽文字」。輸入什麼，所有卡片就用什麼字來顯示，方便直接看你的品牌名或標語長什麼樣。',
+          note: '停止輸入約 0.5 秒後才會套用（避免每打一個字就發一次請求）；畫面外的卡片會等你捲到時才更新，不是壞掉。',
+        },
+        {
+          title: '篩選結果可以直接分享或加書籤',
+          desc: '每次篩選、搜尋、排序，網址都會跟著更新。把當下的網址複製給別人，對方打開就是同一份清單。',
+        },
+        {
+          title: '整張卡片都是連結',
+          desc: '不用特別對準字體名稱，卡片上任何空白處都能點進字體詳細頁。',
+          note: '右上角的星星是例外 —— 點它是加入收藏，不會跳頁。',
+        },
+        {
+          title: '字體是捲到才載入的',
+          desc: '為了讓首頁開得快，每張卡片的字體都等到快進入畫面時才下載。所以快速捲動時，偶爾會看到字體從預設樣式「換」成正確樣式。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:browser',
+      title: '字體詳細頁',
+      items: [
+        {
+          title: '示範網站是給你看排版效果的',
+          desc: '頁面中間那個假的瀏覽器視窗裡有導覽列、按鈕、表單、表格與數字，用來看這套字在真實介面裡的樣子。',
+          note: '裡面的按鈕和表單都是靜態樣本，點了不會有反應，這是刻意的。',
+        },
+        {
+          title: '樣本語言可以切換',
+          desc: '若這套字同時支援多種語言，上方會出現語言切換鈕，可以看它排日文、繁中或英文的效果。只支援一種語言時就不會顯示。',
+        },
+        {
+          title: '一鍵複製嵌入語法',
+          desc: '頁面下方有現成的 HTML `<link>` 與 CSS `font-family` 兩段程式碼，各有一顆複製鈕，貼進專案就能用。',
+        },
+        {
+          title: '上一個／下一個會繞回去',
+          desc: '底部的上下篇按鈕依固定順序在所有字體之間循環，走到最後一款會回到第一款。',
+          note: '這個順序和你在首頁做的篩選無關，是全站的固定順序。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:stack',
+      title: '字體組合器',
+      items: [
+        {
+          title: '它在做什麼',
+          desc: '把多款字體疊成一組 font-family。瀏覽器排每一個字時，會從清單由左到右找「第一個有這個字的字體」來用 —— 所以順序會直接改變中英夾雜時的長相。',
+          note: '常見作法是「拉丁字體在前、中文字體在後」：英數用漂亮的拉丁字形，中文自動落到中文字體。',
+        },
+        {
+          title: '預覽區可以直接打字',
+          desc: '中間那塊大字的區域是可編輯的，點進去就能改成你自己的文案，下方兩欄對照會即時跟著變。',
+        },
+        {
+          title: '調整順序用箭頭',
+          desc: '右側清單每一列有上移、下移、移除三顆小按鈕。這裡不支援拖曳。',
+        },
+        {
+          title: '組合可以用網址分享',
+          desc: '你的堆疊會即時寫進網址，按「分享這組組合」就能複製連結，對方打開會看到一模一樣的字體順序。',
+          note: '字級與字重不會寫進網址，只有字體順序會。',
+        },
+        {
+          title: '快速範例會覆蓋現有組合',
+          desc: '兩顆範例按鈕會直接替換掉你目前排好的堆疊，不是附加上去。',
+        },
+        {
+          title: '字級滑桿只影響上方預覽',
+          desc: '下方「排序對照」的兩欄固定字級，方便你專心比較字形差異。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:star',
+      title: '我有興趣（收藏）',
+      items: [
+        {
+          title: '收藏只存在你的瀏覽器裡',
+          desc: '不需要註冊、不會上傳，收藏清單存在這台裝置的瀏覽器中。換裝置、換瀏覽器或清除瀏覽資料就會不見。',
+          note: '同一個瀏覽器開多個分頁時，收藏會即時同步。',
+        },
+        {
+          title: '收藏兩款以上才能左右對比',
+          desc: '收藏頁下半部可以挑兩款字體並排，套同一份示範內容、整頁一起捲動，左右段落永遠對齊，很適合做最後取捨。',
+        },
+        {
+          title: '對比的語言選項會自動收斂',
+          desc: '樣本語言只會列出「兩款字體都支援」的語言。所以換了字體之後，某些語言按鈕可能會消失。',
+        },
+        {
+          title: '清空要按兩次',
+          desc: '「清空收藏」第一次點會變成「確定清空？」，再點一次才真的清除；5 秒內沒有動作就會自動取消。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:gear',
+      title: '全站設定',
+      items: [
+        {
+          title: '深色／淺色主題',
+          desc: '預設跟隨你系統的設定。只要手動按過一次右上角的主題鈕，之後就以你的選擇為準。',
+        },
+        {
+          title: '語言',
+          desc: '第一次從首頁進來時會依瀏覽器語言自動帶到對應版本。只要用右上角選單手動選過一次語言，之後就不會再自動切換。',
+        },
+      ],
+    },
+  ],
+  en: [
+    {
+      icon: 'i-ph:cards',
+      title: 'Font library (home)',
+      items: [
+        {
+          title: 'Category and script are single-select',
+          desc: 'The two rows of chips look multi-select, but only one chip per row is active at a time. Clicking another chip switches to it; "All" clears that row.',
+          note: 'The two rows combine with AND — you can ask for "Mono" AND "Traditional Chinese".',
+        },
+        {
+          title: 'You can preview your own text',
+          desc: 'The field below the search box is not a second search — it is the preview text. Whatever you type is rendered on every card, so you can see your own brand name or tagline in each typeface.',
+          note: 'It applies about 0.5s after you stop typing (so every keystroke does not fire a request), and cards below the fold update as you scroll to them. Nothing is broken.',
+        },
+        {
+          title: 'Filtered views are shareable',
+          desc: 'Filtering, searching and sorting all update the URL. Copy it and whoever opens it sees the same list.',
+        },
+        {
+          title: 'The whole card is a link',
+          desc: 'You do not need to aim for the font name — clicking anywhere on the card opens its detail page.',
+          note: 'The star in the corner is the exception: it saves the font instead of navigating.',
+        },
+        {
+          title: 'Fonts load as you scroll',
+          desc: 'To keep the page fast, each card downloads its typeface only as it approaches the viewport. When scrolling quickly you may briefly see a card swap from a fallback to the real font.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:browser',
+      title: 'Font detail page',
+      items: [
+        {
+          title: 'The demo site shows real layout',
+          desc: 'The mock browser window contains navigation, buttons, forms, tables and numerals so you can judge the typeface inside an actual interface.',
+          note: 'Those buttons and form fields are static samples on purpose — clicking them does nothing.',
+        },
+        {
+          title: 'Switch the sample language',
+          desc: 'If a typeface covers more than one language, buttons appear to switch the sample between Japanese, Traditional Chinese and English. Single-language fonts show no switcher.',
+        },
+        {
+          title: 'Copy the embed code',
+          desc: 'Near the bottom you get a ready-made HTML `<link>` and a CSS `font-family` declaration, each with its own copy button.',
+        },
+        {
+          title: 'Previous / next wraps around',
+          desc: 'The buttons at the bottom cycle through every font in a fixed order and loop from the last back to the first.',
+          note: 'That order is site-wide and ignores whatever filter you had applied on the home page.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:stack',
+      title: 'Font stack playground',
+      items: [
+        {
+          title: 'What it does',
+          desc: 'It builds one font-family out of several typefaces. For each character the browser walks the list left to right and uses the first font that contains that glyph — which is why the order changes how mixed CJK/Latin text looks.',
+          note: 'The usual approach is Latin first, CJK second: Latin characters get the nicer Latin design and CJK falls through to the CJK font.',
+        },
+        {
+          title: 'The preview is editable',
+          desc: 'The large text block in the middle can be typed into directly. Replace it with your own copy and the two comparison columns below follow along.',
+        },
+        {
+          title: 'Reorder with the arrows',
+          desc: 'Each row in the stack has up, down and remove buttons. There is no drag and drop.',
+        },
+        {
+          title: 'Stacks are shareable',
+          desc: 'Your stack is written into the URL as you build it. "Share this stack" copies the link, and opening it restores the exact same order.',
+          note: 'Only the font order travels in the URL — size and weight do not.',
+        },
+        {
+          title: 'Quick presets overwrite your stack',
+          desc: 'The two preset buttons replace whatever you have assembled rather than adding to it.',
+        },
+        {
+          title: 'The size slider only affects the preview',
+          desc: 'The two comparison columns stay at a fixed size so you can focus on the letterforms.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:star',
+      title: 'Saved fonts',
+      items: [
+        {
+          title: 'Saved fonts live in your browser only',
+          desc: 'No account, no upload — the list is stored in this browser on this device. Switching devices or browsers, or clearing your browsing data, loses it.',
+          note: 'Multiple tabs in the same browser stay in sync instantly.',
+        },
+        {
+          title: 'Save two to unlock side-by-side',
+          desc: 'With at least two saved fonts you get a 1:1 comparison: the same demo content on both sides, scrolling together so paragraphs always line up.',
+        },
+        {
+          title: 'Language options narrow automatically',
+          desc: 'The sample language list only offers languages that BOTH selected fonts support, so options can disappear when you change a side.',
+        },
+        {
+          title: 'Clearing takes two clicks',
+          desc: '"Clear" first turns into "Clear them all?" — click again to confirm. It reverts on its own after five seconds.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:gear',
+      title: 'Site preferences',
+      items: [
+        {
+          title: 'Dark / light theme',
+          desc: 'Follows your system setting by default. Once you press the theme button, your choice wins from then on.',
+        },
+        {
+          title: 'Language',
+          desc: 'Your first visit to the home page is redirected to match your browser language. Pick a language from the menu once and it stops redirecting.',
+        },
+      ],
+    },
+  ],
+  ja: [
+    {
+      icon: 'i-ph:cards',
+      title: 'フォント一覧（トップ）',
+      items: [
+        {
+          title: 'カテゴリと文字種は「1つだけ」',
+          desc: '2 列のタグは複数選択できそうに見えますが、各列で有効なのは常に 1 つです。別のタグを押すと切り替わり、「すべて」でその列の絞り込みを解除します。',
+          note: '2 列は AND 条件です。「等幅」かつ「繁体字中国語」といった指定ができます。',
+        },
+        {
+          title: 'プレビュー文字は自由に変えられます',
+          desc: '検索欄の下の入力欄は検索ではなく「プレビュー文字」です。入力した文字がすべてのカードに反映されるので、自分のブランド名やコピーで見比べられます。',
+          note: '入力が止まってから約 0.5 秒後に反映されます。画面外のカードはスクロールして見えたときに更新されるので、不具合ではありません。',
+        },
+        {
+          title: '絞り込み結果はそのまま共有できます',
+          desc: '絞り込み・検索・並べ替えのたびに URL が更新されます。その URL を渡せば相手も同じ一覧を見られます。',
+        },
+        {
+          title: 'カード全体がリンクです',
+          desc: 'フォント名を狙う必要はなく、カードのどこを押しても詳細ページへ移動します。',
+          note: '右上の星だけは例外で、押すとお気に入りに追加されページ遷移しません。',
+        },
+        {
+          title: 'フォントはスクロールに応じて読み込まれます',
+          desc: 'トップページを軽く保つため、各カードは表示直前になってからフォントを読み込みます。速くスクロールすると一瞬だけ代替フォントで表示されることがあります。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:browser',
+      title: 'フォント詳細ページ',
+      items: [
+        {
+          title: 'デモサイトで実際の組版を確認',
+          desc: '疑似ブラウザ内にナビゲーション・ボタン・フォーム・表・数字があり、実際の画面での見え方を判断できます。',
+          note: 'ボタンやフォームは意図的に静的なサンプルで、押しても反応しません。',
+        },
+        {
+          title: 'サンプル言語の切り替え',
+          desc: '複数言語に対応したフォントでは、日本語・繁体字中国語・英語を切り替えるボタンが表示されます。1 言語のみの場合は表示されません。',
+        },
+        {
+          title: '埋め込みコードをコピー',
+          desc: 'ページ下部に HTML の `<link>` と CSS の `font-family` が用意されており、それぞれコピーボタンが付いています。',
+        },
+        {
+          title: '前へ／次へは一周します',
+          desc: '下部のボタンは全フォントを固定順で巡回し、最後まで行くと最初に戻ります。',
+          note: 'この順序はサイト共通で、トップページでの絞り込みとは関係ありません。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:stack',
+      title: 'フォント組み合わせ',
+      items: [
+        {
+          title: '何をするツールか',
+          desc: '複数のフォントを 1 つの font-family に組み立てます。ブラウザは 1 文字ごとにリストを左から見て「その文字を持つ最初のフォント」を使うため、並び順が和欧混植の見た目を左右します。',
+          note: '定番は「欧文フォントを先、日本語フォントを後」。英数は美しい欧文字形、日本語は自動的に日本語フォントへ落ちます。',
+        },
+        {
+          title: 'プレビューは直接編集できます',
+          desc: '中央の大きな文字の枠はクリックしてそのまま入力できます。書き換えると下の 2 列の比較も即座に追従します。',
+        },
+        {
+          title: '並べ替えは矢印ボタンで',
+          desc: 'リストの各行に上へ・下へ・削除のボタンがあります。ドラッグ＆ドロップには対応していません。',
+        },
+        {
+          title: '組み合わせは URL で共有できます',
+          desc: '組み立てた内容はそのまま URL に反映されます。「この組み合わせを共有」でリンクをコピーすれば、相手も同じ並び順で開けます。',
+          note: 'URL に入るのはフォントの並び順だけで、サイズとウェイトは含まれません。',
+        },
+        {
+          title: 'クイック例は現在の組み合わせを上書きします',
+          desc: '2 つの例ボタンは、組み立て済みの内容に追加するのではなく置き換えます。',
+        },
+        {
+          title: 'サイズのスライダーはプレビューのみ',
+          desc: '下の比較 2 列は字形の違いに集中できるよう固定サイズのままです。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:star',
+      title: 'お気に入り',
+      items: [
+        {
+          title: 'お気に入りはブラウザ内にのみ保存されます',
+          desc: '登録もアップロードも不要で、この端末のブラウザに保存されます。端末やブラウザを変えたり、閲覧データを削除すると失われます。',
+          note: '同じブラウザの複数タブ間では即座に同期します。',
+        },
+        {
+          title: '2 つ以上で左右比較が使えます',
+          desc: '2 つ以上お気に入りに入れると 1:1 比較が可能です。同じデモ内容を左右に並べ、一緒にスクロールするので段落が常に揃います。',
+        },
+        {
+          title: '言語の選択肢は自動的に絞られます',
+          desc: 'サンプル言語は「両方のフォントが対応する言語」のみ表示されます。片側を変えると選択肢が減ることがあります。',
+        },
+        {
+          title: '全消去は 2 回押します',
+          desc: '「お気に入りを消去」は 1 回目で「本当に消しますか？」に変わり、もう一度押すと実行されます。5 秒操作しないと元に戻ります。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:gear',
+      title: 'サイトの設定',
+      items: [
+        {
+          title: 'ダーク／ライトテーマ',
+          desc: '初期状態では OS の設定に従います。右上のテーマボタンを一度押すと、以降はその選択が優先されます。',
+        },
+        {
+          title: '言語',
+          desc: '初回にトップページへ来たときはブラウザの言語に合わせて自動で切り替わります。メニューから一度言語を選ぶと、以後は自動切り替えされません。',
+        },
+      ],
+    },
   ],
 };
 

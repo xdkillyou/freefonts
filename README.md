@@ -15,7 +15,7 @@ Astro 5 需要 Node 18.17+／20.3+／22+（本專案在 Node 22 開發，`packag
 ```bash
 npm install
 npm run dev        # 開發伺服器
-npm run build      # 建置到 dist/（目前 265 頁）
+npm run build      # 建置到 dist/（目前 268 頁）
 npm run preview    # 預覽建置結果
 npm run gen:og     # 重新產生 og.png 與 PWA 圖示
 node scripts/check-download-urls.mjs   # 檢查字體的「取得字型」連結
@@ -32,6 +32,8 @@ src/
   pages/                 # 薄殼路由：en 置根、zh-Hant/ 與 ja/ 帶前綴
   lib/fonts.ts           # 字體 CSS 網址組裝（子集化的核心）
   lib/loadFont.ts        # injectFontCss：延遲注入、以網址去重
+  lib/pageLifecycle.ts   # onPageLoad()：換頁過場下的腳本生命週期（必讀）
+  lib/clipboard.ts       # copyWithFeedback()：複製＋成功/失敗回饋
   lib/html.ts            # esc() / jsonScript()：拼 HTML 與 set:html 的跳脫
   lib/site.ts            # 全站設定（網域、Ko-fi、AdSense）
   i18n/ui.ts, content.ts # 三語系翻譯
@@ -119,6 +121,47 @@ form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 ---
 
+## ⚠️ 換頁過場：新增的 `<script>` 一定要用 `onPageLoad()`
+
+全站啟用了 Astro View Transitions（`BaseLayout.astro` 的 `<ClientRouter />`）。這件事會改變用戶端腳本的執行模型：
+
+**module script 一個 URL 只會執行一次。** 換頁時 DOM 被換掉，但腳本不會再跑一次。所以在元件 `<script>` 裡直接呼叫 setup 是錯的 —— 第一次換頁之後，該頁所有互動就死了。
+
+正確寫法一律走 `src/lib/pageLifecycle.ts`：
+
+```ts
+import { onPageLoad } from '@/lib/pageLifecycle';
+
+onPageLoad(() => {
+  // 這裡的程式碼每次頁面顯示都會跑（含首次載入）
+  const el = document.querySelector('...');
+  const onScroll = () => {};
+  window.addEventListener('scroll', onScroll);
+
+  // 掛在 window / document 上的監聽器必須回傳 cleanup，
+  // 否則每換一頁就多累積一組，而且閉包還抓著已離開文件的舊節點。
+  return () => window.removeEventListener('scroll', onScroll);
+});
+```
+
+只綁在頁面自身元素上的事件不必回傳 cleanup（那些節點本來就會被丟掉）。
+
+其他三個相關的坑：
+
+- **`loadFont.ts` 的去重快取**：`loaded` Set 在模組層不會被換頁重置，但它注入的 `<link>` 會被清掉。注入時已加 `data-astro-transition-persist` 保留，`LazyFonts` 也會在每次 `astro:page-load` 呼叫 `syncFromDom()` 以 DOM 為準校正。**改動字體載入邏輯時，務必實際點連結換頁後再確認字體有載入**，只看單頁測不出來。
+- **Header 不要加 `transition:persist`**：持久化會讓 `aria-current` 停在舊頁面的導覽項，而且重跑 setup 會重複綁事件。
+- **`is:inline` 的 head script 不用改**：主題腳本寫的是 `<html>` 的 dataset（`<html>` 換頁時保留），語系導向腳本只作用於 `/` 且本來就不該重跑。
+
+CSP **不需要放寬** —— ClientRouter 是同源 bundle，`script-src 'self'` 已涵蓋。
+
+## 動畫
+
+全部集中在 `src/styles/global.css`，純 CSS、無 JS 動畫套件。原則：只動 `opacity` 與 `transform`（不觸發 layout），時長 150–300ms。
+
+- 卡片進場 `fade-up`：首頁 83 張卡**只有前 12 張有梯次延遲**（`:nth-child`），其餘一起淡入。逐張延遲會讓整面牆「慢慢長出來」，反而拖慢感知速度。篩選時 `hidden` 的移除會重新觸發這段動畫，順便當作結果切換的過場。
+- `.is-visible`（回到頂端）、`.is-pop`（收藏星星）、`.is-copied`（複製回饋）由 JS 加 class 觸發。
+- **`prefers-reduced-motion` 區塊要一起維護**：除了 duration，還必須歸零 `animation-delay` / `transition-delay`，並另外覆寫 `::view-transition-old/new`（`*` 選擇器管不到 view transition 偽元素）。
+
 ## 安全性
 
 - `vercel.json` 的 `/(.*)` 帶 5 個標頭：CSP、`X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options`、`Permissions-Policy`
@@ -131,9 +174,9 @@ form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 目前狀態良好，改動時注意別破壞這些：
 
-- 首頁 83 張卡片：255 KB raw → **19 KB gzip**
-- 全站 JS 合計約 **12 KB**（最大的島是 MixPage 4 KB）
-- CSS 單一 47 KB bundle，走 `/_astro/` 的 1 年 immutable 快取，另有 3 KB inline critical CSS
+- 首頁 83 張卡片：**20.9 KB gzip**
+- 全站 JS 合計 **13.6 KB gzip**，其中 ClientRouter 就佔 5.4 KB；其餘所有腳本加起來 8.2 KB
+- CSS 單一 52 KB raw／**10.6 KB gzip** bundle，走 `/_astro/` 的 1 年 immutable 快取，另有 inline critical CSS（`global.css` 的內容會被 inline 進每一頁）
 - 字體全部延遲注入（`LazyFonts.astro` 的 IntersectionObserver，`rootMargin: 200px`），捲到才載
 - 三個 CDN 都有 `preconnect`，`font-display: swap` 齊全
 
@@ -186,6 +229,16 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 同時移除了 4 處引用：`Header.astro` 的 nav 項與 `isArticleDetail` 判斷、`BaseLayout.astro` 的 RSS `<link rel="alternate">` 與 `feedPath` import、`robots.txt.ts` 的 Feed 行。
 
 **復原方式**：把上述 6 個名字的底線拿掉，再還原那 4 處引用即可。元件（`ArticlesListPage` / `ArticlePage`）、`src/lib/feed.ts`、`src/data/articles/*.md` 與 i18n 字串全部保留未動。
+
+## 使用說明頁 `/guide`
+
+站上有不少功能不講就不會被發現（組合器的 `?fonts=` 分享連結、可直接編輯的預覽區、分類 chips 是單選、收藏只存在本機⋯）。說明頁把這些集中整理，另外在最容易誤解的 6 處加了就地提示。
+
+- 內容資料：`src/i18n/content.ts` 的 `guideSections`（三語系，結構 `{ icon, title, items: [{ title, desc, note? }] }`）
+- 頁面主體：`src/components/pages/GuidePage.astro`；薄殼 `src/pages/{,ja/,zh-Hant/}guide.astro`
+- **新增 section 用到新圖示時，記得加進 `uno.config.ts` 的 `safelist`** —— 資料驅動的 class 不會被 UnoCSS 掃到
+
+收錄原則：**只寫「不講就不會知道」的事**。畫面上已有文字標示的功能不必重複。
 
 ## i18n
 

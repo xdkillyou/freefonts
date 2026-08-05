@@ -39,10 +39,22 @@ export function clear(): void {
   write([]);
 }
 
-export function subscribe(fn: (ids: string[]) => void): void {
-  window.addEventListener(EVENT, (e) => fn((e as CustomEvent<string[]>).detail));
+/**
+ * 訂閱收藏變動，回傳解除訂閱的函式。
+ *
+ * 一定要解除：監聽器掛在 window 上，不會隨 ClientRouter 換頁被清掉，
+ * 而 fn 的閉包抓著已離開文件的舊節點。不解除的話每換一頁就多一組。
+ */
+export function subscribe(fn: (ids: string[]) => void): () => void {
+  const onCustom = (e: Event) => fn((e as CustomEvent<string[]>).detail);
   // 另一個分頁改動時也跟著更新
-  window.addEventListener('storage', (e) => {
+  const onStorage = (e: StorageEvent) => {
     if (e.key === KEY) fn(read());
-  });
+  };
+  window.addEventListener(EVENT, onCustom);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(EVENT, onCustom);
+    window.removeEventListener('storage', onStorage);
+  };
 }

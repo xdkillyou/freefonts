@@ -6,6 +6,7 @@ import BackToTop from '@/components/BackToTop.astro';
 import { type Locale, htmlLang } from '@/lib/i18n';
 import { getUI } from '@/i18n/ui';
 import Analytics from '@vercel/analytics/astro';
+import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
 
 interface Props {
@@ -136,6 +137,14 @@ const t = getUI(locale);
       )
     }
     {fontCss && <noscript><link rel="stylesheet" href={fontCss} /></noscript>}
+
+    {/*
+      換頁過場（View Transitions）。因為 module script 一個 URL 只執行一次，
+      所有元件的 <script> 都必須把 setup 掛在 astro:page-load —— 見
+      src/lib/pageLifecycle.ts。新增互動腳本時務必沿用 onPageLoad()。
+      ClientRouter 是同源 bundle，CSP 的 script-src 'self' 已涵蓋。
+    */}
+    <ClientRouter />
 
     <Seo
       locale={locale}

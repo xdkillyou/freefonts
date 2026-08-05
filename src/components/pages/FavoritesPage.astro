@@ -60,14 +60,28 @@ const sides = [
   <section class="container-page py-10">
     <h1 class="text-4xl font-black text-ink">{t.fav.title}</h1>
     <p class="mt-3 max-w-2xl text-ink-muted" style="line-height:1.8">{t.fav.lead}</p>
+    {/* 收藏只存在 localStorage，全站原本沒有任何地方講這件事 */}
+    <p class="mt-2 flex max-w-2xl items-start gap-1.5 text-sm text-ink-muted">
+      <span class="i-ph:info mt-0.5 shrink-0" aria-hidden="true"></span>
+      <span>{t.fav.storageNote}</span>
+    </p>
 
     <!-- 收藏清單 -->
     <div class="mt-8 flex items-center justify-between gap-3">
       <h2 class="text-xl font-bold text-ink">
         {t.fav.listTitle} <span class="text-ink-muted tabular-nums" data-fav-total>0</span>
       </h2>
-      <button type="button" data-fav-clear hidden class="btn-ghost text-sm">
-        <span class="i-ph:trash"></span> {t.fav.clear}
+      {/* 兩段式：第一次點變成「確定清空？」，5 秒沒動作就復原。
+          不用 window.confirm —— 原生對話框會擋住整個分頁。 */}
+      <button
+        type="button"
+        data-fav-clear
+        hidden
+        data-label-idle={t.fav.clear}
+        data-label-confirm={t.fav.clearConfirm}
+        class="btn-ghost text-sm"
+      >
+        <span class="i-ph:trash"></span> <span data-fav-clear-label>{t.fav.clear}</span>
       </button>
     </div>
 
@@ -165,6 +179,7 @@ const sides = [
   import { read, clear, subscribe } from '@/lib/favorites';
   import { injectFontCss } from '@/lib/loadFont';
   import { esc } from '@/lib/html';
+  import { onPageLoad } from '@/lib/pageLifecycle';
 
   type SampleLang = 'ja' | 'zh-Hant' | 'en';
 
@@ -312,11 +327,32 @@ const sides = [
       });
     });
 
-    clearBtn.addEventListener('click', () => clear());
+    // 兩段式清空：第一次點只是進入待確認狀態，5 秒沒有第二次點就自動復原
+    const clearLabel = clearBtn.querySelector<HTMLElement>('[data-fav-clear-label]');
+    let armed = false;
+    let armTimer: ReturnType<typeof setTimeout> | undefined;
+    const disarm = () => {
+      armed = false;
+      clearTimeout(armTimer);
+      if (clearLabel) clearLabel.textContent = clearBtn.dataset.labelIdle || '';
+      clearBtn.removeAttribute('aria-live');
+    };
+    clearBtn.addEventListener('click', () => {
+      if (armed) {
+        disarm();
+        clear();
+        return;
+      }
+      armed = true;
+      if (clearLabel) clearLabel.textContent = clearBtn.dataset.labelConfirm || '';
+      clearBtn.setAttribute('aria-live', 'polite');
+      armTimer = setTimeout(disarm, 5000);
+    });
 
-    subscribe(render);
+    const unsubscribe = subscribe(render);
     render(read());
+    return unsubscribe;
   }
 
-  setupFavorites();
+  onPageLoad(setupFavorites);
 </script>

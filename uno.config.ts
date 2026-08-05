@@ -18,7 +18,15 @@ export default defineConfig({
   ],
   transformers: [transformerDirectives(), transformerVariantGroup()],
   // 資料驅動（來自 content.ts）的圖示 class 需 safelist，UnoCSS 才會產生
-  safelist: ['i-ph:cards', 'i-ph:browser', 'i-ph:stack', 'i-ph:seal-check'],
+  safelist: [
+    'i-ph:cards',
+    'i-ph:browser',
+    'i-ph:stack',
+    'i-ph:seal-check',
+    // 使用說明頁（guideSections）另外用到的圖示
+    'i-ph:star',
+    'i-ph:gear',
+  ],
   theme: {
     colors: {
       // 品牌色以 CSS 變數表示，供淺/深色主題切換（值定義於 src/styles/global.css）

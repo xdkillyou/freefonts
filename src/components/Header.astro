@@ -14,6 +14,7 @@ const base = stripLocale(path);
 const links = [
   { base: '/', label: t.nav.library },
   { base: '/mix', label: t.nav.mixer },
+  { base: '/guide', label: t.nav.guide },
   { base: '/license', label: t.nav.license },
   { base: '/about', label: t.nav.about },
 ];
@@ -144,6 +145,7 @@ const otherLocales = locales.filter((l) => l !== locale);
 
 <script>
   import { read, subscribe } from '@/lib/favorites';
+  import { onPageLoad } from '@/lib/pageLifecycle';
 
   function setupFavCount() {
     const badge = document.querySelector<HTMLElement>('[data-fav-count]');
@@ -152,8 +154,9 @@ const otherLocales = locales.filter((l) => l !== locale);
       badge.textContent = String(ids.length);
       badge.hidden = ids.length === 0;
     };
-    subscribe(paint);
+    const unsubscribe = subscribe(paint);
     paint(read());
+    return unsubscribe;
   }
 
   function setupThemeToggle() {
@@ -179,16 +182,26 @@ const otherLocales = locales.filter((l) => l !== locale);
       });
     });
     // 點選單外收合（語系下拉與行動版漢堡）
-    document.addEventListener('click', (e) => {
+    const onDocClick = (e: MouseEvent) => {
       document
         .querySelectorAll<HTMLDetailsElement>('details.lang-menu[open], details.nav-menu[open]')
         .forEach((d) => {
           if (!d.contains(e.target as Node)) d.open = false;
         });
-    });
+    };
+    document.addEventListener('click', onDocClick);
+    return () => document.removeEventListener('click', onDocClick);
   }
 
-  setupThemeToggle();
-  setupLangMenu();
-  setupFavCount();
+  // Header 不用 transition:persist —— 持久化會讓 aria-current 停在舊頁面的
+  // 導覽項，且既有的事件監聽器會在重跑 setup 時被重複綁定。
+  onPageLoad(() => {
+    setupThemeToggle();
+    const offLang = setupLangMenu();
+    const offFav = setupFavCount();
+    return () => {
+      offLang?.();
+      offFav?.();
+    };
+  });
 </script>

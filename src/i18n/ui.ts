@@ -9,6 +9,7 @@ export const ui = {
     },
     nav: {
       library: '字體庫',
+      guide: '使用說明',
       articles: '文章',
       mixer: '字體組合器',
       license: '授權說明',
@@ -45,6 +46,8 @@ export const ui = {
       sortWeights: '字重多寡',
       preview: '預覽文字',
       previewPlaceholder: '輸入文字，即時套用到所有卡片…',
+      previewHint: '約 0.5 秒後套用；下方卡片會在捲動到時才更新。',
+      singleSelect: '（單選）',
     },
     card: { weightsSuffix: '種字重', viewDemo: '查看示範', italic: '斜體' },
     fav: {
@@ -64,6 +67,8 @@ export const ui = {
       sideA: '左：字體 A',
       sideB: '右：字體 B',
       previewLang: '樣本語言',
+      storageNote: '收藏只存在這台裝置的瀏覽器裡，不會上傳。換裝置、換瀏覽器或清除瀏覽資料就會消失。',
+      clearConfirm: '確定清空？',
     },
     categories: {
       sans: '黑體 / Sans',
@@ -129,6 +134,16 @@ export const ui = {
       supportText:
         '本站免費且無惱人的彈窗廣告。如果它幫上了你，歡迎請我喝杯咖啡，讓它能持續維護與新增更多字體。',
     },
+    guide: {
+      title: '使用說明',
+      metaTitle: '使用說明 — 這個網站怎麼用',
+      metaDesc:
+        '字體庫、示範網站、字體組合器與收藏對比的完整使用說明，包含分享網址、可編輯預覽等不明顯的功能。',
+      lead: '這個網站有幾個功能藏得比較深，不講可能不會發現。以下依頁面整理，兩分鐘看完就能把它用滿。',
+      ctaLibrary: '開始瀏覽字體',
+      ctaMix: '試試字體組合器',
+      noteLabel: '注意',
+    },
     mix: {
       title: '字體組合器',
       metaTitle: '字體組合器 — font-family 中英混排實驗',
@@ -138,14 +153,18 @@ export const ui = {
       poolTitle: '選擇字體',
       poolHint: '點擊加入下方組合',
       stackTitle: '你的 font-family',
+      stackHint: '用箭頭調整順序、✕ 移除。順序由上到下就是 font-family 的先後。',
       stackEmpty: '尚未加入字體。從上方點選加入，或試試下方範例。',
       presetLabel: '快速範例：',
+      presetHint: '（會覆蓋目前的組合）',
       presetLatinFirst: '拉丁在前（推薦）',
       presetCjkFirst: '中文在前',
       up: '上移',
       down: '下移',
       remove: '移除',
       previewTitle: '即時預覽',
+      previewEditableHint: '這一區可以直接點進去改字。',
+      previewPlaceholder: '在這裡輸入文字…',
       sampleDefault:
         '設計 Design 是一段旅程 Journey，字體 Typography 讓文字有了 0123 個性與溫度。',
       sampleLabel: '預覽文字',
@@ -158,6 +177,10 @@ export const ui = {
       cssTitle: '產生的 CSS',
       copy: '複製',
       copied: '已複製！',
+      copyFailed: '複製失敗',
+      share: '分享這組組合',
+      shareCopied: '連結已複製！',
+      shareHint: '複製目前網址，對方打開就會看到同一組字體堆疊',
       explainTitle: '排序為什麼有差？',
       explain: [
         '瀏覽器渲染每個字符時，會從 font-family 清單「由左到右」找第一個含有該字符的字體來用。',
@@ -203,6 +226,7 @@ export const ui = {
     },
     nav: {
       library: 'Fonts',
+      guide: 'How to use',
       articles: 'Articles',
       mixer: 'Font Stack',
       license: 'Licenses',
@@ -239,6 +263,8 @@ export const ui = {
       sortWeights: 'Most weights',
       preview: 'Preview text',
       previewPlaceholder: 'Type to preview on every card…',
+      previewHint: 'Applies after ~0.5s; cards further down update as you scroll to them.',
+      singleSelect: ' (pick one)',
     },
     card: { weightsSuffix: 'weights', viewDemo: 'View demo', italic: 'Italic' },
     fav: {
@@ -259,6 +285,8 @@ export const ui = {
       sideA: 'Left: font A',
       sideB: 'Right: font B',
       previewLang: 'Sample language',
+      storageNote: 'Favorites are stored only in this browser on this device — nothing is uploaded. They disappear if you switch devices or browsers, or clear your browsing data.',
+      clearConfirm: 'Clear them all?',
     },
     categories: {
       sans: 'Sans',
@@ -325,6 +353,16 @@ export const ui = {
       supportText:
         'This site is free and has no annoying pop-up ads. If it helped you, consider buying me a coffee so it can keep running and add more fonts.',
     },
+    guide: {
+      title: 'How to use',
+      metaTitle: 'How to use — getting the most out of this site',
+      metaDesc:
+        'A complete walkthrough of the font library, demo pages, stack playground and side-by-side comparison, including shareable URLs and other non-obvious features.',
+      lead: 'A few features here are not obvious unless someone points them out. Here they are, page by page — two minutes and you will be using all of it.',
+      ctaLibrary: 'Browse the fonts',
+      ctaMix: 'Try the stack playground',
+      noteLabel: 'Note',
+    },
     mix: {
       title: 'Font Stack Playground',
       metaTitle: 'Font Stack Playground — mixing CJK & Latin font-family',
@@ -334,14 +372,18 @@ export const ui = {
       poolTitle: 'Pick fonts',
       poolHint: 'Click to add to your stack',
       stackTitle: 'Your font-family',
+      stackHint: 'Use the arrows to reorder and ✕ to remove. Top to bottom is the font-family order.',
       stackEmpty: 'No fonts yet. Add some above, or try a preset below.',
       presetLabel: 'Quick presets:',
+      presetHint: ' (replaces your current stack)',
       presetLatinFirst: 'Latin first (recommended)',
       presetCjkFirst: 'Chinese first',
       up: 'Move up',
       down: 'Move down',
       remove: 'Remove',
       previewTitle: 'Live preview',
+      previewEditableHint: 'Click into this box and type to change the sample text.',
+      previewPlaceholder: 'Type your text here…',
       sampleDefault:
         'Design 設計 is a Journey 旅程, and Typography 字體 gives text 0123 its character.',
       sampleLabel: 'Preview text',
@@ -354,6 +396,10 @@ export const ui = {
       cssTitle: 'Generated CSS',
       copy: 'Copy',
       copied: 'Copied!',
+      copyFailed: 'Copy failed',
+      share: 'Share this stack',
+      shareCopied: 'Link copied!',
+      shareHint: 'Copies the current URL — opening it restores this exact font stack',
       explainTitle: 'Why does order matter?',
       explain: [
         'For each character, the browser scans the font-family list left to right and uses the first font that contains that glyph.',
@@ -399,6 +445,7 @@ export const ui = {
     },
     nav: {
       library: 'フォント',
+      guide: '使い方',
       articles: '記事',
       mixer: 'フォント組み合わせ',
       license: 'ライセンス',
@@ -435,6 +482,8 @@ export const ui = {
       sortWeights: 'ウェイト数',
       preview: 'プレビュー文字',
       previewPlaceholder: '入力するとすべてのカードに即反映…',
+      previewHint: '約 0.5 秒後に反映されます。下のカードはスクロールして表示されたときに更新されます。',
+      singleSelect: '（1つだけ選択）',
     },
     card: { weightsSuffix: 'ウェイト', viewDemo: 'デモを見る', italic: 'イタリック' },
     fav: {
@@ -455,6 +504,8 @@ export const ui = {
       sideA: '左：フォント A',
       sideB: '右：フォント B',
       previewLang: 'サンプル言語',
+      storageNote: 'お気に入りはこの端末のブラウザ内にのみ保存され、アップロードされません。端末やブラウザを変えたり、閲覧データを削除すると消えます。',
+      clearConfirm: '本当に消しますか？',
     },
     categories: {
       sans: 'ゴシック / Sans',
@@ -520,6 +571,16 @@ export const ui = {
       supportText:
         'このサイトは無料で、煩わしいポップアップ広告もありません。役立ったら、コーヒー一杯の応援で継続とフォント追加を支えていただけると嬉しいです。',
     },
+    guide: {
+      title: '使い方',
+      metaTitle: '使い方 — このサイトを使いこなす',
+      metaDesc:
+        'フォント一覧・デモページ・組み合わせツール・左右比較の使い方を網羅。共有できる URL や編集可能なプレビューなど、気づきにくい機能も解説します。',
+      lead: 'このサイトには、言われないと気づきにくい機能がいくつかあります。ページごとにまとめました。2 分で一通り使えるようになります。',
+      ctaLibrary: 'フォントを見る',
+      ctaMix: '組み合わせを試す',
+      noteLabel: 'ポイント',
+    },
     mix: {
       title: 'フォント組み合わせ',
       metaTitle: 'フォント組み合わせ — font-family の和欧混植実験',
@@ -529,14 +590,18 @@ export const ui = {
       poolTitle: 'フォントを選ぶ',
       poolHint: 'クリックで下の組み合わせに追加',
       stackTitle: 'あなたの font-family',
+      stackHint: '矢印で並べ替え、✕ で削除します。上から下が font-family の順序です。',
       stackEmpty: 'まだフォントがありません。上から追加するか、下の例を試してください。',
       presetLabel: 'クイック例：',
+      presetHint: '（現在の組み合わせを上書きします）',
       presetLatinFirst: '欧文が先（推奨）',
       presetCjkFirst: '日本語が先',
       up: '上へ',
       down: '下へ',
       remove: '削除',
       previewTitle: 'ライブプレビュー',
+      previewEditableHint: 'この枠は直接クリックして文字を編集できます。',
+      previewPlaceholder: 'ここに文字を入力…',
       sampleDefault:
         'デザイン Design は旅 Journey、タイポグラフィ Typography は文字に 0123 の個性を与える。',
       sampleLabel: 'プレビュー文字',
@@ -549,6 +614,10 @@ export const ui = {
       cssTitle: '生成された CSS',
       copy: 'コピー',
       copied: 'コピーしました！',
+      copyFailed: 'コピーできませんでした',
+      share: 'この組み合わせを共有',
+      shareCopied: 'リンクをコピーしました！',
+      shareHint: '現在の URL をコピーします。開くと同じフォントスタックが再現されます',
       explainTitle: 'なぜ並び順で変わる？',
       explain: [
         'ブラウザは各文字を描画する際、font-family リストを左から右へ見て、その字を含む最初のフォントを使います。',

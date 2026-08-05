@@ -83,6 +83,16 @@ const jsonLd = [
       {t.home.titleA}{locale === 'en' ? ' ' : ''}<span class="text-amber">{t.home.titleHi}</span>
     </h1>
     <p class="mx-auto mt-4 max-w-xl text-ink-muted">{t.home.lead}</p>
+    {/* 說明頁的入口：站上有不少功能不講就不會被發現 */}
+    <p class="mt-4">
+      <a
+        href={localizedPath('/guide', locale)}
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-text underline-offset-4 hover:underline"
+      >
+        <span class="i-ph:book-open-text" aria-hidden="true"></span>
+        {t.guide.title}
+      </a>
+    </p>
   </section>
 
   <!-- 篩選 -->

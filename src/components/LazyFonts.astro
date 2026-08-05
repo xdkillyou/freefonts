@@ -4,14 +4,18 @@
 ---
 
 <script>
-  import { injectFontCss } from '@/lib/loadFont';
+  import { injectFontCss, syncFromDom } from '@/lib/loadFont';
+  import { onPageLoad } from '@/lib/pageLifecycle';
 
   function observe() {
+    // 換頁後先讓去重快取與實際 <head> 對齊，否則新頁的字體會被誤判成已載入
+    syncFromDom();
     const els = document.querySelectorAll<HTMLElement>('[data-font-href]');
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => injectFontCss(el.dataset.fontHref!));
       return;
     }
+
     const io = new IntersectionObserver(
       (entries, obs) => {
         for (const entry of entries) {
@@ -25,7 +29,9 @@
       { rootMargin: '200px 0px' },
     );
     els.forEach((el) => io.observe(el));
+    // 換頁前收掉，避免 observer 抓著已離開文件的節點
+    return () => io.disconnect();
   }
 
-  observe();
+  onPageLoad(observe);
 </script>

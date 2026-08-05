@@ -269,6 +269,9 @@ const jsonLd = [
 </style>
 
 <script>
+  import { onPageLoad } from '@/lib/pageLifecycle';
+  import { copyWithFeedback } from '@/lib/clipboard';
+
   function setupDemo() {
     const canvas = document.querySelector<HTMLElement>('[data-demo-canvas]');
     if (canvas) {
@@ -285,21 +288,20 @@ const jsonLd = [
 
     // 複製嵌入語法
     document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
+      btn.addEventListener('click', () => {
         const code = document.getElementById(btn.dataset.copyTarget!);
         const label = btn.querySelector<HTMLElement>('[data-copy-label]');
         if (!code) return;
-        try {
-          await navigator.clipboard.writeText(code.textContent || '');
-          if (label) {
-            const prev = label.textContent;
-            label.textContent = '✓';
-            setTimeout(() => (label.textContent = prev), 1200);
-          }
-        } catch (e) {}
+        // 原本失敗時完全靜默，使用者無從得知；改用共用的回饋處理
+        copyWithFeedback(
+          code.textContent || '',
+          label,
+          { idle: label?.textContent || '', copied: '✓', failed: '✕' },
+          btn,
+        );
       });
     });
   }
 
-  setupDemo();
+  onPageLoad(setupDemo);
 </script>
