@@ -27,10 +27,14 @@ const otherLocales = locales.filter((l) => l !== locale);
 
 <header class="sticky top-0 z-40 border-b border-line/8 bg-paper/85 backdrop-blur">
   <div class="container-page flex h-14 items-center justify-between gap-3">
-    <a href={localizedPath('/', locale)} class="flex items-center gap-2 font-bold text-ink">
+    <a
+      href={localizedPath('/', locale)}
+      aria-label={t.site.name}
+      class="flex items-center gap-2 font-bold text-ink"
+    >
       <BrandMark class="h-9 w-9 shrink-0" />
-      {/* 行動版導覽多了「我有興趣」入口，站名需再收窄才不會撐破 header */}
-      <span class="max-w-[6.5rem] truncate text-sm sm:max-w-none sm:text-base">{t.site.name}</span>
+      {/* 行動版只留圖示：導覽列已有漢堡／收藏／語系／主題四個控制項，站名放不下 */}
+      <span class="hidden text-base sm:inline">{t.site.name}</span>
     </a>
     <nav aria-label="primary" class="flex items-center gap-0.5 text-sm sm:gap-1">
       <!-- 桌機：inline 連結 -->

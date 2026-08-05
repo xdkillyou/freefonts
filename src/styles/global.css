@@ -88,6 +88,24 @@
   border-radius: 3px;
 }
 
+/* <details> 下拉（漢堡選單、語系切換）的原生外觀清除。
+   Safari／WebKit 只設 list-style:none（元素上的 list-none）不夠，
+   仍會畫出預設的展開三角，必須另外關掉 ::-webkit-details-marker。 */
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::marker {
+  content: '';
+}
+
+/* iOS Safari 點擊時的灰色高亮方塊。這些控制項本身已有 border／hover／
+   :focus-visible 樣式，不需要系統再疊一層。 */
+summary,
+nav a,
+nav button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* 主題切換鈕：淺色顯示月亮（切深色），深色顯示太陽（切淺色）
    一律明確指定 display，避免 icon span 在 light 時尺寸塌成 0 而「消失」 */
 [data-theme-toggle] .icon-sun,
