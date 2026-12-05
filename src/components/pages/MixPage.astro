@@ -72,14 +72,16 @@ const jsonLd = {
         <div class="flex flex-wrap items-center gap-4 rounded-xl border border-line/12 bg-surface p-4">
           <label class="flex items-center gap-2 text-sm text-ink-soft">
             {t.mix.sizeLabel}
-            <input type="range" min="10" max="72" value="32" data-mix-size class="accent-amber" />
+            <input type="range" min="10" max="72" value="32" data-mix-size class="mix-range w-28 sm:w-36" />
             <span data-mix-size-val class="w-10 tabular-nums text-ink-muted">32</span>
           </label>
           <div class="flex items-center gap-1.5 text-sm text-ink-soft">
             {t.mix.weightLabel}
-            {[400, 500, 700].map((w) => (
-              <button type="button" class="weight-btn" data-mix-weight={w} aria-pressed={w === 400}>{w}</button>
-            ))}
+            <div class="pill-group inline-flex items-center gap-1" data-pill-radius="md" data-mix-weight-group>
+              {[400, 500, 700].map((w) => (
+                <button type="button" class="weight-btn" data-mix-weight={w} aria-pressed={w === 400}>{w}</button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -222,6 +224,7 @@ const jsonLd = {
   import { onPageLoad } from '@/lib/pageLifecycle';
   import { copyWithFeedback } from '@/lib/clipboard';
   import { trackEvent } from '@/lib/analytics';
+  import { attachSlidingPill } from '@/lib/slidingPill';
 
   interface MixFont {
     slug: string;
@@ -344,9 +347,17 @@ const jsonLd = {
     });
 
     // 字級 / 字重
+    const syncRangeFill = () => {
+      const min = Number(sizeEl.min || 10);
+      const max = Number(sizeEl.max || 72);
+      const pct = ((Number(sizeEl.value) - min) / (max - min)) * 100;
+      sizeEl.style.setProperty('--range-pct', `${pct.toFixed(1)}%`);
+    };
+    syncRangeFill();
     sizeEl.addEventListener('input', () => {
       preview.style.fontSize = `${sizeEl.value}px`;
       sizeVal.textContent = sizeEl.value;
+      syncRangeFill();
     });
     document.querySelectorAll<HTMLButtonElement>('[data-mix-weight]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -414,6 +425,13 @@ const jsonLd = {
     }
     syncText();
     render(false);
+
+    const offWeightPill = attachSlidingPill(
+      document.querySelector<HTMLElement>('[data-mix-weight-group]'),
+      '[data-mix-weight]',
+      (el) => el.getAttribute('aria-pressed') === 'true',
+    );
+    return () => offWeightPill?.();
   }
 
   onPageLoad(setupMix);

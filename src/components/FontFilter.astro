@@ -69,7 +69,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
     <span id="filter-category-label" class="text-xs font-semibold text-ink-muted">
       {t.filter.category}<span class="font-normal">{t.filter.singleSelect}</span>
     </span>
-    <div role="group" aria-labelledby="filter-category-label" class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+    <div role="group" aria-labelledby="filter-category-label" data-pill-bar="category" class="pill-group flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
       <button type="button" class="filter-chip shrink-0 is-active" aria-pressed="true" data-filter="category" data-value="all">{t.filter.all}</button>
       {
         categories.map((c) => (
@@ -85,7 +85,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
     <span id="filter-script-label" class="text-xs font-semibold text-ink-muted">
       {t.filter.script}<span class="font-normal">{t.filter.singleSelect}</span>
     </span>
-    <div role="group" aria-labelledby="filter-script-label" class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+    <div role="group" aria-labelledby="filter-script-label" data-pill-bar="script" class="pill-group flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
       <button type="button" class="filter-chip shrink-0 is-active" aria-pressed="true" data-filter="script" data-value="all">{t.filter.all}</button>
       {
         scripts.map((s) => (
@@ -112,6 +112,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
 <script>
   import { injectFontCss } from '@/lib/loadFont';
   import { onPageLoad } from '@/lib/pageLifecycle';
+  import { attachSlidingPill } from '@/lib/slidingPill';
 
   function setupFilter() {
     const root = document.querySelector<HTMLElement>('[data-font-filter]');
@@ -285,10 +286,23 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
     sortItems();
     apply(false);
 
+    const offCatPill = attachSlidingPill(
+      root.querySelector<HTMLElement>('[data-pill-bar="category"]'),
+      '.filter-chip',
+      (el) => el.classList.contains('is-active'),
+    );
+    const offScriptPill = attachSlidingPill(
+      root.querySelector<HTMLElement>('[data-pill-bar="script"]'),
+      '.filter-chip',
+      (el) => el.classList.contains('is-active'),
+    );
+
     // scroll 掛在 window 上，換頁不會自動清掉，必須解除
     return () => {
       window.removeEventListener('scroll', onScroll);
       clearTimeout(previewTimer);
+      offCatPill?.();
+      offScriptPill?.();
     };
   }
 
