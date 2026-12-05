@@ -4,7 +4,7 @@ import DonateButton from '@/components/DonateButton.astro';
 import { getUI } from '@/i18n/ui';
 import { faqs, aboutIntro, aboutServices } from '@/i18n/content';
 import { site } from '@/lib/site';
-import type { Locale } from '@/lib/i18n';
+import { type Locale, localizedPath } from '@/lib/i18n';
 
 interface Props {
   locale: Locale;
@@ -14,6 +14,9 @@ const t = getUI(locale);
 const faqList = faqs[locale];
 const intro = aboutIntro[locale];
 const services = aboutServices[locale];
+const hasDonate = Boolean(
+  site.donate.kofi || site.donate.buyMeACoffee || site.donate.githubSponsors,
+);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,23 +33,28 @@ const jsonLd = {
   <section class="container-page py-12">
     <h1 class="text-4xl font-black text-ink">{t.about.title}</h1>
 
-    <!-- 支持本站：放在最上方，讓讀者一進頁面就看得到 -->
+    {/* 支持本站：有設定贊助平台時顯示按鈕；尚未設定時引導分享與推薦字體，避免出現空承諾 */}
     <div class="mt-6 rounded-2xl border border-line/12 bg-paper-soft p-6">
       <h2 class="text-xl font-bold text-ink">{t.about.supportTitle}</h2>
-      <p class="mt-2 max-w-xl text-ink-soft">{t.about.supportText}</p>
-      {/* Ko-fi handle 未設定時 DonateButton 不渲染，連外層間距一起省略 */}
-      {site.donate.kofi && (
-        <div class="mt-4">
-          <DonateButton locale={locale} />
-        </div>
-      )}
+      <p class="mt-2 max-w-xl text-ink-soft">
+        {hasDonate ? t.about.supportText : t.about.supportFallback}
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        {hasDonate && <DonateButton locale={locale} />}
+        {!hasDonate && (
+          <a href={localizedPath('/contact', locale)} class="btn-primary text-sm">
+            <span class="i-ph:paper-plane-tilt" aria-hidden="true" />
+            <span>{t.about.supportContactCta}</span>
+          </a>
+        )}
+      </div>
     </div>
 
     <div class="mt-8 max-w-2xl space-y-4 text-lg text-ink-soft" style="line-height:1.9">
       {intro.map((p) => <p>{p}</p>)}
     </div>
 
-    <!-- 本站服務 -->
+    {/* 本站服務 */}
     <h2 class="mt-12 text-2xl font-bold text-ink">{t.about.servicesTitle}</h2>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       {

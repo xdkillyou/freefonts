@@ -5,20 +5,68 @@ import type { Locale } from '@/lib/i18n';
 
 interface Props {
   locale: Locale;
+  variant?: 'primary' | 'compact';
   class?: string;
 }
-const { locale, class: className = '' } = Astro.props;
+
+const { locale, variant = 'primary', class: className = '' } = Astro.props;
 const t = getUI(locale);
-const kofi = site.donate.kofi;
-const href = kofi ? `https://ko-fi.com/${kofi}` : '';
+
+interface DonateLink {
+  key: string;
+  href: string;
+  label: string;
+  icon: string;
+  primary: boolean;
+}
+
+const links: DonateLink[] = [];
+if (site.donate.kofi) {
+  links.push({
+    key: 'kofi',
+    href: `https://ko-fi.com/${site.donate.kofi}`,
+    label: t.donate.kofi,
+    icon: 'i-ph:coffee-fill',
+    primary: true,
+  });
+}
+if (site.donate.buyMeACoffee) {
+  links.push({
+    key: 'bmc',
+    href: `https://buymeacoffee.com/${site.donate.buyMeACoffee}`,
+    label: t.donate.bmc,
+    icon: 'i-ph:coffee',
+    primary: links.length === 0,
+  });
+}
+if (site.donate.githubSponsors) {
+  links.push({
+    key: 'github',
+    href: `https://github.com/sponsors/${site.donate.githubSponsors}`,
+    label: t.donate.github,
+    icon: 'i-ph:heart-fill',
+    primary: links.length === 0,
+  });
+}
+
+const sizeClass = variant === 'compact' ? 'px-3 py-1.5 text-xs' : 'text-sm';
 ---
 
-{/* 未設定 Ko-fi 時完全不渲染，避免把開發期的 disabled 狀態帶上線 */}
+{/* 未設定任何贊助平台時不渲染；按鈕僅用文字＋內嵌圖示，完全相容嚴格 CSP */}
 {
-  href && (
-    <a href={href} target="_blank" rel="noopener" class={`btn-primary ${className}`}>
-      <span class="i-ph:coffee-fill"></span>
-      {t.donate.active}
-    </a>
+  links.length > 0 && (
+    <div class={`flex flex-wrap items-center gap-2 ${className}`}>
+      {links.map((item) => (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={`${item.primary ? 'btn-primary' : 'btn-ghost'} ${sizeClass}`}
+        >
+          <span class={item.icon} aria-hidden="true" />
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </div>
   )
 }

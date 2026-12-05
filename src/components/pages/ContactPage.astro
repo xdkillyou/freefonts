@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { contactContent } from '@/i18n/content';
+import { type Locale, localizedPath } from '@/lib/i18n';
+import { site } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = contactContent[locale];
+
+const hasChannel = Boolean(site.contact.githubRepo || site.contact.email || site.contact.formUrl);
+const githubIssuesUrl = site.contact.githubRepo
+  ? `${site.contact.githubRepo.replace(/\/+$/, '')}/issues/new/choose`
+  : '';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: copy.title,
+  description: copy.metaDesc,
+  url: new URL(localizedPath('/contact', locale), site.url).href,
+  inLanguage: locale,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.metaDesc}
+  path={localizedPath('/contact', locale)}
+  jsonLd={jsonLd}
+>
+  <section class="container-page max-w-4xl py-12">
+    <h1 class="text-4xl font-black text-ink">{copy.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-soft" style="line-height:1.85">{copy.lead}</p>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        copy.cards.map((card) => (
+          <article class="flex flex-col rounded-2xl border border-line/12 bg-surface p-6">
+            <div class="flex items-center gap-2.5">
+              {card.key === 'license' && (
+                <span class="i-ph:warning-circle text-2xl text-amber" aria-hidden="true" />
+              )}
+              {card.key === 'suggest' && (
+                <span class="i-ph:sparkle text-2xl text-amber" aria-hidden="true" />
+              )}
+              {card.key === 'author' && (
+                <span class="i-ph:pen-nib text-2xl text-amber" aria-hidden="true" />
+              )}
+              <h2 class="text-lg font-bold text-ink">{card.title}</h2>
+            </div>
+            <p class="mt-3 text-sm text-ink-soft" style="line-height:1.7">{card.desc}</p>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-muted">
+              {card.checklist.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-2xl border border-line/12 bg-paper-soft p-6">
+      <h2 class="text-xl font-bold text-ink">{copy.channelsTitle}</h2>
+
+      {
+        hasChannel ? (
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            {githubIssuesUrl && (
+              <a
+                href={githubIssuesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary text-sm"
+              >
+                <span class="i-ph:github-logo" aria-hidden="true" />
+                <span>{copy.channelGithub}</span>
+              </a>
+            )}
+            {site.contact.formUrl && (
+              <a
+                href={site.contact.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost text-sm"
+              >
+                <span class="i-ph:note-pencil" aria-hidden="true" />
+                <span>{copy.channelForm}</span>
+              </a>
+            )}
+            {site.contact.email && (
+              <a href={`mailto:${site.contact.email}`} class="btn-ghost text-sm">
+                <span class="i-ph:envelope-simple" aria-hidden="true" />
+                <span>{copy.channelEmail}: {site.contact.email}</span>
+              </a>
+            )}
+          </div>
+        ) : (
+          <div class="mt-3">
+            <p class="font-semibold text-ink">{copy.channelFallbackTitle}</p>
+            <p class="mt-1.5 max-w-2xl text-sm text-ink-soft" style="line-height:1.75">
+              {copy.channelFallbackDesc}
+            </p>
+            <p class="mt-4">
+              <a href={localizedPath('/license', locale)} class="btn-ghost text-sm">
+                <span class="i-ph:seal-check" aria-hidden="true" />
+                <span>{copy.licenseLinkLabel}</span>
+              </a>
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

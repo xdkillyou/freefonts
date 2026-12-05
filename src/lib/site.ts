@@ -10,9 +10,16 @@ export const site = {
 
   /** 贊助平台帳號：填入對應 handle 後贊助按鈕會自動啟用 */
   donate: {
-    kofi: '', // 例如 'yourname'（https://ko-fi.com/yourname）
-    buyMeACoffee: '', // 例如 'yourname'（https://buymeacoffee.com/yourname）
+    kofi: '', // 例如 'freefontsforwork'（https://ko-fi.com/freefontsforwork）
+    buyMeACoffee: '', // 例如 'freefontsforwork'（https://buymeacoffee.com/freefontsforwork）
     githubSponsors: '', // 例如 'yourname'（https://github.com/sponsors/yourname）
+  },
+
+  /** 聯絡與回報管道（留空則不在頁面上露出無效連結） */
+  contact: {
+    email: '', // 例如 'hello@freefontsforwork.com'
+    githubRepo: '', // 例如 'https://github.com/yourname/font-web'
+    formUrl: '', // 例如 Tally / Google Forms 連結
   },
 
   /**

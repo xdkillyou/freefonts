@@ -553,3 +553,320 @@ export const misconceptions: Record<Locale, QA[]> = {
     },
   ],
 };
+
+export interface PolicySection {
+  title: string;
+  body: string[];
+}
+
+export interface PrivacyCopy {
+  title: string;
+  metaDesc: string;
+  lead: string;
+  updatedLabel: string;
+  updatedDate: string;
+  sections: PolicySection[];
+  contactPrompt: string;
+  contactLinkLabel: string;
+}
+
+/** 隱私權政策頁內容（三語系） */
+export const privacyContent: Record<Locale, PrivacyCopy> = {
+  'zh-Hant': {
+    title: '隱私權政策',
+    metaDesc:
+      '了解 Free Fonts for Work 如何處理瀏覽資料、本機儲存空間（localStorage）、Vercel Web Analytics 與第三方字體 CDN 連線。',
+    lead: 'Free Fonts for Work 是純靜態網站，沒有會員帳號、不設定追蹤型 Cookie，也不收集個人身份資訊。以下透明說明你瀏覽本站時發生的所有資料與網路連線。',
+    updatedLabel: '最後更新',
+    updatedDate: '2026-12-05',
+    sections: [
+      {
+        title: '1. 我們不收集的資料',
+        body: [
+          '本站沒有註冊或登入機制、沒有後端資料庫，也不會在你的瀏覽器中植入跨站廣告追蹤 Cookie。',
+        ],
+      },
+      {
+        title: '2. 匿名流量統計（Vercel Web Analytics）',
+        body: [
+          '本站使用 Vercel Web Analytics 統計頁面瀏覽量與基本互動事件（例如複製嵌入語法、點擊取得字體與收藏次數），協助我們了解哪些字體與功能最有幫助。',
+          'Vercel Web Analytics 為無 Cookie（cookieless）統計服務，不跨站追蹤個別訪客，僅提供彙總後的匿名數據。',
+        ],
+      },
+      {
+        title: '3. 本機儲存空間（localStorage 與 sessionStorage）',
+        body: [
+          '為了記住你的介面偏好，本站會在你的瀏覽器本機儲存以下項目：深色／淺色主題（theme）、手動選擇的語系（lang）、單次工作階段語系自動導向標記（langRedirected），以及你的「我有興趣」字體清單（fav-fonts）。',
+          '這些資料僅存在你的裝置上，不會上傳至任何伺服器；清除瀏覽資料即可隨時刪除。',
+        ],
+      },
+      {
+        title: '4. 第三方字體 CDN 連線（Google Fonts 與 emfont）',
+        body: [
+          '本站不自行託管字型檔。當你瀏覽字體預覽卡片、示範網站或字體組合器時，你的瀏覽器會直接向 Google Fonts（fonts.googleapis.com / fonts.gstatic.com）與 emfont（font.emtech.cc）發送標準 HTTP 請求以載入字體子集。',
+          '依照網路通訊協定運作方式，這些第三方 CDN 會收到你的 IP 位址與瀏覽器 User-Agent。關於 Google Fonts 的隱私權說明，請參閱 Google 官方隱私權政策（policies.google.com/privacy）。',
+        ],
+      },
+      {
+        title: '5. 外部連結',
+        body: [
+          '每款字體頁的「取得字體」與授權原文連結皆指向官方來源（如 Google Fonts、GitHub 專案頁或字型開發者網站），該等網站適用各自的隱私權條款。',
+        ],
+      },
+    ],
+    contactPrompt: '若你對本站的隱私權說明有任何疑問，歡迎透過聯絡頁與我們聯繫。',
+    contactLinkLabel: '前往聯絡與回報頁',
+  },
+  en: {
+    title: 'Privacy Policy',
+    metaDesc:
+      'How Free Fonts for Work handles analytics, browser localStorage, and third-party font CDN requests (Google Fonts and emfont).',
+    lead: 'Free Fonts for Work is a fully static website with no user accounts, no tracking cookies, and no personal data collection. Here is a transparent summary of everything that happens when you browse this site.',
+    updatedLabel: 'Last updated',
+    updatedDate: '2026-12-05',
+    sections: [
+      {
+        title: '1. Data we do not collect',
+        body: [
+          'This site has no registration, login, backend database, or cross-site advertising cookies. We do not build user profiles or sell personal data.',
+        ],
+      },
+      {
+        title: '2. Privacy-friendly analytics (Vercel Web Analytics)',
+        body: [
+          'We use Vercel Web Analytics to measure aggregate page views and basic feature interactions (such as copying embed code, clicking “Get font”, and starring fonts) so we know what helps visitors most.',
+          'Vercel Web Analytics is cookieless and does not track individuals across websites; we only see aggregated metrics.',
+        ],
+      },
+      {
+        title: '3. Local browser storage (localStorage & sessionStorage)',
+        body: [
+          'To remember your preferences, this site stores small keys locally in your browser: light/dark theme (theme), selected interface language (lang), a per-session redirect flag (langRedirected), and your Shortlist of starred fonts (fav-fonts).',
+          'These values never leave your device and are never uploaded to any server. Clearing your browser site data removes them immediately.',
+        ],
+      },
+      {
+        title: '4. Third-party font CDNs (Google Fonts & emfont)',
+        body: [
+          'We do not re-host font files on our own servers. When you preview fonts on cards, demo pages, or the Font Stack Playground, your browser requests subsetted stylesheets and font files directly from Google Fonts (fonts.googleapis.com / fonts.gstatic.com) and emfont (font.emtech.cc).',
+          'As with any standard web request, those third-party CDNs receive your IP address and browser User-Agent. For details on how Google handles requests, please review Google’s Privacy Policy (policies.google.com/privacy).',
+        ],
+      },
+      {
+        title: '5. External links',
+        body: [
+          '“Get font” and license links take you directly to official upstream sources (such as Google Fonts, GitHub repositories, or foundry pages), which are governed by their own privacy policies.',
+        ],
+      },
+    ],
+    contactPrompt: 'If you have questions about this privacy notice, feel free to reach out via our Contact page.',
+    contactLinkLabel: 'Go to Contact & Report',
+  },
+  ja: {
+    title: 'プライバシーポリシー',
+    metaDesc:
+      'Free Fonts for Work におけるアクセス解析、localStorage の利用、および Google Fonts や emfont などの外部フォント CDN 通信について説明します。',
+    lead: 'Free Fonts for Work は完全な静的サイトです。アカウント登録やトラッキング Cookie は使用せず、個人を特定する情報も収集しません。閲覧時に発生するデータ処理と外部通信を以下に明示します。',
+    updatedLabel: '最終更新日',
+    updatedDate: '2026-12-05',
+    sections: [
+      {
+        title: '1. 収集しない情報',
+        body: [
+          '本サイトには会員登録・ログイン機能、バックエンドデータベース、クロスサイト追跡用の広告 Cookie は一切ありません。',
+        ],
+      },
+      {
+        title: '2. 匿名アクセス解析（Vercel Web Analytics）',
+        body: [
+          'どのフォントや機能が役立っているかを把握するため、Vercel Web Analytics を用いてページビューおよび基本的な操作イベント（コードコピー、「フォントを入手」クリック、お気に入り登録など）を集計しています。',
+          'Vercel Web Analytics は Cookie を使用しない（cookieless）解析ツールであり、個人を跨いで追跡せず、集計データのみを扱います。',
+        ],
+      },
+      {
+        title: '3. ブラウザのローカル保存（localStorage / sessionStorage）',
+        body: [
+          '表示設定を保持するため、お使いのブラウザ内にテーマ設定（theme）、選択言語（lang）、セッション内の言語リダイレクト判定（langRedirected）、「気になる」フォント一覧（fav-fonts）を保存します。',
+          'これらのデータはお使いの端末内にのみ保存され、サーバーへ送信されることはありません。ブラウザのサイトデータを消去するといつでも削除できます。',
+        ],
+      },
+      {
+        title: '4. 外部フォント CDN との通信（Google Fonts・emfont）',
+        body: [
+          '本サイトはフォントファイルを自前で再配布していません。カード一覧、デモサイト、フォント組み合わせツールを表示する際、ブラウザは Google Fonts（fonts.googleapis.com / fonts.gstatic.com）や emfont（font.emtech.cc）から直接フォントのサブセットを取得します。',
+          '通常の HTTP 通信の仕組み上、これらの外部 CDN にはお客様の IP アドレスや User-Agent が送信されます。Google の取り扱いについては Google プライバシーポリシー（policies.google.com/privacy）をご参照ください。',
+        ],
+      },
+      {
+        title: '5. 外部リンクについて',
+        body: [
+          '各フォントページの「フォントを入手」およびライセンス原文リンクは、公式配布元（Google Fonts、GitHub リポジトリ、制作者公式サイトなど）へ移動します。移動先サイトのプライバシーポリシーに従ってください。',
+        ],
+      },
+    ],
+    contactPrompt: 'プライバシーに関するご質問がある場合は、お問い合わせページよりご連絡ください。',
+    contactLinkLabel: 'お問い合わせ・報告ページへ',
+  },
+};
+
+export interface ContactCopy {
+  title: string;
+  metaDesc: string;
+  lead: string;
+  cards: {
+    key: 'license' | 'suggest' | 'author';
+    title: string;
+    desc: string;
+    checklist: string[];
+  }[];
+  channelsTitle: string;
+  channelGithub: string;
+  channelGithubDesc: string;
+  channelEmail: string;
+  channelForm: string;
+  channelFallbackTitle: string;
+  channelFallbackDesc: string;
+  licenseLinkLabel: string;
+}
+
+/** 聯絡與回報頁內容（三語系） */
+export const contactContent: Record<Locale, ContactCopy> = {
+  'zh-Hant': {
+    title: '聯絡與回報',
+    metaDesc:
+      '回報字體授權錯誤或失效連結、推薦符合 A 級開源授權的免費商用字體，或以字體作者身分聯繫 Free Fonts for Work。',
+    lead: '發現授權標示有誤、下載連結失效，或想推薦一款優質的開源免費商用字體？歡迎透過下方管道告訴我們。',
+    cards: [
+      {
+        key: 'license',
+        title: '回報授權錯誤或死連結',
+        desc: '我們重視每一筆授權資訊的準確性。如果發現條款更新、連結失效或字體無法載入，請提供：',
+        checklist: [
+          '字體名稱或本站頁面網址',
+          '問題說明（例如授權異動、連結 404、字重缺漏）',
+          '官方來源或授權原文連結',
+        ],
+      },
+      {
+        key: 'suggest',
+        title: '推薦收錄開源字體',
+        desc: '本站目前僅收錄 A 級開源授權字體，推薦前請先確認符合以下條件：',
+        checklist: [
+          '授權為 SIL OFL 1.1、Apache 2.0、MIT、CC0 或 Ubuntu Font License',
+          '具有公開可查的官方下載與授權原文頁面',
+          '支援子集化或分塊載入（如 Google Fonts、jsDelivr dynamic-subset、emfont）',
+        ],
+      },
+      {
+        key: 'author',
+        title: '字體作者與字型廠聯繫',
+        desc: '如果你是已收錄字體的作者或維護者，想更新設計師署名、官方連結、預覽句或授權備註，隨時歡迎聯繫我們協助調整。',
+        checklist: [
+          '字體名稱與你希望更新的欄位',
+          '官方網站或 GitHub 專案連結',
+        ],
+      },
+    ],
+    channelsTitle: '聯繫管道',
+    channelGithub: '在 GitHub 開啟 Issue',
+    channelGithubDesc: '適合回報授權異動、死連結或公開推薦開源字體。',
+    channelEmail: '寄送 Email',
+    channelForm: '填寫線上回報／推薦表單',
+    channelFallbackTitle: '公開回報與推薦管道準備中',
+    channelFallbackDesc:
+      '我們正在整理公開 GitHub Repository 與專屬聯絡信箱。在這之前，你也可以先查看授權說明頁了解收錄準則。',
+    licenseLinkLabel: '查看授權說明與收錄原則',
+  },
+  en: {
+    title: 'Contact & Report',
+    metaDesc:
+      'Report a license error or broken download link, suggest a Tier A open-source font, or reach out as a typeface author to Free Fonts for Work.',
+    lead: 'Spotted a license discrepancy, broken download link, or an open-source typeface we should add? Here is how to reach us.',
+    cards: [
+      {
+        key: 'license',
+        title: 'Report a license error or broken link',
+        desc: 'Accuracy is our top priority. If a license changed, a download URL broke, or a preview fails to load, please include:',
+        checklist: [
+          'Font name or page URL on Free Fonts for Work',
+          'What went wrong (license update, 404 link, missing weights)',
+          'Link to the official upstream page or LICENSE file',
+        ],
+      },
+      {
+        key: 'suggest',
+        title: 'Suggest an open-source font',
+        desc: 'We currently only list Tier A open-source typefaces. Before suggesting a font, please check:',
+        checklist: [
+          'Licensed under SIL OFL 1.1, Apache 2.0, MIT, CC0, or Ubuntu Font License',
+          'Has a verifiable official download and license URL',
+          'Supports subsetting or split unicode-range web delivery (Google Fonts, jsDelivr dynamic-subset, emfont)',
+        ],
+      },
+      {
+        key: 'author',
+        title: 'Type designers & maintainers',
+        desc: 'If you created or maintain a listed typeface and want to update credits, official download URLs, sample text, or license notes, we are happy to update it promptly.',
+        checklist: [
+          'Typeface name and requested updates',
+          'Official website or GitHub repository link',
+        ],
+      },
+    ],
+    channelsTitle: 'How to reach us',
+    channelGithub: 'Open a GitHub Issue',
+    channelGithubDesc: 'Best for license reports, broken links, and open-source font suggestions.',
+    channelEmail: 'Send an email',
+    channelForm: 'Submit via feedback form',
+    channelFallbackTitle: 'Public submission channels coming soon',
+    channelFallbackDesc:
+      'We are finalizing our public GitHub issue tracker and contact inbox. In the meantime, you can review our open-source license criteria.',
+    licenseLinkLabel: 'Read our license guide',
+  },
+  ja: {
+    title: 'お問い合わせ・報告',
+    metaDesc:
+      'ライセンス表記の誤りやリンク切れの報告、オープンソース商用無料フォントの推薦、制作者様からのご連絡はこちら。',
+    lead: 'ライセンス情報の誤りやリンク切れを見つけた場合、または掲載してほしいオープンソースフォントがある場合は、以下の窓口からご連絡ください。',
+    cards: [
+      {
+        key: 'license',
+        title: 'ライセンス誤記・リンク切れの報告',
+        desc: '情報の正確さを最優先にしています。条件変更やリンク切れ、表示不具合を見つけた際は以下をお知らせください：',
+        checklist: [
+          'フォント名または本サイトのページ URL',
+          '問題の内容（ライセンス変更、404 リンク、ウェイト不足など）',
+          '公式ページまたはライセンス原文の URL',
+        ],
+      },
+      {
+        key: 'suggest',
+        title: 'オープンソースフォントの推薦',
+        desc: '本サイトでは現在、オープンソースライセンスのフォントのみを掲載しています。以下の条件をご確認ください：',
+        checklist: [
+          'SIL OFL 1.1・Apache 2.0・MIT・CC0・Ubuntu Font License のいずれか',
+          '公式の配布ページおよびライセンス原文が確認できること',
+          'サブセット化や分割配信（Google Fonts・jsDelivr 等）に対応していること',
+        ],
+      },
+      {
+        key: 'author',
+        title: 'フォント制作者・メンテナーの方へ',
+        desc: '掲載フォントの制作者様で、クレジット表記・公式配布リンク・サンプル文・ライセンス注記の修正をご希望の場合は、速やかに対応いたします。',
+        checklist: [
+          'フォント名と修正希望内容',
+          '公式サイトまたは GitHub リポジトリの URL',
+        ],
+      },
+    ],
+    channelsTitle: '連絡窓口',
+    channelGithub: 'GitHub で Issue を作成',
+    channelGithubDesc: 'ライセンス報告・リンク切れ・フォント推薦に最適です。',
+    channelEmail: 'メールを送る',
+    channelForm: '報告・推薦フォームを開く',
+    channelFallbackTitle: '公開窓口を準備中です',
+    channelFallbackDesc:
+      '現在、公開 GitHub リポジトリおよび専用連絡先を整備しています。それまでの間、ライセンス解説ページで掲載基準をご確認いただけます。',
+    licenseLinkLabel: 'ライセンス解説を見る',
+  },
+};

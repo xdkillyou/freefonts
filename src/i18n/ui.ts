@@ -16,11 +16,22 @@ export const ui = {
       about: '關於',
     },
     langSwitch: { label: '語言' },
-    donate: { active: '請我喝咖啡', inactive: '支持我們', notSet: '尚未設定 Ko-fi 帳號' },
+    donate: {
+      active: '請我喝咖啡',
+      inactive: '支持我們',
+      notSet: '尚未設定贊助帳號',
+      kofi: '在 Ko-fi 贊助',
+      bmc: 'Buy Me a Coffee',
+      github: 'GitHub Sponsors',
+    },
     footer: {
-      note: '所有字體皆確認為免費商用授權。使用前仍建議至各字體官方頁確認最新授權條款。',
+      note: '全站僅收錄 A 級開源免費商用字體。正式商用前仍建議至官方頁面確認最新授權條款。',
+      exploreTitle: '探索工具',
+      infoTitle: '說明與資訊',
       license: '授權說明',
       about: '關於本站',
+      privacy: '隱私權政策',
+      contact: '聯絡與回報',
     },
     home: {
       metaTitle: '免費商用中英文字體庫',
@@ -133,7 +144,10 @@ export const ui = {
       faqTitle: '常見問題',
       supportTitle: '支持這個專案',
       supportText:
-        '本站免費且無惱人的彈窗廣告。如果它幫上了你，歡迎請我喝杯咖啡，讓它能持續維護與新增更多字體。',
+        '本站免費且無惱人的彈窗廣告。如果它幫上了你，歡迎透過下方平台請我喝杯咖啡，讓它能持續維護與新增更多開源字體。',
+      supportFallback:
+        '本站免費且無惱人的彈窗廣告。如果這個網站幫上了你，歡迎把它分享給設計與開發朋友，或到聯絡頁推薦好用的開源商用字體——贊助管道也即將開放。',
+      supportContactCta: '推薦字體或聯絡我們',
     },
     guide: {
       title: '使用說明',
@@ -234,11 +248,22 @@ export const ui = {
       about: 'About',
     },
     langSwitch: { label: 'Language' },
-    donate: { active: 'Buy me a coffee', inactive: 'Support us', notSet: 'Ko-fi not configured yet' },
+    donate: {
+      active: 'Buy me a coffee',
+      inactive: 'Support us',
+      notSet: 'Sponsor links not configured yet',
+      kofi: 'Support on Ko-fi',
+      bmc: 'Buy Me a Coffee',
+      github: 'GitHub Sponsors',
+    },
     footer: {
-      note: 'Every font here is verified free for commercial use. Always double-check the latest terms on each font’s official page before use.',
+      note: '100% Tier A open-source, free-for-commercial fonts. Always double-check the latest terms on each font’s official page before use.',
+      exploreTitle: 'Explore',
+      infoTitle: 'Info & Trust',
       license: 'Licenses',
       about: 'About',
+      privacy: 'Privacy',
+      contact: 'Contact & Report',
     },
     home: {
       metaTitle: 'Free-for-commercial CJK & Latin Font Library',
@@ -353,7 +378,10 @@ export const ui = {
       faqTitle: 'FAQ',
       supportTitle: 'Support this project',
       supportText:
-        'This site is free and has no annoying pop-up ads. If it helped you, consider buying me a coffee so it can keep running and add more fonts.',
+        'This site is free and has no annoying pop-up ads. If it helped you, consider supporting maintenance and new open-source font additions via any platform below.',
+      supportFallback:
+        'This site is free and has no annoying pop-up ads. If it helped you, share it with fellow designers and developers or suggest an open-source typeface on our Contact page — direct sponsorship options are coming soon.',
+      supportContactCta: 'Suggest a font or get in touch',
     },
     guide: {
       title: 'How to use',
@@ -454,11 +482,22 @@ export const ui = {
       about: 'このサイト',
     },
     langSwitch: { label: '言語' },
-    donate: { active: 'コーヒーを1杯おごる', inactive: '応援する', notSet: 'Ko-fi は未設定です' },
+    donate: {
+      active: 'コーヒーを1杯おごる',
+      inactive: '応援する',
+      notSet: '支援リンクは未設定です',
+      kofi: 'Ko-fi で応援',
+      bmc: 'Buy Me a Coffee',
+      github: 'GitHub Sponsors',
+    },
     footer: {
-      note: '掲載フォントはすべて商用利用可として確認済みです。使用前に各フォントの公式ページで最新のライセンスをご確認ください。',
+      note: '掲載フォントはすべてオープンソースの商用無料ライセンスです。使用前に各フォントの公式ページで最新の条件をご確認ください。',
+      exploreTitle: 'ツール',
+      infoTitle: 'サイト情報',
       license: 'ライセンス',
       about: 'このサイトについて',
+      privacy: 'プライバシーポリシー',
+      contact: 'お問い合わせ・報告',
     },
     home: {
       metaTitle: '商用無料の日本語・中国語・欧文フォントライブラリ',
@@ -572,7 +611,10 @@ export const ui = {
       faqTitle: 'よくある質問',
       supportTitle: 'このプロジェクトを応援',
       supportText:
-        'このサイトは無料で、煩わしいポップアップ広告もありません。役立ったら、コーヒー一杯の応援で継続とフォント追加を支えていただけると嬉しいです。',
+        'このサイトは無料で、煩わしいポップアップ広告もありません。役立ったら、下のプラットフォームから継続とフォント追加を応援していただけると嬉しいです。',
+      supportFallback:
+        'このサイトは無料で、煩わしいポップアップ広告もありません。役立ったらデザイナーや開発者の仲間に共有したり、お問い合わせページからオープンソースフォントを提案してください。直接の支援リンクも順次準備中です。',
+      supportContactCta: 'フォント提案・お問い合わせ',
     },
     guide: {
       title: '使い方',

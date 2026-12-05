@@ -2,6 +2,7 @@
 import DonateButton from './DonateButton.astro';
 import { getUI } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
+import { site } from '@/lib/site';
 
 interface Props {
   locale: Locale;
@@ -9,24 +10,86 @@ interface Props {
 const { locale } = Astro.props;
 const t = getUI(locale);
 const year = new Date().getFullYear();
+
+const exploreLinks = [
+  { href: localizedPath('/', locale), label: t.nav.library },
+  { href: localizedPath('/mix', locale), label: t.nav.mixer },
+  { href: localizedPath('/favorites', locale), label: t.fav.navLabel },
+  { href: localizedPath('/guide', locale), label: t.nav.guide },
+];
+
+const infoLinks = [
+  { href: localizedPath('/license', locale), label: t.footer.license },
+  { href: localizedPath('/about', locale), label: t.footer.about },
+  { href: localizedPath('/privacy', locale), label: t.footer.privacy },
+  { href: localizedPath('/contact', locale), label: t.footer.contact },
+];
 ---
 
 <footer class="mt-16 border-t border-line/8 bg-paper-soft">
-  <div class="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-    <div class="max-w-md">
-      <p class="font-bold text-ink">{t.site.name}</p>
-      <p class="mt-1 text-sm text-ink-muted">{t.footer.note}</p>
-      <p class="mt-2 text-xs text-ink-muted">
-        <a class="underline hover:text-ink" href={localizedPath('/guide', locale)}>{t.nav.guide}</a>
-        ・
-        <a class="underline hover:text-ink" href={localizedPath('/license', locale)}>{t.footer.license}</a>
-        ・
-        <a class="underline hover:text-ink" href={localizedPath('/about', locale)}>{t.footer.about}</a>
-      </p>
+  <div class="container-page py-10">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_1fr_1fr]">
+      <div class="max-w-md">
+        <p class="font-bold text-ink">{t.site.name}</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{t.footer.note}</p>
+        <div class="mt-4">
+          <DonateButton locale={locale} variant="compact" />
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          {t.footer.exploreTitle}
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+          {
+            exploreLinks.map((item) => (
+              <li>
+                <a class="transition-colors hover:text-ink hover:underline" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          {t.footer.infoTitle}
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+          {
+            infoLinks.map((item) => (
+              <li>
+                <a class="transition-colors hover:text-ink hover:underline" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          {
+            site.contact.githubRepo && (
+              <li>
+                <a
+                  class="inline-flex items-center gap-1 transition-colors hover:text-ink hover:underline"
+                  href={site.contact.githubRepo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="i-ph:github-logo" aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
     </div>
-    <div class="flex flex-col items-start gap-3 sm:items-end">
-      <DonateButton locale={locale} />
-      <p class="text-xs text-ink-muted">© {year} {t.site.name}</p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line/8 pt-6 text-xs text-ink-muted">
+      <p>© {year} {t.site.name}</p>
+      <p>freefontsforwork.com</p>
     </div>
   </div>
 </footer>
