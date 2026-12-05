@@ -1,0 +1,24 @@
+name:
+  en: Sawarabi Mincho
+  zh: 早蕨明朝
+designer: mshio
+category: serif
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Sawarabi Mincho
+  subsetStrategy: google-text
+previewText: やわらかな 明朝 0123
+downloadUrl: https://fonts.google.com/specimen/Sawarabi+Mincho
+featured: false

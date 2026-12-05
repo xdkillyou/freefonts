@@ -1,0 +1,30 @@
+name:
+  en: M PLUS 1p
+  zh: M PLUS 1p
+designer: Coji Morishita / M+ FONTS
+category: sans
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 100
+  - 300
+  - 400
+  - 500
+  - 700
+  - 800
+  - 900
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: M PLUS 1p
+  subsetStrategy: google-text
+previewText: すっきり ゴシック 0123
+downloadUrl: https://fonts.google.com/specimen/M+PLUS+1p
+featured: false

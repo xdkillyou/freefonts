@@ -1,0 +1,29 @@
+name:
+  en: Source Sans 3
+  zh: Source Sans 3
+designer: Paul D. Hunt
+category: sans
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+  - 900
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Source Sans 3
+  subsetStrategy: google-text
+previewText: Adobe Open Sans 2026
+downloadUrl: https://fonts.google.com/specimen/Source+Sans+3
+featured: false

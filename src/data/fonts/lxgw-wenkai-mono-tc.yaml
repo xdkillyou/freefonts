@@ -1,0 +1,26 @@
+name:
+  en: LXGW WenKai Mono TC
+  zh: 霞鶩文楷 等寬
+designer: 落霞孤鶩 (lxgw)
+category: mono
+scripts:
+  - zh-Hant
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: LXGW WenKai Mono TC
+  subsetStrategy: google-text
+previewText: 等寬楷書 Mono 0123
+downloadUrl: https://fonts.google.com/specimen/LXGW+WenKai+Mono+TC
+featured: false

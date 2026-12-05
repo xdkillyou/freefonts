@@ -1,0 +1,23 @@
+name:
+  en: Bebas Neue
+  zh: Bebas Neue
+designer: Ryoichi Tsunekawa
+category: display
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Bebas Neue
+  subsetStrategy: google-text
+previewText: BOLD POSTER DISPLAY
+downloadUrl: https://fonts.google.com/specimen/Bebas+Neue
+featured: false

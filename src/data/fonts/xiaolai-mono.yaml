@@ -1,0 +1,25 @@
+name:
+  en: Xiaolai Mono
+  zh: 小賴等寬
+designer: Lxgw
+category: mono
+scripts:
+  - zh-Hant
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: cdn
+  provider: emfont
+  family: XiaoLaiMono
+  cssUrl: https://font.emtech.cc/css/XiaoLaiMono
+  subsetStrategy: unicode-range-split
+previewText: 小賴等寬 Mono 0123
+downloadUrl: https://github.com/lxgw/kose-font
+featured: false

@@ -1,0 +1,26 @@
+name:
+  en: EB Garamond
+  zh: EB Garamond
+designer: Georg Duffner
+category: serif
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: EB Garamond
+  subsetStrategy: google-text
+previewText: Classic Old-style 1592
+downloadUrl: https://fonts.google.com/specimen/EB+Garamond
+featured: false

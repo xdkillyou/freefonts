@@ -73,6 +73,8 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 <title>{fullTitle}</title>
 <meta name="description" content={desc} />
+{site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
+{site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 {/* noindex 頁（404 等）不宣告 canonical / hreflang，避免與 noindex 互相矛盾 */}

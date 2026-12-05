@@ -1,0 +1,27 @@
+name:
+  en: Oswald
+  zh: Oswald
+designer: Vernon Adams
+category: sans
+scripts:
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Oswald
+  subsetStrategy: google-text
+previewText: CONDENSED HEADLINES
+downloadUrl: https://fonts.google.com/specimen/Oswald
+featured: false

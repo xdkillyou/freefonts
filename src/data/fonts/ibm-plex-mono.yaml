@@ -1,0 +1,28 @@
+name:
+  en: IBM Plex Mono
+  zh: IBM Plex Mono
+designer: Mike Abbink / Bold Monday
+category: mono
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: IBM Plex Mono
+  subsetStrategy: google-text
+previewText: let plex = mono(0x2A);
+downloadUrl: https://fonts.google.com/specimen/IBM+Plex+Mono
+featured: false

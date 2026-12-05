@@ -221,6 +221,7 @@ const jsonLd = {
   import { esc } from '@/lib/html';
   import { onPageLoad } from '@/lib/pageLifecycle';
   import { copyWithFeedback } from '@/lib/clipboard';
+  import { trackEvent } from '@/lib/analytics';
 
   interface MixFont {
     slug: string;
@@ -371,6 +372,7 @@ const jsonLd = {
     const copyBtn = document.querySelector<HTMLButtonElement>('[data-mix-copy]');
     const copyLabel = document.querySelector<HTMLElement>('[data-mix-copy-label]');
     copyBtn?.addEventListener('click', () => {
+      trackEvent('copy_mix_css', { count: stack.length });
       copyWithFeedback(
         cssEl.textContent || '',
         copyLabel,
@@ -383,6 +385,7 @@ const jsonLd = {
     const shareBtn = document.querySelector<HTMLButtonElement>('[data-mix-share]');
     const shareLabel = document.querySelector<HTMLElement>('[data-mix-share-label]');
     shareBtn?.addEventListener('click', () => {
+      trackEvent('share_mix', { count: stack.length });
       copyWithFeedback(
         location.href,
         shareLabel,

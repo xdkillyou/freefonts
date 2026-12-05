@@ -1,0 +1,28 @@
+name:
+  en: Open Sans
+  zh: Open Sans
+designer: Steve Matteson
+category: sans
+scripts:
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+  - 800
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Open Sans
+  subsetStrategy: google-text
+previewText: Humanist UI Sans 42
+downloadUrl: https://fonts.google.com/specimen/Open+Sans
+featured: false

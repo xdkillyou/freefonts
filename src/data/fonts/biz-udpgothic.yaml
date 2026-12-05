@@ -1,0 +1,25 @@
+name:
+  en: BIZ UDPGothic
+  zh: BIZ UDP 黑體
+designer: Morisawa
+category: sans
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 400
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: BIZ UDPGothic
+  subsetStrategy: google-text
+previewText: ユニバーサル UD 0123
+downloadUrl: https://fonts.google.com/specimen/BIZ+UDPGothic
+featured: false

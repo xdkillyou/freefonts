@@ -1,0 +1,27 @@
+name:
+  en: JetBrains Mono
+  zh: JetBrains Mono
+designer: JetBrains
+category: mono
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 400
+  - 500
+  - 700
+  - 800
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: JetBrains Mono
+  subsetStrategy: google-text
+previewText: const code = () => 0x1F;
+downloadUrl: https://fonts.google.com/specimen/JetBrains+Mono
+featured: false

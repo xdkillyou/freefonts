@@ -1,0 +1,26 @@
+name:
+  en: Rubik
+  zh: Rubik
+designer: Hubert & Fischer
+category: sans
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Rubik
+  subsetStrategy: google-text
+previewText: Rounded Corner Sans
+downloadUrl: https://fonts.google.com/specimen/Rubik
+featured: false

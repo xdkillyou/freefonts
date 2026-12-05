@@ -1,0 +1,25 @@
+name:
+  en: Space Mono
+  zh: Space Mono
+designer: Colophon
+category: mono
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 400
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Space Mono
+  subsetStrategy: google-text
+previewText: let space = mono[42];
+downloadUrl: https://fonts.google.com/specimen/Space+Mono
+featured: false

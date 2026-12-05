@@ -1,0 +1,28 @@
+name:
+  en: Zen Kaku Gothic New
+  zh: Zen 角黑體 New
+designer: Yoshimichi Ohira
+category: sans
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 500
+  - 700
+  - 900
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Zen Kaku Gothic New
+  subsetStrategy: google-text
+previewText: 整った 角ゴシック 0123
+downloadUrl: https://fonts.google.com/specimen/Zen+Kaku+Gothic+New
+featured: false

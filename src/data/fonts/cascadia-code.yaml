@@ -1,0 +1,28 @@
+name:
+  en: Cascadia Code
+  zh: Cascadia Code
+designer: Aaron Bell / Microsoft
+category: mono
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Cascadia Code
+  subsetStrategy: google-text
+previewText: if (x != y) => 0b1010;
+downloadUrl: https://fonts.google.com/specimen/Cascadia+Code
+featured: false

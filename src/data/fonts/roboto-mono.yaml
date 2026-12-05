@@ -1,0 +1,27 @@
+name:
+  en: Roboto Mono
+  zh: Roboto Mono
+designer: Christian Robertson
+category: mono
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 300
+  - 400
+  - 500
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Roboto Mono
+  subsetStrategy: google-text
+previewText: const x = 0xFF; // mono
+downloadUrl: https://fonts.google.com/specimen/Roboto+Mono
+featured: false

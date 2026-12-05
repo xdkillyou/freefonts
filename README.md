@@ -1,4 +1,4 @@
-# 免費商用字體庫 · Free Commercial Fonts
+# Free Fonts for Work
 
 精選**可完全免費商用**的中／日／英字體展示站。卡片即時預覽、示範網站實際套用、字體組合器、授權說明。
 
@@ -18,16 +18,21 @@ npm run dev        # 開發伺服器
 npm run build      # 建置到 dist/（目前 268 頁）
 npm run preview    # 預覽建置結果
 npm run gen:og     # 重新產生 og.png 與 PWA 圖示
-node scripts/check-download-urls.mjs   # 檢查字體的「取得字型」連結
+npm run validate   # 驗證字體 YAML、CSP 網域與 6 語系術語表
+npm run check:urls # 檢查字體的「取得字型」連結
+npm run check      # 執行全部資料驗證
 ```
 
 ## 專案結構
 
 ```
 src/
-  data/fonts/*.json      # 字體資料，一款一檔（檔名即 slug）
+  data/fonts/*.yaml      # 字體資料，一款一檔（檔名即 slug）
   data/licenses/*.json   # 授權資料（檔名即 id）
   data/articles/*.md     # 字型文章（目前下架，見下方）
+docs/
+  style-guide.md         # 內容風格指南
+  glossary.yaml          # 6 語系術語表
   components/pages/*     # 各頁主體
   pages/                 # 薄殼路由：en 置根、zh-Hant/ 與 ja/ 帶前綴
   lib/fonts.ts           # 字體 CSS 網址組裝（子集化的核心）
@@ -74,12 +79,11 @@ curl https://font.emtech.cc/list               # emfont 全表
 
 ### 步驟
 
-1. 新增 `src/data/fonts/<slug>.json`，欄位比照現有檔（`inter.json` 是 Google 範例，`taipei-sans-tc.json` 是 emfont 範例）。
-2. `weights` 只列該字體實際提供的字重。
+1. 新增 `src/data/fonts/<slug>.yaml`，欄位比照現有檔（`inter.yaml` 是 Google 範例，`taipei-sans-tc.yaml` 是 emfont 範例）。
+2. `weights` 只列該字體實際提供的字重，`license.tier` 固定為 `A`（只收開源授權）。
 3. 若是 emfont（`type: "cdn"`），還要在 `scripts/check-download-urls.mjs` 的 `officialSources` map 加一筆官方來源連結。
-4. **更新 `scripts/check-download-urls.mjs` 裡寫死的預期數量**（`rows.length !== 83`、`google.length !== 70`），否則檢查腳本會 FAIL。
-5. **若引入了新的字體 CDN 網域，必須同步更新 `vercel.json` 的 CSP** —— 見下一節。
-6. `npm run build && node scripts/check-download-urls.mjs`
+4. **若引入了新的字體 CDN 網域，必須同步更新 `vercel.json` 的 CSP**（`npm run validate` 會自動檢查） —— 見下一節。
+5. `npm run check && npm run build`
 
 ---
 

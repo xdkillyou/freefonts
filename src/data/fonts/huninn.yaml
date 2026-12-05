@@ -1,0 +1,24 @@
+name:
+  en: Huninn
+  zh: jf open 粉圓
+designer: justfont
+category: rounded
+scripts:
+  - zh-Hant
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Huninn
+  subsetStrategy: google-text
+previewText: 可愛又好讀 Rounded 圓體
+downloadUrl: https://fonts.google.com/specimen/Huninn
+featured: true

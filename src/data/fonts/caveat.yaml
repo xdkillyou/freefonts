@@ -1,0 +1,26 @@
+name:
+  en: Caveat
+  zh: Caveat
+designer: Impallari Type
+category: handwriting
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Caveat
+  subsetStrategy: google-text
+previewText: Handwritten notes & ideas!
+downloadUrl: https://fonts.google.com/specimen/Caveat
+featured: false

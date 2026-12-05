@@ -1,0 +1,24 @@
+name:
+  en: Kosugi Maru
+  zh: 小杉丸體
+designer: MOTOYA
+category: rounded
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: apache-2.0
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Kosugi Maru
+  subsetStrategy: google-text
+previewText: まるっこい 丸文字 0123
+downloadUrl: https://fonts.google.com/specimen/Kosugi+Maru
+featured: false

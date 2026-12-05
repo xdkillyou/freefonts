@@ -1,0 +1,27 @@
+name:
+  en: Raleway
+  zh: Raleway
+designer: Matt McInerney
+category: sans
+scripts:
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Raleway
+  subsetStrategy: google-text
+previewText: Elegant Thin Display
+downloadUrl: https://fonts.google.com/specimen/Raleway
+featured: false

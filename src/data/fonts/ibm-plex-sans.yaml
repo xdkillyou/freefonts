@@ -1,0 +1,28 @@
+name:
+  en: IBM Plex Sans
+  zh: IBM Plex Sans
+designer: Mike Abbink / Bold Monday
+category: sans
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: IBM Plex Sans
+  subsetStrategy: google-text
+previewText: Corporate UI Standard
+downloadUrl: https://fonts.google.com/specimen/IBM+Plex+Sans
+featured: false

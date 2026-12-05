@@ -133,7 +133,14 @@ const jsonLd = [
         </button>
         {
           d.downloadUrl && (
-            <a href={d.downloadUrl} target="_blank" rel="noopener" class="btn-ghost">
+            <a
+              href={d.downloadUrl}
+              target="_blank"
+              rel="noopener"
+              class="btn-ghost"
+              data-track-get-font={font.id}
+              data-track-provider={d.source.provider ?? d.source.type}
+            >
               <span class="i-ph:download-simple"></span> {t.demo.getFont}
             </a>
           )
@@ -193,7 +200,7 @@ const jsonLd = [
         <div>
           <div class="mb-1.5 flex items-center justify-between">
             <span class="text-xs font-semibold text-ink-muted">{t.demo.htmlLabel}</span>
-            <button type="button" class="copy-btn" data-copy-target="embed-html">
+            <button type="button" class="copy-btn" data-copy-target="embed-html" data-copy-kind="html" data-copy-font={font.id}>
               <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
             </button>
           </div>
@@ -202,7 +209,7 @@ const jsonLd = [
         <div>
           <div class="mb-1.5 flex items-center justify-between">
             <span class="text-xs font-semibold text-ink-muted">{t.demo.cssLabel}</span>
-            <button type="button" class="copy-btn" data-copy-target="embed-css">
+            <button type="button" class="copy-btn" data-copy-target="embed-css" data-copy-kind="css" data-copy-font={font.id}>
               <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
             </button>
           </div>
@@ -271,6 +278,7 @@ const jsonLd = [
 <script>
   import { onPageLoad } from '@/lib/pageLifecycle';
   import { copyWithFeedback } from '@/lib/clipboard';
+  import { trackEvent } from '@/lib/analytics';
 
   function setupDemo() {
     const canvas = document.querySelector<HTMLElement>('[data-demo-canvas]');
@@ -286,12 +294,26 @@ const jsonLd = [
       });
     }
 
+    // 追蹤「取得字體」點擊
+    document.querySelectorAll<HTMLAnchorElement>('[data-track-get-font]').forEach((a) => {
+      a.addEventListener('click', () => {
+        trackEvent('get_font', {
+          font: a.dataset.trackGetFont!,
+          provider: a.dataset.trackProvider || 'unknown',
+        });
+      });
+    });
+
     // 複製嵌入語法
     document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const code = document.getElementById(btn.dataset.copyTarget!);
         const label = btn.querySelector<HTMLElement>('[data-copy-label]');
         if (!code) return;
+        const kind = btn.dataset.copyKind === 'css' ? 'css' : 'html';
+        if (btn.dataset.copyFont) {
+          trackEvent('copy_embed', { font: btn.dataset.copyFont, kind });
+        }
         // 原本失敗時完全靜默，使用者無從得知；改用共用的回饋處理
         copyWithFeedback(
           code.textContent || '',

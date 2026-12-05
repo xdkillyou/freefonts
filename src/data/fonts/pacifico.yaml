@@ -1,0 +1,23 @@
+name:
+  en: Pacifico
+  zh: Pacifico
+designer: Vernon Adams
+category: handwriting
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Pacifico
+  subsetStrategy: google-text
+previewText: Surf & Sunshine vibes
+downloadUrl: https://fonts.google.com/specimen/Pacifico
+featured: false

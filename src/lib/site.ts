@@ -1,16 +1,18 @@
-/** 全站設定：正式上線前填入實際帳號 / 網域即可 */
+/** 全站設定：品牌名稱、正式網址與外部服務帳號的唯一來源 */
 export const site = {
-  name: '免費商用字體庫',
-  nameEn: 'Free Commercial Fonts',
+  name: 'Free Fonts for Work',
+  nameEn: 'Free Fonts for Work',
   url: 'https://freefontsforwork.com',
   description:
-    '精選可免費商用的中英文字體，卡片即時預覽字體樣貌，點進去還能在示範網站中看到各種字級、字重、字距與行高的實際效果。所有字體皆確認為免費商用授權。',
-  locale: 'zh-Hant',
-  author: 'Font Web',
+    '100% open-source, free-for-commercial CJK & Latin fonts with live previews, demo sites, font stack playground, and commercial-use license guides.',
+  locale: 'en',
+  author: 'Free Fonts for Work',
 
-  /** 捐款（Ko-fi）。填入 handle 後 DonateButton 才會啟用 */
+  /** 贊助平台帳號：填入對應 handle 後贊助按鈕會自動啟用 */
   donate: {
     kofi: '', // 例如 'yourname'（https://ko-fi.com/yourname）
+    buyMeACoffee: '', // 例如 'yourname'（https://buymeacoffee.com/yourname）
+    githubSponsors: '', // 例如 'yourname'（https://github.com/sponsors/yourname）
   },
 
   /**
@@ -23,6 +25,12 @@ export const site = {
    *   frame-src   'none' → https://googleads.g.doubleclick.net https://tpc.googlesyndication.com
    *   img-src     'self' data: → 'self' data: https:
    */
+  /** Search Console / Bing Webmaster 驗證碼（若已用 DNS 驗證則可留空） */
+  verification: {
+    google: '',
+    bing: '',
+  },
+
   ads: {
     adsenseClient: '', // 例如 'ca-pub-xxxxxxxxxxxxxxxx'
   },

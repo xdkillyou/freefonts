@@ -1,0 +1,24 @@
+name:
+  en: Yuji Syuku
+  zh: 佑字 肅
+designer: Kinuta Font Factory
+category: handwriting
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Yuji Syuku
+  subsetStrategy: google-text
+previewText: 端正な 楷書の趣
+downloadUrl: https://fonts.google.com/specimen/Yuji+Syuku
+featured: false

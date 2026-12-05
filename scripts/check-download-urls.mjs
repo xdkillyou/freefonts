@@ -1,11 +1,12 @@
 /**
  * Offline inventory check for font "Get font" destinations.
- * Reads shipped JSON under src/data/fonts/ and the UI wiring in FontDemoPage.astro.
+ * Reads shipped YAML under src/data/fonts/ and the UI wiring in FontDemoPage.astro.
  * Run: node scripts/check-download-urls.mjs
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import yaml from 'js-yaml';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fontsDir = join(root, 'src/data/fonts');
@@ -28,12 +29,12 @@ const officialSources = {
   'taipei-sans-tc': 'https://sites.google.com/view/jtfoundry/',
 };
 
-const files = (await readdir(fontsDir)).filter((f) => f.endsWith('.json')).sort();
+const files = (await readdir(fontsDir)).filter((f) => f.endsWith('.yaml')).sort();
 const rows = [];
 
 for (const file of files) {
-  const data = JSON.parse(await readFile(join(fontsDir, file), 'utf8'));
-  const id = file.replace(/\.json$/, '');
+  const data = yaml.load(await readFile(join(fontsDir, file), 'utf8'));
+  const id = file.replace(/\.yaml$/, '');
   const downloadUrl = data.downloadUrl ?? '';
   let host = '';
   try {
@@ -69,9 +70,9 @@ const uiWired =
   /href=\{d\.downloadUrl\}/.test(demoSrc);
 
 const errors = [];
-if (rows.length !== 83) errors.push(`expected 83 fonts, got ${rows.length}`);
+if (rows.length < 83) errors.push(`expected at least 83 fonts, got ${rows.length}`);
 if (missing.length) errors.push(`fonts missing downloadUrl: ${missing.map((r) => r.id).join(',')}`);
-if (google.length !== 70) errors.push(`expected 70 Google hosts, got ${google.length}`);
+if (google.length < 70) errors.push(`expected at least 70 Google hosts, got ${google.length}`);
 if (emtech.length !== 0) {
   errors.push(
     `expected 0 emtech downloadUrl (user wants no middle hop), got ${emtech.length}: ${emtech

@@ -1,0 +1,26 @@
+name:
+  en: Bitter
+  zh: Bitter
+designer: Huerta Tipográfica
+category: serif
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Bitter
+  subsetStrategy: google-text
+previewText: Slab Serif for Screens
+downloadUrl: https://fonts.google.com/specimen/Bitter
+featured: false

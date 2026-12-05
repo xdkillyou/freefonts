@@ -1,0 +1,27 @@
+name:
+  en: Nunito
+  zh: Nunito
+designer: Vernon Adams
+category: rounded
+scripts:
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 600
+  - 700
+  - 800
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Nunito
+  subsetStrategy: google-text
+previewText: Soft Rounded Sans
+downloadUrl: https://fonts.google.com/specimen/Nunito
+featured: false

@@ -1,0 +1,27 @@
+name:
+  en: Manrope
+  zh: Manrope
+designer: Mikhail Sharanda
+category: sans
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+  - 800
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Manrope
+  subsetStrategy: google-text
+previewText: Modern Semi-sans 08
+downloadUrl: https://fonts.google.com/specimen/Manrope
+featured: false

@@ -1,0 +1,25 @@
+name:
+  en: BIZ UDPMincho
+  zh: BIZ UDP 明朝
+designer: Morisawa / Type Bank
+category: serif
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 400
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: BIZ UDPMincho
+  subsetStrategy: google-text
+previewText: ユニバーサル 明朝 0123
+downloadUrl: https://fonts.google.com/specimen/BIZ+UDPMincho
+featured: false

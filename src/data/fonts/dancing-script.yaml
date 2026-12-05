@@ -1,0 +1,26 @@
+name:
+  en: Dancing Script
+  zh: Dancing Script
+designer: Pablo Impallari
+category: handwriting
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Dancing Script
+  subsetStrategy: google-text
+previewText: Lively casual script!
+downloadUrl: https://fonts.google.com/specimen/Dancing+Script
+featured: false

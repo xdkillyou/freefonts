@@ -1,0 +1,30 @@
+name:
+  en: Noto Serif JP
+  zh: 思源宋體（日文）
+designer: Google
+category: serif
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 200
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+  - 900
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Noto Serif JP
+  subsetStrategy: google-text
+previewText: 明朝体の伝統 Serif 0123
+downloadUrl: https://fonts.google.com/specimen/Noto+Serif+JP
+featured: true

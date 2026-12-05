@@ -1,0 +1,29 @@
+name:
+  en: GenSeki Gothic TW
+  zh: 源石黑體
+designer: ButTaiwan
+category: sans
+scripts:
+  - zh-Hant
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 500
+  - 700
+  - 900
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: cdn
+  provider: emfont
+  family: GenSekiGothicTW
+  cssUrl: https://font.emtech.cc/css/GenSekiGothicTW
+  subsetStrategy: unicode-range-split
+previewText: 源石黑體 Gothic
+downloadUrl: https://github.com/ButTaiwan/genseki-font
+featured: false

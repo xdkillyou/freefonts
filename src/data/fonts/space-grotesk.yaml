@@ -1,0 +1,26 @@
+name:
+  en: Space Grotesk
+  zh: Space Grotesk
+designer: Florian Karsten
+category: display
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Space Grotesk
+  subsetStrategy: google-text
+previewText: Future Display Type 2026
+downloadUrl: https://fonts.google.com/specimen/Space+Grotesk
+featured: false

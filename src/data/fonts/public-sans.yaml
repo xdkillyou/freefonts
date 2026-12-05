@@ -1,0 +1,29 @@
+name:
+  en: Public Sans
+  zh: Public Sans
+designer: USWDS / Dan Williams
+category: sans
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 300
+  - 400
+  - 500
+  - 600
+  - 700
+  - 900
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Public Sans
+  subsetStrategy: google-text
+previewText: Neutral Public Interest
+downloadUrl: https://fonts.google.com/specimen/Public+Sans
+featured: false

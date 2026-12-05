@@ -1,0 +1,25 @@
+name:
+  en: Smiley Sans
+  zh: 得意黑
+designer: atelier anchor
+category: display
+scripts:
+  - zh-Hans
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: cdn
+  provider: emfont
+  family: SmileySans
+  cssUrl: https://font.emtech.cc/css/SmileySans
+  subsetStrategy: unicode-range-split
+previewText: 得意黑 Smiley 2026
+downloadUrl: https://github.com/atelier-anchor/smiley-sans
+featured: false

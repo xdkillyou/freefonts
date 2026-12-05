@@ -1,7 +1,7 @@
 {
-  "name": "Free Commercial Fonts | 免費商用字體庫",
-  "short_name": "Fonts",
-  "description": "Curated free-for-commercial CJK & Latin fonts with live previews.",
+  "name": "Free Fonts for Work",
+  "short_name": "Free Fonts",
+  "description": "100% open-source, free-for-commercial CJK & Latin fonts with live previews, demo sites, and license guides.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf8f4",

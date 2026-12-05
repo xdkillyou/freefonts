@@ -1,0 +1,27 @@
+name:
+  en: GenWanMin TW
+  zh: 源雲明體
+designer: ButTaiwan
+category: serif
+scripts:
+  - zh-Hant
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: cdn
+  provider: emfont
+  family: GenWanMinTW
+  cssUrl: https://font.emtech.cc/css/GenWanMinTW
+  subsetStrategy: unicode-range-split
+previewText: 源雲明體 Elegant
+downloadUrl: https://github.com/ButTaiwan/genwan-font
+featured: false

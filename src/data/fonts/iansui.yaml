@@ -1,0 +1,25 @@
+name:
+  en: Iansui
+  zh: 芫荽
+designer: ButTaiwan
+category: serif
+scripts:
+  - zh-Hant
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: cdn
+  provider: emfont
+  family: Iansui
+  cssUrl: https://font.emtech.cc/css/Iansui
+  subsetStrategy: unicode-range-split
+previewText: 芫荽字體 Coriander
+downloadUrl: https://github.com/ButTaiwan/iansui
+featured: false

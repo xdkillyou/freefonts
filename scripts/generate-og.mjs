@@ -18,17 +18,17 @@ const markInner = `
 const ogSvg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="#faf8f4"/>
   <rect x="0" y="0" width="1200" height="12" fill="#c8811d"/>
-  <g transform="translate(56,72) scale(1.15)">
+  <g transform="translate(56,64) scale(1.1)">
     ${markInner}
   </g>
-  <text x="220" y="150" font-family="'PingFang TC','Noto Sans TC',system-ui,sans-serif" font-size="36" fill="#c8811d" font-weight="700">免費商用 · Free commercial</text>
-  <text x="80" y="300" font-family="'PingFang TC','Noto Sans TC',system-ui,sans-serif" font-size="92" fill="#1a1a1a" font-weight="800">免費商用字體庫</text>
-  <text x="80" y="390" font-family="system-ui,'Segoe UI',sans-serif" font-size="44" fill="#3d3d3d">Free-for-commercial CJK &amp; Latin fonts</text>
-  <g transform="translate(80,470)">
-    <rect x="0" y="0" width="300" height="60" rx="30" fill="#c8811d"/>
-    <text x="150" y="40" text-anchor="middle" font-family="'PingFang TC','Noto Sans TC',system-ui,sans-serif" font-size="28" fill="#ffffff" font-weight="700">100% 免費商用授權</text>
+  <text x="216" y="142" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="32" fill="#c8811d" font-weight="700">freefontsforwork.com</text>
+  <text x="80" y="295" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="88" fill="#1a1a1a" font-weight="800" letter-spacing="-2">Free Fonts for Work</text>
+  <text x="80" y="380" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="38" fill="#3d3d3d">100% open-source, free-for-commercial CJK &amp; Latin fonts</text>
+  <g transform="translate(80,455)">
+    <rect x="0" y="0" width="420" height="58" rx="29" fill="#c8811d"/>
+    <text x="210" y="39" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="25" fill="#ffffff" font-weight="700">OFL · Apache 2.0 · MIT · CC0</text>
   </g>
-  <text x="80" y="588" font-family="system-ui,sans-serif" font-size="26" fill="#6b6b6b">即時預覽 · 示範網站 · 字體組合器 · 授權說明</text>
+  <text x="80" y="582" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="25" fill="#6b6b6b">Live Previews · Demo Sites · Font Stack Playground · License Quick-Check</text>
 </svg>`;
 
 await sharp(Buffer.from(ogSvg)).png().toFile(join(pub, 'og.png'));

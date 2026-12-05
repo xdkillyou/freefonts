@@ -1,0 +1,24 @@
+name:
+  en: Zhi Mang Xing
+  zh: 鐘齊志莽行書
+designer: 鐘齊 / 王志莽
+category: handwriting
+scripts:
+  - zh-Hans
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Zhi Mang Xing
+  subsetStrategy: google-text
+previewText: 行书笔意 潇洒
+downloadUrl: https://fonts.google.com/specimen/Zhi+Mang+Xing
+featured: false

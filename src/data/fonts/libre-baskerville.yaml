@@ -1,0 +1,24 @@
+name:
+  en: Libre Baskerville
+  zh: Libre Baskerville
+designer: Impallari Type
+category: serif
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Libre Baskerville
+  subsetStrategy: google-text
+previewText: Transitional Serif
+downloadUrl: https://fonts.google.com/specimen/Libre+Baskerville
+featured: false

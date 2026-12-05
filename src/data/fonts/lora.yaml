@@ -1,0 +1,26 @@
+name:
+  en: Lora
+  zh: Lora
+designer: Cyreal
+category: serif
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Lora
+  subsetStrategy: google-text
+previewText: Readable Body Serif
+downloadUrl: https://fonts.google.com/specimen/Lora
+featured: false

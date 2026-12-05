@@ -1,0 +1,26 @@
+name:
+  en: Merriweather
+  zh: Merriweather
+designer: Sorkin Type
+category: serif
+scripts:
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 700
+  - 900
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Merriweather
+  subsetStrategy: google-text
+previewText: Readable Screen Serif
+downloadUrl: https://fonts.google.com/specimen/Merriweather
+featured: false

@@ -1,0 +1,24 @@
+name:
+  en: Yuji Boku
+  zh: 佑字 墨
+designer: Kinuta Font Factory
+category: handwriting
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Yuji Boku
+  subsetStrategy: google-text
+previewText: 筆で書いた 墨文字
+downloadUrl: https://fonts.google.com/specimen/Yuji+Boku
+featured: false

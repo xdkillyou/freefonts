@@ -9,6 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "gen:og": "node scripts/generate-og.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "check:urls": "node scripts/check-download-urls.mjs",
+    "check": "npm run validate && npm run check:urls",
     "astro": "astro"
   },
   "dependencies": {

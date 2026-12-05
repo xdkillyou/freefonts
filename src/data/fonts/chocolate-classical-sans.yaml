@@ -1,0 +1,23 @@
+name:
+  en: Chocolate Classical Sans
+  zh: 巧克力黑體
+designer: GuoLei
+category: sans
+scripts:
+  - zh-Hant
+  - latin
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Chocolate Classical Sans
+  subsetStrategy: google-text
+previewText: 復古黑體 Classic
+downloadUrl: https://fonts.google.com/specimen/Chocolate+Classical+Sans
+featured: false

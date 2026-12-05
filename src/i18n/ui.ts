@@ -4,8 +4,8 @@ import type { Locale } from '@/lib/i18n';
 export const ui = {
   'zh-Hant': {
     site: {
-      name: '免費商用字體庫',
-      tagline: '免費商用中英文字體',
+      name: 'Free Fonts for Work',
+      tagline: '100% 開源免費商用字體庫',
     },
     nav: {
       library: '字體庫',
@@ -127,7 +127,7 @@ export const ui = {
     },
     about: {
       title: '關於本站',
-      metaDesc: '免費商用字體庫的緣起與運作方式，以及常見問題。',
+      metaDesc: 'Free Fonts for Work 的緣起與運作方式，以及常見問題。',
       servicesTitle: '本站提供什麼',
       faqTitle: '常見問題',
       supportTitle: '支持這個專案',
@@ -221,8 +221,8 @@ export const ui = {
 
   en: {
     site: {
-      name: 'Free Commercial Fonts',
-      tagline: 'Free-for-commercial CJK & Latin fonts',
+      name: 'Free Fonts for Work',
+      tagline: '100% open-source, free-for-commercial fonts',
     },
     nav: {
       library: 'Fonts',
@@ -346,7 +346,7 @@ export const ui = {
     },
     about: {
       title: 'About',
-      metaDesc: 'Why this free-for-commercial font library exists, how it works, and FAQs.',
+      metaDesc: 'Why Free Fonts for Work exists, how it works, and FAQs.',
       servicesTitle: 'What this site offers',
       faqTitle: 'FAQ',
       supportTitle: 'Support this project',
@@ -440,8 +440,8 @@ export const ui = {
 
   ja: {
     site: {
-      name: '商用フリーフォント',
-      tagline: '商用無料の日本語・中国語・欧文フォント',
+      name: 'Free Fonts for Work',
+      tagline: '100% オープンソース・商用無料フォント',
     },
     nav: {
       library: 'フォント',
@@ -564,7 +564,7 @@ export const ui = {
     },
     about: {
       title: 'このサイトについて',
-      metaDesc: '商用フリーフォントライブラリの目的と仕組み、よくある質問。',
+      metaDesc: 'Free Fonts for Work の目的と仕組み、よくある質問。',
       servicesTitle: 'このサイトでできること',
       faqTitle: 'よくある質問',
       supportTitle: 'このプロジェクトを応援',

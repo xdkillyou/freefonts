@@ -1,0 +1,26 @@
+name:
+  en: Fira Code
+  zh: Fira Code
+designer: Nikita Prokopov
+category: mono
+scripts:
+  - latin
+  - number
+  - symbol
+weights:
+  - 400
+  - 500
+  - 700
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Fira Code
+  subsetStrategy: google-text
+previewText: x => y !== z && a >= b
+downloadUrl: https://fonts.google.com/specimen/Fira+Code
+featured: false

@@ -1,0 +1,28 @@
+name:
+  en: Playfair Display
+  zh: Playfair Display
+designer: Claus Eggers Sørensen
+category: serif
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 600
+  - 700
+  - 800
+  - 900
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Playfair Display
+  subsetStrategy: google-text
+previewText: Elegant Headlines 1912
+downloadUrl: https://fonts.google.com/specimen/Playfair+Display
+featured: false

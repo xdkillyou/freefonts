@@ -1,0 +1,371 @@
+# Free Fonts for Work — 6-Locale Terminology Glossary
+# 所有人工撰寫與 AI 翻譯（en / zh-Hant / ja / ko / es / pt-BR）皆須遵守本術語表。
+# 品牌名稱 "Free Fonts for Work" 永遠不翻譯。
+
+version: 1
+locales: [en, zh-Hant, ja, ko, es, pt-BR]
+
+brand:
+  site_name:
+    en: Free Fonts for Work
+    zh-Hant: Free Fonts for Work
+    ja: Free Fonts for Work
+    ko: Free Fonts for Work
+    es: Free Fonts for Work
+    pt-BR: Free Fonts for Work
+  tagline:
+    en: 100% open-source, free-for-commercial fonts
+    zh-Hant: 100% 開源免費商用字體庫
+    ja: 100% オープンソース・商用無料フォント
+    ko: 100% 오픈소스 상업용 무료 폰트
+    es: Fuentes 100% de código abierto gratis para uso comercial
+    pt-BR: Fontes 100% de código aberto gratuitas para uso comercial
+
+seo_keywords:
+  primary_commercial_fonts:
+    en: free fonts for commercial use
+    zh-Hant: 免費商用字體
+    ja: 商用無料フォント
+    ko: 상업용 무료 폰트
+    es: fuentes gratis para uso comercial
+    pt-BR: fontes gratuitas para uso comercial
+  open_source_fonts:
+    en: open-source fonts
+    zh-Hant: 開源字體
+    ja: オープンソースフォント
+    ko: 오픈소스 폰트
+    es: fuentes de código abierto
+    pt-BR: fontes de código aberto
+
+categories:
+  sans:
+    en: Sans
+    zh-Hant: 黑體 / Sans
+    ja: ゴシック / Sans
+    ko: 고딕 / Sans
+    es: Sans-serif
+    pt-BR: Sem serifa
+  serif:
+    en: Serif
+    zh-Hant: 襯線 / Serif
+    ja: 明朝 / Serif
+    ko: 명조 / Serif
+    es: Serif
+    pt-BR: Com serifa
+  mono:
+    en: Mono
+    zh-Hant: 等寬 / Mono
+    ja: 等幅 / Mono
+    ko: 고정폭 / Mono
+    es: Monoespaciada
+    pt-BR: Monoespaçada
+  handwriting:
+    en: Script
+    zh-Hant: 手寫 / Script
+    ja: 手書き / Script
+    ko: 손글씨 / Script
+    es: Manuscrita
+    pt-BR: Manuscrita
+  display:
+    en: Display
+    zh-Hant: 展示 / Display
+    ja: ディスプレイ / Display
+    ko: 디스플레이 / Display
+    es: Display
+    pt-BR: Display
+  rounded:
+    en: Rounded
+    zh-Hant: 圓體 / Rounded
+    ja: 丸ゴシック / Rounded
+    ko: 둥근 고딕 / Rounded
+    es: Redondeada
+    pt-BR: Arredondada
+
+scripts:
+  latin:
+    en: Latin
+    zh-Hant: 拉丁
+    ja: 欧文
+    ko: 라틴
+    es: Latino
+    pt-BR: Latino
+  zh-Hant:
+    en: Trad. CN
+    zh-Hant: 繁中
+    ja: 繁体字
+    ko: 번체 중국어
+    es: Chino trad.
+    pt-BR: Chinês trad.
+  zh-Hans:
+    en: Simp. CN
+    zh-Hant: 簡中
+    ja: 簡体字
+    ko: 간체 중국어
+    es: Chino simp.
+    pt-BR: Chinês simp.
+  ja:
+    en: Japanese
+    zh-Hant: 日文
+    ja: 日本語
+    ko: 일본어
+    es: Japonés
+    pt-BR: Japonês
+  ko:
+    en: Korean
+    zh-Hant: 韓文
+    ja: 韓国語
+    ko: 한글
+    es: Coreano
+    pt-BR: Coreano
+  number:
+    en: Numerals
+    zh-Hant: 數字
+    ja: 数字
+    ko: 숫자
+    es: Números
+    pt-BR: Números
+  symbol:
+    en: Symbols
+    zh-Hant: 符號
+    ja: 記号
+    ko: 기호
+    es: Símbolos
+    pt-BR: Símbolos
+  emoji:
+    en: Emoji
+    zh-Hant: Emoji
+    ja: 絵文字
+    ko: 이모지
+    es: Emoji
+    pt-BR: Emoji
+
+typography:
+  weight:
+    en: Weight
+    zh-Hant: 字重
+    ja: ウェイト
+    ko: 웨이트
+    es: Peso
+    pt-BR: Peso
+  italic:
+    en: Italic
+    zh-Hant: 斜體
+    ja: イタリック
+    ko: 이탤릭
+    es: Cursiva
+    pt-BR: Itálico
+  variable_font:
+    en: Variable font
+    zh-Hant: 可變字體
+    ja: バリアブルフォント
+    ko: 가변 폰트
+    es: Fuente variable
+    pt-BR: Fonte variável
+  subset:
+    en: Subset
+    zh-Hant: 子集
+    ja: サブセット
+    ko: 서브셋
+    es: Subconjunto
+    pt-BR: Subconjunto
+  glyph:
+    en: Glyph
+    zh-Hant: 字形
+    ja: グリフ
+    ko: 글리프
+    es: Glifo
+    pt-BR: Glifo
+  font_stack:
+    en: Font stack
+    zh-Hant: 字體堆疊
+    ja: フォントスタック
+    ko: 폰트 스택
+    es: Pila de fuentes
+    pt-BR: Pilha de fontes
+  fallback:
+    en: Fallback
+    zh-Hant: 後備字體
+    ja: フォールバック
+    ko: 폴백 폰트
+    es: Fuente alternativa
+    pt-BR: Fonte reserva
+  letter_spacing:
+    en: Letter spacing
+    zh-Hant: 字距
+    ja: 字間
+    ko: 자간
+    es: Espaciado entre letras
+    pt-BR: Espaçamento entre letras
+  line_height:
+    en: Line height
+    zh-Hant: 行高
+    ja: 行間
+    ko: 행간
+    es: Interlineado
+    pt-BR: Altura da linha
+
+licensing:
+  commercial_use:
+    en: Commercial use
+    zh-Hant: 商業用途
+    ja: 商用利用
+    ko: 상업적 이용
+    es: Uso comercial
+    pt-BR: Uso comercial
+  usage_quick_check:
+    en: Commercial-use quick check
+    zh-Hant: 商用範圍快查
+    ja: 商用利用クイックチェック
+    ko: 상업적 이용 빠른 확인
+    es: Resumen de uso comercial
+    pt-BR: Resumo de uso comercial
+  print:
+    en: Print
+    zh-Hant: 印刷
+    ja: 印刷
+    ko: 인쇄
+    es: Impresión
+    pt-BR: Impressão
+  web_embed:
+    en: Web embedding
+    zh-Hant: 網頁嵌入
+    ja: Web 埋め込み
+    ko: 웹 임베딩
+    es: Inserción web
+    pt-BR: Incorporação na web
+  app_embed:
+    en: App embedding
+    zh-Hant: App 嵌入
+    ja: アプリ埋め込み
+    ko: 앱 임베딩
+    es: Inserción en apps
+    pt-BR: Incorporação em apps
+  logo_trademark:
+    en: Logo & branding
+    zh-Hant: Logo／商標使用
+    ja: ロゴ・ブランド利用
+    ko: 로고 및 브랜딩
+    es: Logotipos y marca
+    pt-BR: Logotipos e marca
+  video:
+    en: Video & subtitles
+    zh-Hant: 影片與字幕
+    ja: 動画・字幕
+    ko: 영상 및 자막
+    es: Video y subtítulos
+    pt-BR: Vídeo e legendas
+  modify:
+    en: Modification
+    zh-Hant: 修改字體
+    ja: 改変
+    ko: 수정
+    es: Modificación
+    pt-BR: Modificação
+  redistribute:
+    en: Redistribution
+    zh-Hant: 再散布
+    ja: 再配布
+    ko: 재배포
+    es: Redistribución
+    pt-BR: Redistribuição
+  attribution:
+    en: Attribution
+    zh-Hant: 標註出處
+    ja: 帰属表示
+    ko: 출처 표기
+    es: Atribución
+    pt-BR: Atribuição
+  reserved_font_name:
+    en: Reserved Font Name
+    zh-Hant: 保留字體名稱（RFN）
+    ja: 予約フォント名（RFN）
+    ko: 예약 폰트 이름(RFN)
+    es: Nombre de fuente reservado (RFN)
+    pt-BR: Nome de fonte reservado (RFN)
+  license_file:
+    en: License file
+    zh-Hant: 授權檔
+    ja: ライセンスファイル
+    ko: 라이선스 파일
+    es: Archivo de licencia
+    pt-BR: Arquivo de licença
+  last_verified:
+    en: Last verified
+    zh-Hant: 最後查核
+    ja: 最終確認日
+    ko: 최종 확인일
+    es: Última verificación
+    pt-BR: Última verificação
+  disclaimer:
+    en: Disclaimer
+    zh-Hant: 免責聲明
+    ja: 免責事項
+    ko: 면책 조항
+    es: Aviso legal
+    pt-BR: Aviso legal
+
+features:
+  library:
+    en: Fonts
+    zh-Hant: 字體庫
+    ja: フォント
+    ko: 폰트
+    es: Fuentes
+    pt-BR: Fontes
+  mixer:
+    en: Font Stack
+    zh-Hant: 字體組合器
+    ja: フォント組み合わせ
+    ko: 폰트 조합기
+    es: Combinador
+    pt-BR: Combinador
+  demo_site:
+    en: Demo site
+    zh-Hant: 示範網站
+    ja: デモサイト
+    ko: 데모 사이트
+    es: Sitio de demostración
+    pt-BR: Site de demonstração
+  shortlist:
+    en: Shortlist
+    zh-Hant: 我有興趣
+    ja: 気になる
+    ko: 관심 목록
+    es: Favoritas
+    pt-BR: Favoritas
+  get_font:
+    en: Get font
+    zh-Hant: 取得字體
+    ja: フォントを入手
+    ko: 폰트 받기
+    es: Descargar fuente
+    pt-BR: Baixar fonte
+  how_to_use:
+    en: How to use
+    zh-Hant: 使用說明
+    ja: 使い方
+    ko: 사용 방법
+    es: Cómo usar
+    pt-BR: Como usar
+  licenses_page:
+    en: Licenses
+    zh-Hant: 授權說明
+    ja: ライセンス
+    ko: 라이선스
+    es: Licencias
+    pt-BR: Licenças
+  about_page:
+    en: About
+    zh-Hant: 關於
+    ja: このサイト
+    ko: 소개
+    es: Acerca de
+    pt-BR: Sobre
+
+demo_pangrams:
+  en: The quick brown fox jumps over the lazy dog 0123456789
+  zh-Hant: 字體之美在於細節與節奏，設計讓文字有溫度 0123456789
+  ja: いろはにほへと ちりぬるを わかよたれそ つねならむ 0123456789
+  ko: 다람쥐 헌 쳇바퀴에 타고파 0123456789
+  es: El veloz murciélago hindú comía feliz cardillo y kiwi 0123456789
+  pt-BR: À noite, vovô Kowalsky vê o ímã cair no pé do pinguim queixoso e vovó põe açúcar no chá de tâmaras do jabuti feliz 0123456789

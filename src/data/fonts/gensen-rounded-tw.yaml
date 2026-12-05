@@ -1,0 +1,29 @@
+name:
+  en: GenSenRounded TW
+  zh: 源泉圓體
+designer: ButTaiwan
+category: rounded
+scripts:
+  - zh-Hant
+  - latin
+  - number
+weights:
+  - 300
+  - 400
+  - 500
+  - 700
+  - 900
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: cdn
+  provider: emfont
+  family: GenSenRoundedTW
+  cssUrl: https://font.emtech.cc/css/GenSenRoundedTW
+  subsetStrategy: unicode-range-split
+previewText: 源泉圓體 Round 圓
+downloadUrl: https://github.com/ButTaiwan/gensen-font
+featured: false

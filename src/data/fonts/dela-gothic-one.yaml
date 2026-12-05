@@ -1,0 +1,24 @@
+name:
+  en: Dela Gothic One
+  zh: Dela 哥德體 One
+designer: artakana
+category: display
+scripts:
+  - ja
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: Dela Gothic One
+  subsetStrategy: google-text
+previewText: 極太 見出し 0123
+downloadUrl: https://fonts.google.com/specimen/Dela+Gothic+One
+featured: false

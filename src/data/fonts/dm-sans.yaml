@@ -1,0 +1,25 @@
+name:
+  en: DM Sans
+  zh: DM Sans
+designer: Colophon
+category: sans
+scripts:
+  - latin
+  - number
+weights:
+  - 400
+  - 500
+  - 700
+italic: true
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+source:
+  type: google
+  provider: google
+  family: DM Sans
+  subsetStrategy: google-text
+previewText: Low-contrast Geometric
+downloadUrl: https://fonts.google.com/specimen/DM+Sans
+featured: false
