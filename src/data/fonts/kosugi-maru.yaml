@@ -10,15 +10,72 @@ scripts:
 weights:
   - 400
 italic: false
+variable: false
 license:
   id: apache-2.0
   tier: A
   commercialOk: true
+  url: https://fonts.google.com/specimen/Kosugi+Maru/license
+  verifiedAt: "2026-12-05"
+usage:
+  print: "yes"
+  webEmbed: "yes"
+  appEmbed: "yes"
+  logo: "yes"
+  video: "yes"
+  redistribute: with-license
+  modify: "yes"
+  attribution: with-font-file
+  sourceUrl: https://www.apache.org/licenses/LICENSE-2.0
 source:
   type: google
   provider: google
   family: Kosugi Maru
   subsetStrategy: google-text
+  npm: "@fontsource/kosugi-maru"
 previewText: まるっこい 丸文字 0123
 downloadUrl: https://fonts.google.com/specimen/Kosugi+Maru
 featured: false
+pairings:
+  - nunito
+  - comfortaa
+  - m-plus-1p
+useCases:
+  - ui
+  - packaging
+  - subtitle
+  - presentation
+i18n:
+  en:
+    summary: A classic Japanese rounded gothic by MOTOYA licensed under Apache 2.0. Its soft, approachable geometry works well for friendly interfaces, signage, and clean Japanese subtitles.
+    faq:
+      - q: Can I use Kosugi Maru for commercial projects, logos, and client work?
+        a: Yes. Kosugi Maru is released under the Apache License 2.0, which allows free commercial use across websites, print, packaging, videos, apps, and brand logos without paying royalties.
+      - q: Do I need to credit the author or include a license file when using Kosugi Maru?
+        a: No credit is needed on finished designs (such as images, PDFs, videos, or websites typeset with the font). If you bundle or redistribute the font files themselves inside an app, game, or self-hosted package, include the original Apache 2.0 LICENSE file unmodified.
+      - q: Can I modify or subset Kosugi Maru?
+        a: Yes, Apache 2.0 permits modifying and subsetting Kosugi Maru, even in closed-source products, as long as you retain the copyright and license notice when redistributing the font files.
+      - q: How should I load or pair Kosugi Maru on the web?
+        a: Kosugi Maru loads via Google Fonts automatic unicode-range chunking, so browsers only fetch glyphs actually rendered on the page. For crisp mixed-script typography, place a Latin typeface such as Nunito or Comfortaa ahead of Kosugi Maru in your CSS font-family stack.
+  zh-Hant:
+    summary: 由日本字型廠 MOTOYA 釋出、採用 Apache 2.0 授權的經典日文圓體（也是 jf open 粉圓的基礎字型），造型柔和好讀，適合親切風格的介面與日文字幕。
+    faq:
+      - q: 小杉丸體 可以免費商用、做 Logo 或接案交稿嗎？
+        a: 可以。小杉丸體 採用 Apache 2.0 開源授權，可免費使用於商業網站、印刷品、商品包裝、影片字幕、App 與品牌 Logo／設計交稿，無需支付授權費。
+      - q: 使用 小杉丸體 需要標註作者或附上授權檔嗎？
+        a: 單純用字體排出來的圖文成品、海報、影片或網站頁面，不需要標註作者。只有當你「打包或散布字型檔本身」（例如嵌入 App、遊戲或自架字型檔供下載）時，才需將原版 Apache 2.0 LICENSE 授權檔原封不動一併附上。
+      - q: 可以修改 小杉丸體 或製作網頁子集（Subset）嗎？
+        a: 可以。Apache 2.0 允許自由修改與子集化，也允許用於閉源產品，只需在散布字型檔時保留原始版權與授權聲明。
+      - q: 在網站使用 小杉丸體 有什麼效能或搭配建議？
+        a: 小杉丸體 透過 Google Fonts 自動分塊（unicode-range） 載入，瀏覽器只會下載頁面實際用到的字符區塊。中英混排時建議將 Nunito、Comfortaa 等拉丁字體排在 font-family 前面，讓英數更精緻。
+  ja:
+    summary: モトヤによる Apache 2.0 ライセンスの定番日本語丸ゴシック。クセが少なく柔らかな印象で、親しみやすい UI や案内表示、字幕に適しています。
+    faq:
+      - q: Kosugi Maru は商用利用やロゴ作成に無料で使えますか？
+        a: はい。Kosugi Maru は Apache License 2.0 で公開されており、Web サイト、印刷物、パッケージ、動画、アプリ、ブランドロゴやクライアント案件まで無料で商用利用できます。
+      - q: Kosugi Maru を使うときクレジット表記やライセンスファイルの同梱は必要ですか？
+        a: フォントで組んだ画像・動画・PDF・Web ページなどの成果物にはクレジット表記は不要です。アプリやゲームにフォントファイル自体を同梱・再配布する場合のみ、元の Apache 2.0 LICENSE ファイルを改変せず同梱してください。
+      - q: Kosugi Maru を改変したりサブセット化したりできますか？
+        a: はい。Apache 2.0 では改変・サブセット化やクローズドソース製品での利用も自由です。フォントファイルを再配布する際は元の著作権・ライセンス表示を保持してください。
+      - q: Web サイトで Kosugi Maru を軽く読み込むコツやおすすめ組み合わせは？
+        a: Kosugi Maru は Google Fonts の unicode-range 分割配信 に対応しており、ページで使われた文字ブロックのみ取得されます。和欧混植では Nunito・Comfortaa などの欧文フォントを font-family の先頭に置くと英数字が整います。

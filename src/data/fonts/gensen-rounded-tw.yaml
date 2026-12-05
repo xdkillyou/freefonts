@@ -14,10 +14,23 @@ weights:
   - 700
   - 900
 italic: false
+variable: false
 license:
   id: ofl
   tier: A
   commercialOk: true
+  url: https://github.com/ButTaiwan/gensen-font
+  verifiedAt: "2026-12-05"
+usage:
+  print: "yes"
+  webEmbed: "yes"
+  appEmbed: "yes"
+  logo: "yes"
+  video: "yes"
+  redistribute: with-license
+  modify: rename-required
+  attribution: with-font-file
+  sourceUrl: https://openfontlicense.org/
 source:
   type: cdn
   provider: emfont
@@ -27,3 +40,46 @@ source:
 previewText: 源泉圓體 Round 圓
 downloadUrl: https://github.com/ButTaiwan/gensen-font
 featured: false
+pairings:
+  - nunito
+  - comfortaa
+  - inter
+useCases:
+  - ui
+  - packaging
+  - subtitle
+  - presentation
+i18n:
+  en:
+    summary: A full-weight Traditional Chinese rounded gothic created by ButTaiwan from Source Han Sans. Offering five weights from Light to Heavy, it excels in friendly apps, children’s content, food packaging, and subtitles.
+    faq:
+      - q: Can I use GenSenRounded TW for commercial projects, logos, and client work?
+        a: Yes. GenSenRounded TW is released under the SIL Open Font License 1.1 (OFL-1.1), which allows free commercial use across websites, print, packaging, videos, apps, and brand logos without paying royalties.
+      - q: Do I need to credit the author or include a license file when using GenSenRounded TW?
+        a: No credit is needed on finished designs (such as images, PDFs, videos, or websites typeset with the font). If you bundle or redistribute the font files themselves inside an app, game, or self-hosted package, include the original OFL.txt / LICENSE file unmodified.
+      - q: Can I modify or subset GenSenRounded TW?
+        a: Yes, you may modify and subset GenSenRounded TW under OFL 1.1. If you redistribute a modified version, keep it under OFL 1.1 and do not use the original Reserved Font Name (if declared in the license header).
+      - q: How should I load or pair GenSenRounded TW on the web?
+        a: GenSenRounded TW loads via unicode-range split WOFF2 chunks, so browsers only fetch glyphs actually rendered on the page. For crisp mixed-script typography, place a Latin typeface such as Nunito, Comfortaa, or Inter ahead of GenSenRounded TW in your CSS font-family stack.
+  zh-Hant:
+    summary: 由 ButTaiwan 基於思源黑體圓角化打造的繁中圓體，提供從細到特粗 5 種完整字重，兼具親切感與專業排版彈性，適合食品包裝、影片字幕與溫和風格介面。
+    faq:
+      - q: 源泉圓體 可以免費商用、做 Logo 或接案交稿嗎？
+        a: 可以。源泉圓體 採用 SIL OFL 1.1 開源字體授權，可免費使用於商業網站、印刷品、商品包裝、影片字幕、App 與品牌 Logo／設計交稿，無需支付授權費。
+      - q: 使用 源泉圓體 需要標註作者或附上授權檔嗎？
+        a: 單純用字體排出來的圖文成品、海報、影片或網站頁面，不需要標註作者。只有當你「打包或散布字型檔本身」（例如嵌入 App、遊戲或自架字型檔供下載）時，才需將原版 OFL.txt / LICENSE 授權檔原封不動一併附上。
+      - q: 可以修改 源泉圓體 或製作網頁子集（Subset）嗎？
+        a: 可以。SIL OFL 1.1 允許修改與子集化；若要對外散布修改後的衍生字型檔，須沿用 OFL 1.1 授權，且不可使用原作者宣告的保留字體名稱（Reserved Font Name）。
+      - q: 在網站使用 源泉圓體 有什麼效能或搭配建議？
+        a: 源泉圓體 透過 unicode-range 分塊 WOFF2 載入，瀏覽器只會下載頁面實際用到的字符區塊。中英混排時建議將 Nunito、Comfortaa、Inter 等拉丁字體排在 font-family 前面，讓英數更精緻。
+  ja:
+    summary: ButTaiwan 氏による 5 ウェイト展開の繁体字丸ゴシック体。親しみやすさと可読性を兼ね備え、パッケージ、動画字幕、優しい雰囲気の UI に最適です。
+    faq:
+      - q: GenSenRounded TW は商用利用やロゴ作成に無料で使えますか？
+        a: はい。GenSenRounded TW は SIL Open Font License 1.1（OFL-1.1） で公開されており、Web サイト、印刷物、パッケージ、動画、アプリ、ブランドロゴやクライアント案件まで無料で商用利用できます。
+      - q: GenSenRounded TW を使うときクレジット表記やライセンスファイルの同梱は必要ですか？
+        a: フォントで組んだ画像・動画・PDF・Web ページなどの成果物にはクレジット表記は不要です。アプリやゲームにフォントファイル自体を同梱・再配布する場合のみ、元の OFL.txt / LICENSE ファイルを改変せず同梱してください。
+      - q: GenSenRounded TW を改変したりサブセット化したりできますか？
+        a: はい。OFL 1.1 のもとで改変やサブセット化が可能です。改変版を再配布する場合は OFL 1.1 を維持し、予約フォント名（Reserved Font Name）が指定されている場合は別名にしてください。
+      - q: Web サイトで GenSenRounded TW を軽く読み込むコツやおすすめ組み合わせは？
+        a: GenSenRounded TW は unicode-range 分割 WOFF2 に対応しており、ページで使われた文字ブロックのみ取得されます。和欧混植では Nunito・Comfortaa・Inter などの欧文フォントを font-family の先頭に置くと英数字が整います。

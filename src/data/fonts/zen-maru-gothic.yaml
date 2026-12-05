@@ -14,15 +14,72 @@ weights:
   - 700
   - 900
 italic: false
+variable: false
 license:
   id: ofl
   tier: A
   commercialOk: true
+  url: https://fonts.google.com/specimen/Zen+Maru+Gothic/license
+  verifiedAt: "2026-12-05"
+usage:
+  print: "yes"
+  webEmbed: "yes"
+  appEmbed: "yes"
+  logo: "yes"
+  video: "yes"
+  redistribute: with-license
+  modify: rename-required
+  attribution: with-font-file
+  sourceUrl: https://openfontlicense.org/
 source:
   type: google
   provider: google
   family: Zen Maru Gothic
   subsetStrategy: google-text
+  npm: "@fontsource/zen-maru-gothic"
 previewText: やさしい 丸ゴシック 0123
 downloadUrl: https://fonts.google.com/specimen/Zen+Maru+Gothic
 featured: false
+pairings:
+  - nunito
+  - comfortaa
+  - zen-kaku-gothic-new
+useCases:
+  - ui
+  - packaging
+  - subtitle
+  - presentation
+i18n:
+  en:
+    summary: Yoshimichi Ohira’s refined Japanese rounded gothic with five weights. More polished and adult than typical cute rounded fonts, ideal for lifestyle brands, cafés, wellness apps, and clean subtitles.
+    faq:
+      - q: Can I use Zen Maru Gothic for commercial projects, logos, and client work?
+        a: Yes. Zen Maru Gothic is released under the SIL Open Font License 1.1 (OFL-1.1), which allows free commercial use across websites, print, packaging, videos, apps, and brand logos without paying royalties.
+      - q: Do I need to credit the author or include a license file when using Zen Maru Gothic?
+        a: No credit is needed on finished designs (such as images, PDFs, videos, or websites typeset with the font). If you bundle or redistribute the font files themselves inside an app, game, or self-hosted package, include the original OFL.txt / LICENSE file unmodified.
+      - q: Can I modify or subset Zen Maru Gothic?
+        a: Yes, you may modify and subset Zen Maru Gothic under OFL 1.1. If you redistribute a modified version, keep it under OFL 1.1 and do not use the original Reserved Font Name (if declared in the license header).
+      - q: How should I load or pair Zen Maru Gothic on the web?
+        a: Zen Maru Gothic loads via Google Fonts automatic unicode-range chunking, so browsers only fetch glyphs actually rendered on the page. For crisp mixed-script typography, place a Latin typeface such as Nunito or Comfortaa ahead of Zen Maru Gothic in your CSS font-family stack.
+  zh-Hant:
+    summary: 由大平善道設計的 5 字重日系精緻圓體，圓潤卻保有大人感的俐落比例，不顯幼稚，適合生活選物品牌、咖啡廳視覺、健康類 App 與溫柔質感的字幕。
+    faq:
+      - q: Zen 圓黑體 可以免費商用、做 Logo 或接案交稿嗎？
+        a: 可以。Zen 圓黑體 採用 SIL OFL 1.1 開源字體授權，可免費使用於商業網站、印刷品、商品包裝、影片字幕、App 與品牌 Logo／設計交稿，無需支付授權費。
+      - q: 使用 Zen 圓黑體 需要標註作者或附上授權檔嗎？
+        a: 單純用字體排出來的圖文成品、海報、影片或網站頁面，不需要標註作者。只有當你「打包或散布字型檔本身」（例如嵌入 App、遊戲或自架字型檔供下載）時，才需將原版 OFL.txt / LICENSE 授權檔原封不動一併附上。
+      - q: 可以修改 Zen 圓黑體 或製作網頁子集（Subset）嗎？
+        a: 可以。SIL OFL 1.1 允許修改與子集化；若要對外散布修改後的衍生字型檔，須沿用 OFL 1.1 授權，且不可使用原作者宣告的保留字體名稱（Reserved Font Name）。
+      - q: 在網站使用 Zen 圓黑體 有什麼效能或搭配建議？
+        a: Zen 圓黑體 透過 Google Fonts 自動分塊（unicode-range） 載入，瀏覽器只會下載頁面實際用到的字符區塊。中英混排時建議將 Nunito、Comfortaa 等拉丁字體排在 font-family 前面，讓英數更精緻。
+  ja:
+    summary: 大平善道氏による 5 ウェイト展開の洗練された丸ゴシック。子どもっぽくなりすぎない上品な丸みがあり、ライフスタイルブランドやカフェ、アプリ UI に最適です。
+    faq:
+      - q: Zen Maru Gothic は商用利用やロゴ作成に無料で使えますか？
+        a: はい。Zen Maru Gothic は SIL Open Font License 1.1（OFL-1.1） で公開されており、Web サイト、印刷物、パッケージ、動画、アプリ、ブランドロゴやクライアント案件まで無料で商用利用できます。
+      - q: Zen Maru Gothic を使うときクレジット表記やライセンスファイルの同梱は必要ですか？
+        a: フォントで組んだ画像・動画・PDF・Web ページなどの成果物にはクレジット表記は不要です。アプリやゲームにフォントファイル自体を同梱・再配布する場合のみ、元の OFL.txt / LICENSE ファイルを改変せず同梱してください。
+      - q: Zen Maru Gothic を改変したりサブセット化したりできますか？
+        a: はい。OFL 1.1 のもとで改変やサブセット化が可能です。改変版を再配布する場合は OFL 1.1 を維持し、予約フォント名（Reserved Font Name）が指定されている場合は別名にしてください。
+      - q: Web サイトで Zen Maru Gothic を軽く読み込むコツやおすすめ組み合わせは？
+        a: Zen Maru Gothic は Google Fonts の unicode-range 分割配信 に対応しており、ページで使われた文字ブロックのみ取得されます。和欧混植では Nunito・Comfortaa などの欧文フォントを font-family の先頭に置くと英数字が整います。

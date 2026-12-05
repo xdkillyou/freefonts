@@ -13,15 +13,72 @@ weights:
   - 600
   - 700
 italic: true
+variable: true
 license:
   id: ofl
   tier: A
   commercialOk: true
+  url: https://fonts.google.com/specimen/Raleway/license
+  verifiedAt: "2026-12-05"
+usage:
+  print: "yes"
+  webEmbed: "yes"
+  appEmbed: "yes"
+  logo: "yes"
+  video: "yes"
+  redistribute: with-license
+  modify: rename-required
+  attribution: with-font-file
+  sourceUrl: https://openfontlicense.org/
 source:
   type: google
   provider: google
   family: Raleway
   subsetStrategy: google-text
+  npm: "@fontsource/raleway"
 previewText: Elegant Thin Display
 downloadUrl: https://fonts.google.com/specimen/Raleway
 featured: false
+pairings:
+  - open-sans
+  - lora
+  - noto-sans-tc
+useCases:
+  - heading
+  - logo
+  - poster
+  - presentation
+i18n:
+  en:
+    summary: An elegant neo-grotesque display sans initiated by Matt McInerney, recognized for its distinctive crossed “W” and refined thin-to-black weights ideal for architectural portfolios and modern headlines.
+    faq:
+      - q: Can I use Raleway for commercial projects, logos, and client work?
+        a: Yes. Raleway is released under the SIL Open Font License 1.1 (OFL-1.1), which allows free commercial use across websites, print, packaging, videos, apps, and brand logos without paying royalties.
+      - q: Do I need to credit the author or include a license file when using Raleway?
+        a: No credit is needed on finished designs (such as images, PDFs, videos, or websites typeset with the font). If you bundle or redistribute the font files themselves inside an app, game, or self-hosted package, include the original OFL.txt / LICENSE file unmodified.
+      - q: Can I modify or subset Raleway?
+        a: Yes, you may modify and subset Raleway under OFL 1.1. If you redistribute a modified version, keep it under OFL 1.1 and do not use the original Reserved Font Name (if declared in the license header).
+      - q: How should I load or pair Raleway on the web?
+        a: Load only the weights you need via Google Fonts CSS2 with display=swap. For bilingual or structured layouts, Raleway pairs cleanly with Open Sans, Lora, or Noto Sans TC.
+  zh-Hant:
+    summary: 由 Matt McInerney 發起的優雅幾何無襯線體，以極具辨識度的交錯「W」與纖細至特粗完整字重聞名，適合建築設計作品集、展覽海報與俐落大標題。
+    faq:
+      - q: Raleway 可以免費商用、做 Logo 或接案交稿嗎？
+        a: 可以。Raleway 採用 SIL OFL 1.1 開源字體授權，可免費使用於商業網站、印刷品、商品包裝、影片字幕、App 與品牌 Logo／設計交稿，無需支付授權費。
+      - q: 使用 Raleway 需要標註作者或附上授權檔嗎？
+        a: 單純用字體排出來的圖文成品、海報、影片或網站頁面，不需要標註作者。只有當你「打包或散布字型檔本身」（例如嵌入 App、遊戲或自架字型檔供下載）時，才需將原版 OFL.txt / LICENSE 授權檔原封不動一併附上。
+      - q: 可以修改 Raleway 或製作網頁子集（Subset）嗎？
+        a: 可以。SIL OFL 1.1 允許修改與子集化；若要對外散布修改後的衍生字型檔，須沿用 OFL 1.1 授權，且不可使用原作者宣告的保留字體名稱（Reserved Font Name）。
+      - q: 在網站使用 Raleway 有什麼效能或搭配建議？
+        a: 建議只引入實際需要的字重並加上 display=swap 以維持載入速度。在多語或層次排版上，Raleway 與 Open Sans、Lora、思源黑體 搭配效果相當自然。
+  ja:
+    summary: 交差する特徴的な「W」が印象的なエレガントなサンセリフ。細身から極太まで揃い、建築・デザインポートフォリオや洗練された見出しに適しています。
+    faq:
+      - q: Raleway は商用利用やロゴ作成に無料で使えますか？
+        a: はい。Raleway は SIL Open Font License 1.1（OFL-1.1） で公開されており、Web サイト、印刷物、パッケージ、動画、アプリ、ブランドロゴやクライアント案件まで無料で商用利用できます。
+      - q: Raleway を使うときクレジット表記やライセンスファイルの同梱は必要ですか？
+        a: フォントで組んだ画像・動画・PDF・Web ページなどの成果物にはクレジット表記は不要です。アプリやゲームにフォントファイル自体を同梱・再配布する場合のみ、元の OFL.txt / LICENSE ファイルを改変せず同梱してください。
+      - q: Raleway を改変したりサブセット化したりできますか？
+        a: はい。OFL 1.1 のもとで改変やサブセット化が可能です。改変版を再配布する場合は OFL 1.1 を維持し、予約フォント名（Reserved Font Name）が指定されている場合は別名にしてください。
+      - q: Web サイトで Raleway を軽く読み込むコツやおすすめ組み合わせは？
+        a: 実際に使うウェイトだけを読み込み、display=swap を指定するのがおすすめです。組み合わせとしては Open Sans・Lora・Noto Sans TC との相性が良好です。

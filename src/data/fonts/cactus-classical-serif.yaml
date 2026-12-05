@@ -9,10 +9,23 @@ scripts:
 weights:
   - 400
 italic: false
+variable: false
 license:
   id: ofl
   tier: A
   commercialOk: true
+  url: https://fonts.google.com/specimen/Cactus+Classical+Serif/license
+  verifiedAt: "2026-12-05"
+usage:
+  print: "yes"
+  webEmbed: "yes"
+  appEmbed: "yes"
+  logo: "yes"
+  video: "yes"
+  redistribute: with-license
+  modify: rename-required
+  attribution: with-font-file
+  sourceUrl: https://openfontlicense.org/
 source:
   type: google
   provider: google
@@ -21,3 +34,46 @@ source:
 previewText: 古典明體 Serif
 downloadUrl: https://fonts.google.com/specimen/Cactus+Classical+Serif
 featured: false
+pairings:
+  - eb-garamond
+  - lora
+  - inter
+useCases:
+  - editorial
+  - heading
+  - print
+  - packaging
+i18n:
+  en:
+    summary: A classical Traditional Chinese serif featuring warm, literary brush proportions inspired by traditional print typography. Ideal for book layouts, cultural branding, and refined editorial headlines.
+    faq:
+      - q: Can I use Cactus Classical Serif for commercial projects, logos, and client work?
+        a: Yes. Cactus Classical Serif is released under the SIL Open Font License 1.1 (OFL-1.1), which allows free commercial use across websites, print, packaging, videos, apps, and brand logos without paying royalties.
+      - q: Do I need to credit the author or include a license file when using Cactus Classical Serif?
+        a: No credit is needed on finished designs (such as images, PDFs, videos, or websites typeset with the font). If you bundle or redistribute the font files themselves inside an app, game, or self-hosted package, include the original OFL.txt / LICENSE file unmodified.
+      - q: Can I modify or subset Cactus Classical Serif?
+        a: Yes, you may modify and subset Cactus Classical Serif under OFL 1.1. If you redistribute a modified version, keep it under OFL 1.1 and do not use the original Reserved Font Name (if declared in the license header).
+      - q: How should I load or pair Cactus Classical Serif on the web?
+        a: Cactus Classical Serif loads via Google Fonts automatic unicode-range chunking, so browsers only fetch glyphs actually rendered on the page. For crisp mixed-script typography, place a Latin typeface such as EB Garamond, Lora, or Inter ahead of Cactus Classical Serif in your CSS font-family stack.
+  zh-Hant:
+    summary: 帶有古典印刷韻味的繁體中文明體，筆畫保留溫潤的人文書卷氣息，非常適合書籍排版、藝文展覽視覺與高質感品牌包裝。
+    faq:
+      - q: 仙人掌明體 可以免費商用、做 Logo 或接案交稿嗎？
+        a: 可以。仙人掌明體 採用 SIL OFL 1.1 開源字體授權，可免費使用於商業網站、印刷品、商品包裝、影片字幕、App 與品牌 Logo／設計交稿，無需支付授權費。
+      - q: 使用 仙人掌明體 需要標註作者或附上授權檔嗎？
+        a: 單純用字體排出來的圖文成品、海報、影片或網站頁面，不需要標註作者。只有當你「打包或散布字型檔本身」（例如嵌入 App、遊戲或自架字型檔供下載）時，才需將原版 OFL.txt / LICENSE 授權檔原封不動一併附上。
+      - q: 可以修改 仙人掌明體 或製作網頁子集（Subset）嗎？
+        a: 可以。SIL OFL 1.1 允許修改與子集化；若要對外散布修改後的衍生字型檔，須沿用 OFL 1.1 授權，且不可使用原作者宣告的保留字體名稱（Reserved Font Name）。
+      - q: 在網站使用 仙人掌明體 有什麼效能或搭配建議？
+        a: 仙人掌明體 透過 Google Fonts 自動分塊（unicode-range） 載入，瀏覽器只會下載頁面實際用到的字符區塊。中英混排時建議將 EB Garamond、Lora、Inter 等拉丁字體排在 font-family 前面，讓英數更精緻。
+  ja:
+    summary: 伝統的な印刷活字の趣を備えた繁体字明朝体。温かみのある古典的な骨格で、書籍組版や文化系ブランディング、見出しに映えます。
+    faq:
+      - q: Cactus Classical Serif は商用利用やロゴ作成に無料で使えますか？
+        a: はい。Cactus Classical Serif は SIL Open Font License 1.1（OFL-1.1） で公開されており、Web サイト、印刷物、パッケージ、動画、アプリ、ブランドロゴやクライアント案件まで無料で商用利用できます。
+      - q: Cactus Classical Serif を使うときクレジット表記やライセンスファイルの同梱は必要ですか？
+        a: フォントで組んだ画像・動画・PDF・Web ページなどの成果物にはクレジット表記は不要です。アプリやゲームにフォントファイル自体を同梱・再配布する場合のみ、元の OFL.txt / LICENSE ファイルを改変せず同梱してください。
+      - q: Cactus Classical Serif を改変したりサブセット化したりできますか？
+        a: はい。OFL 1.1 のもとで改変やサブセット化が可能です。改変版を再配布する場合は OFL 1.1 を維持し、予約フォント名（Reserved Font Name）が指定されている場合は別名にしてください。
+      - q: Web サイトで Cactus Classical Serif を軽く読み込むコツやおすすめ組み合わせは？
+        a: Cactus Classical Serif は Google Fonts の unicode-range 分割配信 に対応しており、ページで使われた文字ブロックのみ取得されます。和欧混植では EB Garamond・Lora・Inter などの欧文フォントを font-family の先頭に置くと英数字が整います。
