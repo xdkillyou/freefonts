@@ -1,12 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import FontCard from '@/components/FontCard.astro';
 import DemoSite from '@/components/DemoSite.astro';
-import LazyFonts from '@/components/LazyFonts.astro';
 import FavoriteSync from '@/components/FavoriteSync.astro';
 import { demoCopy } from '@/lib/demoCopy';
-import { demoCssUrl, fontFamilyStack } from '@/lib/fonts';
+import {
+  DEFAULT_PREVIEW,
+  demoCssUrl,
+  fontFamilyStack,
+  pickPreviewWeight,
+  previewCssUrl,
+} from '@/lib/fonts';
 import { jsonScript } from '@/lib/html';
 import { getUI } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
@@ -19,7 +23,7 @@ const t = getUI(locale);
 
 const fonts = await getCollection('fonts');
 const licenses = await getCollection('licenses');
-const licenseName = new Map(licenses.map((l) => [l.id, l.data.name]));
+const licenseMap = Object.fromEntries(licenses.map((l) => [l.id, l.data.name]));
 
 // 與首頁同一套排序，收藏清單的呈現順序才不會在頁面之間跳動
 const sorted = [...fonts].sort((a, b) => {
@@ -27,16 +31,42 @@ const sorted = [...fonts].sort((a, b) => {
   return a.data.name.en.localeCompare(b.data.name.en);
 });
 
-// 對比區用的字體資料（手法沿用 MixPage：以 application/json 內嵌給用戶端）
-const fontMeta = sorted.map((f) => ({
-  id: f.id,
-  zh: f.data.name.zh,
-  en: f.data.name.en,
-  stack: fontFamilyStack(f.data),
-  css: demoCssUrl(f.data),
-  weights: [...f.data.weights].sort((a, b) => a - b),
-  scripts: f.data.scripts,
-}));
+// 只輸出輕量 JSON 索引，未收藏時不預先渲染 83 張卡片 DOM 與外部字體樣式表
+const fontMeta = sorted.map((f) => {
+  const d = f.data;
+  const preview = d.previewText || DEFAULT_PREVIEW;
+  return {
+    id: f.id,
+    zh: d.name.zh,
+    en: d.name.en,
+    designer: d.designer ?? '',
+    category: d.category,
+    scripts: d.scripts,
+    licenseId: d.license.id,
+    weights: [...d.weights].sort((a, b) => a - b),
+    italic: d.italic,
+    preview,
+    previewHref: previewCssUrl(d),
+    previewWeight: pickPreviewWeight(d.weights),
+    stack: fontFamilyStack(d),
+    css: demoCssUrl(d),
+  };
+});
+
+const clientConfig = {
+  locale,
+  fontBase: localizedPath('/font', locale),
+  licenseBase: localizedPath('/license', locale),
+  licenses: licenseMap,
+  categories: t.categories,
+  scripts: t.scripts,
+  card: {
+    weightsSuffix: t.card.weightsSuffix,
+    viewDemo: t.card.viewDemo,
+    italic: t.card.italic,
+    favAdd: t.fav.add,
+  },
+};
 
 // 兩欄各含三個語言面板，切換時同步；預設英文（所有字體都有拉丁字符）
 const sampleLangs = [
@@ -60,19 +90,18 @@ const sides = [
   <section class="container-page py-10">
     <h1 class="text-4xl font-black text-ink">{t.fav.title}</h1>
     <p class="mt-3 max-w-2xl text-ink-muted" style="line-height:1.8">{t.fav.lead}</p>
-    {/* 收藏只存在 localStorage，全站原本沒有任何地方講這件事 */}
+    {/* 收藏只存在 localStorage，讓使用者清楚知道資料不會上傳 */}
     <p class="mt-2 flex max-w-2xl items-start gap-1.5 text-sm text-ink-muted">
       <span class="i-ph:info mt-0.5 shrink-0" aria-hidden="true"></span>
       <span>{t.fav.storageNote}</span>
     </p>
 
-    <!-- 收藏清單 -->
+    {/* 收藏清單 */}
     <div class="mt-8 flex items-center justify-between gap-3">
       <h2 class="text-xl font-bold text-ink">
         {t.fav.listTitle} <span class="text-ink-muted tabular-nums" data-fav-total>0</span>
       </h2>
-      {/* 兩段式：第一次點變成「確定清空？」，5 秒沒動作就復原。
-          不用 window.confirm —— 原生對話框會擋住整個分頁。 */}
+      {/* 兩段式：第一次點變成「確定清空？」，5 秒沒動作就復原。 */}
       <button
         type="button"
         data-fav-clear
@@ -92,24 +121,16 @@ const sides = [
       </a>
     </p>
 
-    {/* 全部卡片都渲染但預設隱藏，由 JS 只顯示收藏的那幾張。
-        隱藏元素不會觸發 LazyFonts 的 IntersectionObserver，未收藏的字體不發任何請求。 */}
-    <ul class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
-      {
-        sorted.map((f) => (
-          <li data-fav-item={f.id} hidden>
-            <FontCard
-              locale={locale}
-              font={f}
-              licenseName={licenseName.get(f.data.license.id) ?? f.data.license.id}
-            />
-          </li>
-        ))
-      }
-    </ul>
+    {/* 僅依實際收藏清單動態渲染卡片並載入對應字體，避免空清單也載入大量 HTML 與字體 CSS */}
+    <ul
+      data-fav-list
+      hidden
+      class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      role="list"
+    ></ul>
   </section>
 
-  <!-- 左右 1:1 對比 -->
+  {/* 左右 1:1 對比 */}
   <section class="container-page pb-14">
     <h2 class="text-xl font-bold text-ink">{t.fav.compareTitle}</h2>
     <p class="mt-1 max-w-2xl text-sm text-ink-muted" style="line-height:1.7">{t.fav.compareHint}</p>
@@ -119,7 +140,7 @@ const sides = [
     </p>
 
     <div data-cmp-grid hidden>
-      <!-- 樣本語言（兩欄共用，只列兩款字體都支援的語言） -->
+      {/* 樣本語言（兩欄共用，只列兩款字體都支援的語言） */}
       <div class="mt-4 flex items-center gap-2">
         <span class="text-xs text-ink-muted">{t.fav.previewLang}</span>
         <div class="inline-flex rounded-lg border border-line/15 bg-surface p-1" role="group" aria-label={t.fav.previewLang}>
@@ -161,8 +182,8 @@ const sides = [
   </section>
 
   <script type="application/json" data-fav-fonts set:html={jsonScript(fontMeta)}></script>
+  <script type="application/json" data-fav-config set:html={jsonScript(clientConfig)}></script>
 
-  <LazyFonts />
   <FavoriteSync />
 </BaseLayout>
 
@@ -177,7 +198,7 @@ const sides = [
 
 <script>
   import { read, clear, subscribe } from '@/lib/favorites';
-  import { injectFontCss } from '@/lib/loadFont';
+  import { injectFontCss, syncFromDom } from '@/lib/loadFont';
   import { esc } from '@/lib/html';
   import { onPageLoad } from '@/lib/pageLifecycle';
 
@@ -187,19 +208,47 @@ const sides = [
     id: string;
     zh: string;
     en: string;
+    designer: string;
+    category: string;
+    scripts: string[];
+    licenseId: string;
+    weights: number[];
+    italic: boolean;
+    preview: string;
+    previewHref: string;
+    previewWeight: number;
     stack: string;
     css: string;
-    weights: number[];
-    scripts: string[];
+  }
+
+  interface FavConfig {
+    locale: string;
+    fontBase: string;
+    licenseBase: string;
+    licenses: Record<string, string>;
+    categories: Record<string, string>;
+    scripts: Record<string, string>;
+    card: {
+      weightsSuffix: string;
+      viewDemo: string;
+      italic: string;
+      favAdd: string;
+    };
   }
 
   function setupFavorites() {
     const dataEl = document.querySelector('[data-fav-fonts]');
-    if (!dataEl) return;
-    const fonts: FavFont[] = JSON.parse(dataEl.textContent || '[]');
-    const byId = new Map(fonts.map((f) => [f.id, f]));
-    const isZh = document.documentElement.lang === 'zh-Hant';
+    const cfgEl = document.querySelector('[data-fav-config]');
+    if (!dataEl || !cfgEl) return;
 
+    syncFromDom();
+
+    const fonts: FavFont[] = JSON.parse(dataEl.textContent || '[]');
+    const cfg: FavConfig = JSON.parse(cfgEl.textContent || '{}');
+    const byId = new Map(fonts.map((f) => [f.id, f]));
+    const isZh = cfg.locale === 'zh-Hant';
+
+    const listEl = document.querySelector<HTMLElement>('[data-fav-list]')!;
     const totalEl = document.querySelector<HTMLElement>('[data-fav-total]')!;
     const emptyEl = document.querySelector<HTMLElement>('[data-fav-empty]')!;
     const clearBtn = document.querySelector<HTMLButtonElement>('[data-fav-clear]')!;
@@ -217,10 +266,63 @@ const sides = [
 
     let lang: SampleLang = 'en';
 
-    // 中英名相同時不重複（避免「Bebas Neue（Bebas Neue）」）；
-    // 分隔用「・」而非括號，因為字體名本身可能已含括號（如「思源黑體（日文）」）
     const label = (f: FavFont) =>
       f.zh === f.en ? f.en : isZh ? `${f.zh}・${f.en}` : `${f.en}・${f.zh}`;
+
+    function cardHtml(f: FavFont): string {
+      const name = isZh ? f.zh : f.en;
+      const subName = isZh ? f.en : f.zh === f.en ? '' : f.zh;
+      const licName = cfg.licenses[f.licenseId] ?? f.licenseId;
+      const catLabel = cfg.categories[f.category] ?? f.category;
+      const demoHref = `${cfg.fontBase}${f.id}/`;
+      const licHref = `${cfg.licenseBase}#${f.licenseId}`;
+      const weightsUnit =
+        cfg.locale === 'en' && f.weights.length === 1 ? 'weight' : cfg.card.weightsSuffix;
+      const langAttr = f.scripts.includes('zh-Hant') ? ' lang="zh-Hant"' : '';
+
+      const scriptChips = f.scripts
+        .map((s) => `<span class="chip bg-line/5 text-ink-soft">${esc(cfg.scripts[s] ?? s)}</span>`)
+        .join('');
+
+      const italicBadge = f.italic
+        ? `<span class="inline-flex items-center gap-0.5" title="${esc(cfg.card.italic)}"><span class="i-ph:text-italic"></span>${esc(cfg.card.italic)}</span>`
+        : '';
+
+      return `<li>
+        <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-line/12 bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <button type="button" class="fav-btn absolute right-1.5 top-1.5 z-10 bg-surface/70 backdrop-blur-sm" data-fav="${esc(f.id)}" aria-pressed="true" aria-label="${esc(cfg.card.favAdd)}" title="${esc(cfg.card.favAdd)}">
+            <span class="icon-star i-ph:star" aria-hidden="true"></span>
+            <span class="icon-star-fill i-ph:star-fill" aria-hidden="true"></span>
+          </button>
+          <div class="flex flex-1 flex-col">
+            <div class="font-preview flex min-h-40 items-center justify-center bg-paper-soft px-5 py-6 text-center text-3xl leading-tight text-ink" style="font-family:${esc(f.stack)};font-weight:${f.previewWeight}"${langAttr}>${esc(f.preview)}</div>
+            <div class="flex flex-1 flex-col gap-3.5 border-t border-line/8 p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 space-y-1">
+                  <h3 class="font-bold leading-tight text-ink">
+                    <a href="${esc(demoHref)}" class="rounded after:absolute after:inset-0 after:content-['']" aria-label="${esc(name)} — ${esc(cfg.card.viewDemo)}">${esc(name)}</a>
+                  </h3>
+                  ${subName ? `<p class="text-xs leading-tight text-ink-muted">${esc(subName)}</p>` : ''}
+                  ${f.designer ? `<p class="text-xs leading-tight text-ink-muted/75">${esc(f.designer)}</p>` : ''}
+                </div>
+                <span class="chip bg-line/5 text-ink-muted shrink-0">${esc(catLabel)}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${scriptChips}</div>
+              <div class="relative z-10 mt-auto flex items-center justify-between gap-2 border-t border-line/8 pt-3">
+                <a href="${esc(licHref)}" class="chip relative z-10 py-1.5 bg-amber/10 text-amber-text hover:bg-amber/20" title="${esc(licName)}">
+                  <span class="i-ph:seal-check-fill"></span>
+                  ${esc(licName)}
+                </a>
+                <div class="flex shrink-0 items-center gap-2 text-xs text-ink-muted">
+                  ${italicBadge}
+                  <span>${f.weights.length} ${esc(weightsUnit)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </li>`;
+    }
 
     /** 該字體是否支援此樣本語言（en 一律視為支援，所有字體都含拉丁字符） */
     function supports(f: FavFont, l: SampleLang): boolean {
@@ -266,7 +368,6 @@ const sides = [
         p.style.setProperty('--w-h2', String(h2));
       });
 
-      // 「所有可用字重」逐款不同，只能在此渲染（對應 DemoSite 未傳 weights 的分支）
       pane.querySelectorAll<HTMLElement>('[data-demo-weights]').forEach((el) => {
         const pangram = esc(el.dataset.pangram || '');
         el.innerHTML = ws
@@ -278,8 +379,7 @@ const sides = [
       });
     }
 
-    function renderCompare(ids: string[]) {
-      const favs = ids.map((id) => byId.get(id)).filter(Boolean) as FavFont[];
+    function renderCompare(favs: FavFont[]) {
       needTwo.hidden = favs.length >= 2;
       grid.hidden = favs.length < 2;
       if (favs.length < 2) return;
@@ -297,19 +397,27 @@ const sides = [
       syncLangOptions(byId.get(selects.a.value)!, byId.get(selects.b.value)!);
     }
 
-    function renderList(ids: string[]) {
-      const set = new Set(ids);
-      document.querySelectorAll<HTMLElement>('[data-fav-item]').forEach((el) => {
-        el.hidden = !set.has(el.dataset.favItem!);
-      });
-      totalEl.textContent = String(ids.length);
-      emptyEl.hidden = ids.length > 0;
-      clearBtn.hidden = ids.length === 0;
+    function renderList(favs: FavFont[]) {
+      totalEl.textContent = String(favs.length);
+      emptyEl.hidden = favs.length > 0;
+      clearBtn.hidden = favs.length === 0;
+      listEl.hidden = favs.length === 0;
+
+      if (favs.length === 0) {
+        listEl.innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = favs.map(cardHtml).join('');
+      favs.forEach((f) => injectFontCss(f.previewHref));
     }
 
     function render(ids: string[]) {
-      renderList(ids);
-      renderCompare(ids);
+      const set = new Set(ids);
+      // 維持與首頁一致的排序
+      const favs = fonts.filter((f) => set.has(f.id));
+      renderList(favs);
+      renderCompare(favs);
     }
 
     for (const key of ['a', 'b'] as const) {
@@ -321,13 +429,12 @@ const sides = [
 
     langBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (btn.hidden) return; // 兩款字體不都支援時該按鈕已隱藏
+        if (btn.hidden) return;
         lang = btn.dataset.cmpLang as SampleLang;
         applyLang();
       });
     });
 
-    // 兩段式清空：第一次點只是進入待確認狀態，5 秒沒有第二次點就自動復原
     const clearLabel = clearBtn.querySelector<HTMLElement>('[data-fav-clear-label]');
     let armed = false;
     let armTimer: ReturnType<typeof setTimeout> | undefined;
