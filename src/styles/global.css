@@ -331,6 +331,13 @@ details[open] > ul {
   }
 }
 
+/* 自訂下拉選單外觀（搭配右側自訂 caret，避免文字與瀏覽器原生箭頭相撞） */
+.select-field {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
 /* 全站可見焦點框（鍵盤操作） */
 :focus-visible {
   outline: 2px solid rgb(var(--amber));

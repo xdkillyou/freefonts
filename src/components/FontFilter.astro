@@ -30,19 +30,28 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
         data-filter-search
         aria-label={t.filter.search}
         placeholder={t.filter.search}
-        class="w-full rounded-full border border-line/15 bg-surface py-2 pl-9 pr-3 text-sm focus:border-amber"
+        class="h-10 w-full rounded-full border border-line/15 bg-surface pl-9 pr-3 text-sm focus:border-amber"
       />
     </label>
-    <div class="flex items-center gap-3">
-      <label class="flex items-center gap-1.5 text-sm text-ink-muted">
-        <span>{t.filter.sortLabel}</span>
-        <select data-filter-sort class="rounded-md border border-line/15 bg-surface px-2 py-1 text-sm text-ink focus:border-amber">
-          <option value="featured">{t.filter.sortFeatured}</option>
-          <option value="name">{t.filter.sortName}</option>
-          <option value="weights">{t.filter.sortWeights}</option>
-        </select>
+    <div class="flex items-center justify-between gap-3 sm:justify-end">
+      <label class="flex items-center gap-2 text-sm text-ink-muted">
+        <span class="shrink-0 whitespace-nowrap">{t.filter.sortLabel}</span>
+        <span class="relative inline-flex items-center">
+          <select
+            data-filter-sort
+            class="select-field h-10 cursor-pointer rounded-lg border border-line/15 bg-surface pl-3 pr-8 text-sm text-ink transition-colors hover:border-line/30 focus:border-amber"
+          >
+            <option value="featured">{t.filter.sortFeatured}</option>
+            <option value="name">{t.filter.sortName}</option>
+            <option value="weights">{t.filter.sortWeights}</option>
+          </select>
+          <span
+            class="i-ph:caret-down pointer-events-none absolute right-2.5 text-xs text-ink-muted"
+            aria-hidden="true"
+          ></span>
+        </span>
       </label>
-      <p class="shrink-0 text-sm text-ink-muted" aria-live="polite">
+      <p class="shrink-0 whitespace-nowrap text-sm tabular-nums text-ink-muted" aria-live="polite">
         {t.filter.countPrefix} <span data-filter-count>{total}</span>{' '}
         <span data-filter-count-suffix>{total === 1 ? countSuffixOne : t.filter.countSuffix}</span>
       </p>
