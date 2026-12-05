@@ -7,7 +7,7 @@
  *   node scripts/validate-data.mjs           # hard errors fail; Phase 2 enrichment stats reported
  *   node scripts/validate-data.mjs --strict  # also fail if Phase 2 enrichment fields are missing
  */
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
@@ -72,9 +72,11 @@ const stats = {
   byLicense: {},
   withUsage: 0,
   withVerifiedAt: 0,
+  withLicenseUrl: 0,
   withPairings: 0,
   withUseCases: 0,
-  withI18nEn: 0,
+  withI18nAll: 0,
+  withOgImage: 0,
 };
 
 for (const file of yamlFiles) {
@@ -174,9 +176,25 @@ for (const file of yamlFiles) {
   // Phase 2 enrichment tracking
   if (d.usage) stats.withUsage++;
   if (d.license?.verifiedAt) stats.withVerifiedAt++;
+  if (d.license?.url) stats.withLicenseUrl++;
   if (Array.isArray(d.pairings) && d.pairings.length > 0) stats.withPairings++;
   if (Array.isArray(d.useCases) && d.useCases.length > 0) stats.withUseCases++;
-  if (d.i18n?.en?.summary) stats.withI18nEn++;
+  const has3LocaleCopy = ['en', 'zh-Hant', 'ja'].every(
+    (loc) =>
+      typeof d.i18n?.[loc]?.summary === 'string' &&
+      d.i18n[loc].summary.length > 20 &&
+      Array.isArray(d.i18n?.[loc]?.faq) &&
+      d.i18n[loc].faq.length >= 3,
+  );
+  if (has3LocaleCopy) stats.withI18nAll++;
+
+  // Per-font OG image presence check
+  try {
+    await access(join(root, 'public/og/fonts', `${slug}.png`));
+    stats.withOgImage++;
+  } catch {
+    warnings.push(`${slug}: missing public/og/fonts/${slug}.png (run npm run gen:font-og)`);
+  }
 }
 
 // 4. Cross-font pairing referential integrity
@@ -223,8 +241,20 @@ if (stats.withUsage < stats.total) {
 if (stats.withVerifiedAt < stats.total) {
   warnings.push(`license.verifiedAt: ${stats.withVerifiedAt}/${stats.total} fonts populated`);
 }
-if (stats.withI18nEn < stats.total) {
-  warnings.push(`i18n.en.summary: ${stats.withI18nEn}/${stats.total} fonts populated`);
+if (stats.withLicenseUrl < stats.total) {
+  warnings.push(`license.url: ${stats.withLicenseUrl}/${stats.total} fonts populated`);
+}
+if (stats.withPairings < stats.total) {
+  warnings.push(`pairings: ${stats.withPairings}/${stats.total} fonts populated`);
+}
+if (stats.withUseCases < stats.total) {
+  warnings.push(`useCases: ${stats.withUseCases}/${stats.total} fonts populated`);
+}
+if (stats.withI18nAll < stats.total) {
+  warnings.push(`i18n (en/zh-Hant/ja summary+faq): ${stats.withI18nAll}/${stats.total} fonts populated`);
+}
+if (stats.withOgImage < stats.total) {
+  warnings.push(`per-font OG images: ${stats.withOgImage}/${stats.total} generated`);
 }
 
 console.log('=== Free Fonts for Work Data Validation ===');

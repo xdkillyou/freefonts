@@ -19,6 +19,7 @@ export const GET: APIRoute = async () => {
     '> 100% open-source, free-for-commercial CJK & Latin font library. Every listed typeface uses an open-source Tier A license (SIL OFL 1.1, Apache 2.0, MIT, CC0) and includes live card previews, real demo website specimens, a mixed-script Font Stack Playground, and clear commercial-use license explanations.',
     '',
     '## Key Pages',
+    `- [Full Structured Font & License Reference (llms-full.txt)](${base}/llms-full.txt)`,
     `- [Font Library (English)](${base}/)`,
     `- [Font Library (繁體中文)](${base}/zh-Hant/)`,
     `- [Font Library (日本語)](${base}/ja/)`,

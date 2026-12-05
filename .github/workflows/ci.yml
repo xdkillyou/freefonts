@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate font YAML, CSP origins & glossary
+      - name: Validate font YAML, Phase 2 completeness, OG images, CSP origins & glossary
         run: npm run validate
 
       - name: Check font download URLs
