@@ -34,13 +34,13 @@ export const ui = {
       contact: '聯絡與回報',
     },
     home: {
-      metaTitle: '免費商用中英文字體庫',
+      metaTitle: '免費商用開源字體庫 — 授權快查、示範網站與網頁嵌入',
       metaDesc:
-        '精選可免費商用的中英文字體，卡片即時預覽字體樣貌，點進去還能在示範網站中看到各種字級、字重、字距與行高的實際效果。所有字體皆確認為免費商用授權。',
-      badge: '100% 免費商用授權',
-      titleA: '挑選可安心商用的',
-      titleHi: '中英文字體',
-      lead: '即時預覽字體樣貌，點進去還能在示範網站看到各種字級、字重、字距與行高的實際效果。',
+        '精選 100% 開源可免費商用的中／日／英字體。每款皆附商用範圍快查表、真實示範網站預覽與一鍵嵌入語法，看一眼就能放心交稿。',
+      badge: '100% 開源 · 免費商用授權',
+      titleA: '可安心商用的',
+      titleHi: '開源字體庫',
+      lead: '全站只收錄開源免費商用字體——每款都附商用範圍快查表、真實示範網站預覽與一鍵嵌入語法，看一眼就能放心交稿。',
       gridHeading: '字體列表',
     },
     filter: {
@@ -340,13 +340,13 @@ export const ui = {
       contact: 'Contact & Report',
     },
     home: {
-      metaTitle: 'Free-for-commercial CJK & Latin Font Library',
+      metaTitle: 'Free Open-Source Fonts for Commercial Use — Live Demos & License Check',
       metaDesc:
-        'Curated free-for-commercial CJK & Latin fonts. Preview each typeface on cards, then open a demo site to see real sizes, weights, letter-spacing and line-height. Every font is verified free for commercial use.',
-      badge: '100% free for commercial use',
-      titleA: 'Pick fonts you can safely use',
-      titleHi: 'in commercial work',
-      lead: 'Preview each typeface instantly, then open it inside a demo site to see it across real sizes, weights, letter-spacing and line-height.',
+        'Curated 100% open-source, free-for-commercial CJK & Latin fonts. Every typeface includes a commercial-use quick check, live demo website, and one-click embed code.',
+      badge: '100% Open-Source · Free for Commercial Use',
+      titleA: 'Open-source fonts',
+      titleHi: 'safe for commercial work',
+      lead: 'Every typeface is verified open-source (OFL / Apache) — complete with a commercial-use quick check, live demo site, and one-click embed code.',
       gridHeading: 'Font list',
     },
     filter: {
@@ -648,13 +648,13 @@ export const ui = {
       contact: 'お問い合わせ・報告',
     },
     home: {
-      metaTitle: '商用無料の日本語・中国語・欧文フォントライブラリ',
+      metaTitle: '商用無料のオープンソースフォント一覧 — デモサイト＆ライセンス早見表',
       metaDesc:
-        '商用無料の日本語・中国語・欧文フォントを厳選。カードで即プレビューし、デモサイトで文字サイズ・ウェイト・字間・行間の見え方を確認。掲載フォントはすべて商用利用可として確認済みです。',
-      badge: '100% 商用利用可',
-      titleA: '安心して商用利用できる',
-      titleHi: 'フォントを選ぶ',
-      lead: 'フォントをその場でプレビューし、デモサイトで実際の文字サイズ・ウェイト・字間・行間での見え方を確認できます。',
+        '100% オープンソースの商用無料フォント（日本語・中国語・欧文）を厳選。商用利用クイックチェック、デモサイト、ワンクリック埋め込みコード付き。',
+      badge: '100% オープンソース・商用利用無料',
+      titleA: '商用で安心して使える',
+      titleHi: 'オープンソースフォント',
+      lead: '掲載書体はすべてオープンソースの商用無料フォント。商用利用クイックチェック、実サイト風デモ、ワンクリック埋め込みコード付き。',
       gridHeading: 'フォント一覧',
     },
     filter: {

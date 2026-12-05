@@ -75,22 +75,42 @@ const jsonLd = [
 
 <BaseLayout locale={locale} title={t.home.metaTitle} description={t.home.metaDesc} jsonLd={jsonLd}>
   {/* Hero */}
-  <section class="container-page pt-12 pb-8 text-center sm:pt-16">
-    <p class="chip mx-auto bg-amber/10 text-amber-text">{t.home.badge}</p>
-    <h1 class="mx-auto mt-4 max-w-2xl text-4xl font-black leading-tight text-ink sm:text-5xl">
-      {t.home.titleA}{locale === 'en' ? ' ' : ''}<span class="text-amber">{t.home.titleHi}</span>
+  <section class="container-page pt-10 pb-8 text-center sm:pt-14 sm:pb-10">
+    <p class="chip mx-auto border border-amber/25 bg-amber/10 px-3 py-1 text-amber-text">
+      <span class="i-ph:seal-check-fill" aria-hidden="true"></span>
+      <span>{t.home.badge}</span>
+      <span class="opacity-45" aria-hidden="true">·</span>
+      <span class="tabular-nums font-bold">{sorted.length}</span>
+    </p>
+    <h1
+      class="mx-auto mt-5 max-w-3xl text-4xl font-black leading-[1.14] tracking-tight text-ink sm:text-5xl sm:leading-[1.12]"
+      style="text-wrap:balance"
+    >
+      {t.home.titleA}{locale === 'en' ? ' ' : ''}<span class="text-amber underline decoration-amber/35 decoration-[3px] underline-offset-[6px]">{t.home.titleHi}</span>
     </h1>
-    <p class="mx-auto mt-4 max-w-xl text-ink-muted">{t.home.lead}</p>
-    {/* 說明頁的入口：站上有不少功能不講就不會被發現 */}
-    <p class="mt-4">
+    <p
+      class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg"
+      style="text-wrap:pretty"
+    >
+      {t.home.lead}
+    </p>
+    {/* 快速入口：說明頁與字體組合器 */}
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
       <a
         href={localizedPath('/guide', locale)}
-        class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-text underline-offset-4 hover:underline"
+        class="inline-flex items-center gap-1.5 font-semibold text-amber-text underline-offset-4 hover:underline"
       >
         <span class="i-ph:book-open-text" aria-hidden="true"></span>
-        {t.guide.title}
+        <span>{t.guide.title}</span>
       </a>
-    </p>
+      <a
+        href={localizedPath('/mix', locale)}
+        class="inline-flex items-center gap-1.5 font-medium text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+      >
+        <span class="i-ph:stack" aria-hidden="true"></span>
+        <span>{t.nav.mixer}</span>
+      </a>
+    </div>
   </section>
 
   {/* 篩選 */}
