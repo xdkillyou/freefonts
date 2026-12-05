@@ -726,8 +726,10 @@ const previewWeightBold = sortedWeights.includes(700)
   import { onPageLoad } from '@/lib/pageLifecycle';
   import { copyWithFeedback } from '@/lib/clipboard';
   import { trackEvent } from '@/lib/analytics';
+  import { ensurePageFontsActive } from '@/lib/loadFont';
 
   function setupDemo() {
+    ensurePageFontsActive();
     const canvas = document.querySelector<HTMLElement>('[data-demo-canvas]');
     if (canvas) {
       const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]'));

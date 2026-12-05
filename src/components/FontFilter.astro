@@ -212,7 +212,12 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
       if (state.q) p.set('q', state.q);
       if (state.sort !== 'featured') p.set('sort', state.sort);
       const qs = p.toString();
-      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      const next = qs ? `${location.pathname}?${qs}` : location.pathname;
+      const current = `${location.pathname}${location.search}`;
+      // 保留 history.state（Astro ClientRouter 靠 state.index / scroll 處理瀏覽器上下頁）
+      if (next !== current) {
+        history.replaceState(history.state, '', next);
+      }
     }
 
     function sortItems() {
@@ -229,7 +234,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
       grid!.appendChild(frag);
     }
 
-    function apply() {
+    function apply(shouldSyncUrl = true) {
       let visible = 0;
       for (const item of items) {
         const okCat = state.category === 'all' || (item.dataset.category ?? '') === state.category;
@@ -248,7 +253,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
             : root!.dataset.countSuffix || '';
       }
       if (emptyEl) emptyEl.hidden = visible !== 0;
-      syncURL();
+      if (shouldSyncUrl) syncURL();
       if (previewText.trim()) updatePreviews(); // 篩選後讓新出現的卡片也套用自訂文字
     }
 
@@ -278,7 +283,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
 
     reflectUI();
     sortItems();
-    apply();
+    apply(false);
 
     // scroll 掛在 window 上，換頁不會自動清掉，必須解除
     return () => {

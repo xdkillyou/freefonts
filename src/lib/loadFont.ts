@@ -18,6 +18,28 @@ export function injectFontCss(href: string): void {
     link.media = 'all';
   });
   document.head.appendChild(link);
+  // 若瀏覽器同步命中快取，補切回 all 避免卡在 print
+  if (link.sheet) link.media = 'all';
+}
+
+/**
+ * 確保 <head> 中非阻塞載入的頁面字體樣式表（data-page-font）在換頁／上下頁後
+ * 不會因預載快取未重觸發 inline onload 而卡在 media="print"。
+ */
+export function ensurePageFontsActive(): void {
+  document.querySelectorAll<HTMLLinkElement>('link[data-page-font][media="print"]').forEach((link) => {
+    if (link.sheet) {
+      link.media = 'all';
+    } else {
+      link.addEventListener(
+        'load',
+        () => {
+          link.media = 'all';
+        },
+        { once: true },
+      );
+    }
+  });
 }
 
 /**

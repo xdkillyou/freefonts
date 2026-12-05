@@ -266,7 +266,10 @@ const jsonLd = {
       const url = new URL(location.href);
       if (stack.length) url.searchParams.set('fonts', stack.join(','));
       else url.searchParams.delete('fonts');
-      history.replaceState(null, '', url);
+      // 保留 history.state（Astro ClientRouter 靠 state.index 處理瀏覽器上下頁）
+      if (url.href !== location.href) {
+        history.replaceState(history.state, '', url);
+      }
     }
 
     function renderStack() {
@@ -285,7 +288,7 @@ const jsonLd = {
         .join('');
     }
 
-    function render() {
+    function render(shouldSyncUrl = true) {
       stack.forEach((s) => injectFontCss(bySlug.get(s)!.css));
       const fam = stack.length ? familyStack(stack) : 'sans-serif';
       preview.style.fontFamily = fam;
@@ -297,7 +300,7 @@ const jsonLd = {
       revEl.style.fontWeight = String(weight);
       cssEl.textContent = `font-family: ${fam};`;
       renderStack();
-      syncURL();
+      if (shouldSyncUrl) syncURL();
     }
 
     function add(slug: string) {
@@ -410,7 +413,7 @@ const jsonLd = {
       });
     }
     syncText();
-    render();
+    render(false);
   }
 
   onPageLoad(setupMix);
