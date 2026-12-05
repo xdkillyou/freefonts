@@ -242,10 +242,10 @@ const previewWeightBold = sortedWeights.includes(700)
 >
   {/* 麵包屑 */}
   <section class="container-page pt-6">
-    <nav aria-label="breadcrumb" class="flex items-center gap-1.5 text-sm text-ink-muted">
-      <a href={localizedPath('/', locale)} class="hover:text-ink">{t.nav.library}</a>
-      <span class="i-ph:caret-right text-xs"></span>
-      <span class="text-ink-soft">{name}</span>
+    <nav aria-label="breadcrumb" class="flex min-w-0 items-center gap-1.5 text-sm text-ink-muted">
+      <a href={localizedPath('/', locale)} class="shrink-0 hover:text-ink">{t.nav.library}</a>
+      <span class="i-ph:caret-right shrink-0 text-xs"></span>
+      <span class="min-w-0 truncate text-ink-soft" title={name}>{name}</span>
     </nav>
   </section>
 
@@ -604,12 +604,16 @@ const previewWeightBold = sortedWeights.includes(700)
           <p class="section-subtitle">{t.demo.pairingsLead}</p>
           <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {pairingCards.map((p) => (
-              <div class="flex flex-col justify-between gap-3 rounded-xl border border-line/12 bg-paper-soft p-4">
-                <div>
-                  <a href={p.detailHref} class="font-bold text-ink hover:text-amber-text hover:underline">
+              <div class="flex h-full min-w-0 flex-col justify-between gap-3 rounded-xl border border-line/12 bg-paper-soft p-4">
+                <div class="min-w-0">
+                  <a
+                    href={p.detailHref}
+                    class="block truncate font-bold text-ink hover:text-amber-text hover:underline"
+                    title={`${name} + ${p.name}`}
+                  >
                     {name} + {p.name}
                   </a>
-                  <p class="mt-1 text-xs text-ink-muted">
+                  <p class="mt-1 truncate text-xs text-ink-muted">
                     {t.categories[p.entry.data.category]} · {p.entry.data.weights.length}{' '}
                     {locale === 'en' && p.entry.data.weights.length === 1 ? 'weight' : t.card.weightsSuffix}
                   </p>
@@ -658,7 +662,7 @@ const previewWeightBold = sortedWeights.includes(700)
         <h2 class="section-title mb-4">{t.demo.related}</h2>
         <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
           {related.map((f) => (
-            <li>
+            <li class="min-w-0">
               <FontCard
                 locale={locale}
                 font={f}
@@ -674,15 +678,23 @@ const previewWeightBold = sortedWeights.includes(700)
   {/* 上一個 / 下一個 */}
   <section class="container-page pb-12">
     <div class="flex items-stretch justify-between gap-4">
-      <a href={localizedPath(`/font/${prev.id}`, locale)} class="group flex flex-1 items-center gap-2 rounded-xl border border-line/12 bg-surface p-4 hover:border-amber">
+      <a
+        href={localizedPath(`/font/${prev.id}`, locale)}
+        class="group flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-line/12 bg-surface p-4 hover:border-amber"
+        title={locale === 'zh-Hant' ? prev.data.name.zh : prev.data.name.en}
+      >
         <span class="i-ph:arrow-left shrink-0 text-ink-muted group-hover:text-amber"></span>
-        <span class="min-w-0">
+        <span class="min-w-0 flex-1">
           <span class="block text-xs text-ink-muted">{t.demo.prev}</span>
           <span class="block truncate font-semibold text-ink">{locale === 'zh-Hant' ? prev.data.name.zh : prev.data.name.en}</span>
         </span>
       </a>
-      <a href={localizedPath(`/font/${next.id}`, locale)} class="group flex flex-1 items-center justify-end gap-2 rounded-xl border border-line/12 bg-surface p-4 text-right hover:border-amber">
-        <span class="min-w-0">
+      <a
+        href={localizedPath(`/font/${next.id}`, locale)}
+        class="group flex min-w-0 flex-1 items-center justify-end gap-2 rounded-xl border border-line/12 bg-surface p-4 text-right hover:border-amber"
+        title={locale === 'zh-Hant' ? next.data.name.zh : next.data.name.en}
+      >
+        <span class="min-w-0 flex-1">
           <span class="block text-xs text-ink-muted">{t.demo.next}</span>
           <span class="block truncate font-semibold text-ink">{locale === 'zh-Hant' ? next.data.name.zh : next.data.name.en}</span>
         </span>

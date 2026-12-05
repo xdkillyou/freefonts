@@ -154,12 +154,13 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
         if (text && !nearViewport(item)) continue;
         const el = item.querySelector<HTMLElement>('.font-preview');
         if (!el) continue;
+        const textNode = el.querySelector<HTMLElement>('[data-preview-text]') ?? el;
         if (!text) {
-          el.textContent = el.dataset.origPreview || '';
+          textNode.textContent = el.dataset.origPreview || '';
           if (el.dataset.origHref) el.dataset.fontHref = el.dataset.origHref;
           continue;
         }
-        el.textContent = text;
+        textNode.textContent = text;
         if (el.dataset.fontSource === 'google') {
           const fam = (el.dataset.fontFamily || '').trim().replace(/\s+/g, '+');
           const w = el.dataset.fontWeight || '400';

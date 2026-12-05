@@ -59,9 +59,9 @@ const jsonLd = {
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       {
         services.map((s) => (
-          <div class="flex gap-4 rounded-xl border border-line/12 bg-surface p-5">
+          <div class="flex h-full min-w-0 gap-4 rounded-xl border border-line/12 bg-surface p-5">
             <span class={`${s.icon} mt-0.5 shrink-0 text-2xl text-amber`} />
-            <div>
+            <div class="min-w-0">
               <h3 class="font-semibold text-ink">{s.title}</h3>
               <p class="mt-1 text-sm text-ink-soft" style="line-height:1.7">{s.desc}</p>
             </div>

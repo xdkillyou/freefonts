@@ -25,8 +25,8 @@ const subName =
 ---
 
 <article
-  class="font-card group relative flex flex-col overflow-hidden rounded-2xl border border-line/12 bg-surface shadow-sm"
-  style="content-visibility:auto;contain-intrinsic-size:auto 300px"
+  class="font-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/12 bg-surface shadow-sm"
+  style="content-visibility:auto;contain-intrinsic-size:auto 320px"
 >
   {/* 「我有興趣」：需 z-10 疊在 stretched link 的 ::after 之上才點得到 */}
   <button
@@ -41,10 +41,10 @@ const subName =
     <span class="icon-star-fill i-ph:star-fill" aria-hidden="true"></span>
   </button>
 
-  <div class="flex flex-1 flex-col">
-    {/* 上半部：字體預覽（字體 lazy load，未載入時以 fallback 呈現） */}
+  <div class="flex min-w-0 flex-1 flex-col">
+    {/* 上半部：字體預覽（固定高度＋兩行截斷，確保長範例或自訂文字不撐破卡片高度） */}
     <div
-      class="font-preview flex min-h-40 items-center justify-center bg-paper-soft px-5 py-6 text-center text-3xl leading-tight text-ink"
+      class="font-preview flex h-40 items-center justify-center overflow-hidden bg-paper-soft px-5 py-6 text-center text-3xl leading-tight text-ink"
       data-font-href={href}
       data-font-family={d.source.family}
       data-font-source={d.source.type}
@@ -54,44 +54,56 @@ const subName =
       style={`font-family:${family};font-weight:${weight}`}
       lang={d.scripts.includes('zh-Hant') ? 'zh-Hant' : undefined}
     >
-      {preview}
+      <span data-preview-text class="line-clamp-2 max-w-full break-words">{preview}</span>
     </div>
 
     {/* 下半部：名稱、設計師、支援字集、授權、字重/斜體 */}
-    <div class="flex flex-1 flex-col gap-3.5 border-t border-line/8 p-4">
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0 space-y-1">
-          <h3 class="font-bold leading-tight text-ink">
+    <div class="flex min-w-0 flex-1 flex-col gap-3.5 border-t border-line/8 p-4">
+      <div class="flex min-w-0 items-start justify-between gap-2">
+        <div class="min-w-0 flex-1 space-y-1">
+          <h3 class="truncate font-bold leading-tight text-ink" title={name}>
             {/* 覆蓋整張卡的 stretched link：卡片可點，但只有這一個可聚焦連結 */}
             <a
               href={localizedPath(`/font/${font.id}`, locale)}
-              class="rounded after:absolute after:inset-0 after:content-['']"
+              class="block truncate rounded after:absolute after:inset-0 after:content-['']"
               aria-label={`${name} — ${t.card.viewDemo}`}
             >
               {name}
             </a>
           </h3>
-          {subName && <p class="text-xs leading-tight text-ink-muted">{subName}</p>}
-          {d.designer && <p class="text-xs leading-tight text-ink-muted/75">{d.designer}</p>}
+          {subName && (
+            <p class="truncate text-xs leading-tight text-ink-muted" title={subName}>{subName}</p>
+          )}
+          {d.designer && (
+            <p class="truncate text-xs leading-tight text-ink-muted/75" title={d.designer}>
+              {d.designer}
+            </p>
+          )}
         </div>
-        <span class="chip bg-line/5 text-ink-muted shrink-0">{t.categories[d.category]}</span>
+        <span class="chip shrink-0 whitespace-nowrap bg-line/5 text-ink-muted">
+          {t.categories[d.category]}
+        </span>
       </div>
 
       <div class="flex flex-wrap gap-1.5">
         {d.scripts.map((s) => (
-          <span class="chip bg-line/5 text-ink-soft">{t.scripts[s] ?? s}</span>
+          <span class="chip whitespace-nowrap bg-line/5 text-ink-soft">{t.scripts[s] ?? s}</span>
         ))}
       </div>
 
-      <div class="relative z-10 mt-auto flex items-center justify-between gap-2 border-t border-line/8 pt-3">
+      <div class="relative z-10 mt-auto flex min-w-0 items-center justify-between gap-2 border-t border-line/8 pt-3">
         <LicenseBadge locale={locale} licenseId={d.license.id} name={licenseName} />
-        <div class="flex shrink-0 items-center gap-2 text-xs text-ink-muted">
+        <div class="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-ink-muted">
           {d.italic && (
             <span class="inline-flex items-center gap-0.5" title={t.card.italic}>
-              <span class="i-ph:text-italic"></span>{t.card.italic}
+              <span class="i-ph:text-italic" aria-hidden="true"></span>
+              {t.card.italic}
             </span>
           )}
-          <span>{d.weights.length} {locale === 'en' && d.weights.length === 1 ? 'weight' : t.card.weightsSuffix}</span>
+          <span>
+            {d.weights.length}{' '}
+            {locale === 'en' && d.weights.length === 1 ? 'weight' : t.card.weightsSuffix}
+          </span>
         </div>
       </div>
     </div>

@@ -51,19 +51,19 @@ const jsonLd = [
       ) : (
         <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2" role="list">
           {posts.map((p) => (
-            <li>
+            <li class="min-w-0">
               <a
                 href={localizedPath(`/articles/${p.id}`, locale)}
-                class="group flex h-full flex-col rounded-2xl border border-line/12 bg-surface p-6 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                class="group flex h-full min-w-0 flex-col rounded-2xl border border-line/12 bg-surface p-6 transition-all hover:-translate-y-0.5 hover:shadow-md"
               >
                 <div class="flex items-center gap-2 text-xs text-ink-muted">
                   <span class="i-ph:calendar-blank"></span>
                   <time datetime={p.data.pubDate.toISOString()}>{fmtDate(p.data.pubDate)}</time>
                 </div>
-                <h2 class="mt-2 text-xl font-bold leading-snug text-ink group-hover:text-amber">
+                <h2 class="mt-2 line-clamp-2 text-xl font-bold leading-snug text-ink group-hover:text-amber">
                   {p.data.title}
                 </h2>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{p.data.description}</p>
+                <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-soft">{p.data.description}</p>
                 {p.data.tags.length > 0 && (
                   <div class="mt-4 flex flex-wrap gap-1.5">
                     {p.data.tags.map((tag) => (

@@ -39,7 +39,7 @@ const jsonLd = {
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       {
         copy.cards.map((card) => (
-          <article class="flex flex-col rounded-2xl border border-line/12 bg-surface p-6">
+          <article class="flex h-full min-w-0 flex-col rounded-2xl border border-line/12 bg-surface p-6">
             <div class="flex items-center gap-2.5">
               {card.key === 'license' && (
                 <span class="i-ph:warning-circle text-2xl text-amber" aria-hidden="true" />

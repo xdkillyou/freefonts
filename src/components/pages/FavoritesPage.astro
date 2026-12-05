@@ -288,39 +288,39 @@ const sides = [
       const langAttr = f.scripts.includes('zh-Hant') ? ' lang="zh-Hant"' : '';
 
       const scriptChips = f.scripts
-        .map((s) => `<span class="chip bg-line/5 text-ink-soft">${esc(cfg.scripts[s] ?? s)}</span>`)
+        .map((s) => `<span class="chip whitespace-nowrap bg-line/5 text-ink-soft">${esc(cfg.scripts[s] ?? s)}</span>`)
         .join('');
 
       const italicBadge = f.italic
-        ? `<span class="inline-flex items-center gap-0.5" title="${esc(cfg.card.italic)}"><span class="i-ph:text-italic"></span>${esc(cfg.card.italic)}</span>`
+        ? `<span class="inline-flex items-center gap-0.5" title="${esc(cfg.card.italic)}"><span class="i-ph:text-italic" aria-hidden="true"></span>${esc(cfg.card.italic)}</span>`
         : '';
 
-      return `<li>
-        <article class="font-card group relative flex flex-col overflow-hidden rounded-2xl border border-line/12 bg-surface shadow-sm">
+      return `<li class="min-w-0">
+        <article class="font-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/12 bg-surface shadow-sm">
           <button type="button" class="fav-btn absolute right-1.5 top-1.5 z-10 bg-surface/70 backdrop-blur-sm" data-fav="${esc(f.id)}" aria-pressed="true" aria-label="${esc(cfg.card.favAdd)}" title="${esc(cfg.card.favAdd)}">
             <span class="icon-star i-ph:star" aria-hidden="true"></span>
             <span class="icon-star-fill i-ph:star-fill" aria-hidden="true"></span>
           </button>
-          <div class="flex flex-1 flex-col">
-            <div class="font-preview flex min-h-40 items-center justify-center bg-paper-soft px-5 py-6 text-center text-3xl leading-tight text-ink" style="font-family:${esc(f.stack)};font-weight:${f.previewWeight}"${langAttr}>${esc(f.preview)}</div>
-            <div class="flex flex-1 flex-col gap-3.5 border-t border-line/8 p-4">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0 space-y-1">
-                  <h3 class="font-bold leading-tight text-ink">
-                    <a href="${esc(demoHref)}" class="rounded after:absolute after:inset-0 after:content-['']" aria-label="${esc(name)} — ${esc(cfg.card.viewDemo)}">${esc(name)}</a>
+          <div class="flex min-w-0 flex-1 flex-col">
+            <div class="font-preview flex h-40 items-center justify-center overflow-hidden bg-paper-soft px-5 py-6 text-center text-3xl leading-tight text-ink" style="font-family:${esc(f.stack)};font-weight:${f.previewWeight}"${langAttr}><span class="line-clamp-2 max-w-full break-words">${esc(f.preview)}</span></div>
+            <div class="flex min-w-0 flex-1 flex-col gap-3.5 border-t border-line/8 p-4">
+              <div class="flex min-w-0 items-start justify-between gap-2">
+                <div class="min-w-0 flex-1 space-y-1">
+                  <h3 class="truncate font-bold leading-tight text-ink" title="${esc(name)}">
+                    <a href="${esc(demoHref)}" class="block truncate rounded after:absolute after:inset-0 after:content-['']" aria-label="${esc(name)} — ${esc(cfg.card.viewDemo)}">${esc(name)}</a>
                   </h3>
-                  ${subName ? `<p class="text-xs leading-tight text-ink-muted">${esc(subName)}</p>` : ''}
-                  ${f.designer ? `<p class="text-xs leading-tight text-ink-muted/75">${esc(f.designer)}</p>` : ''}
+                  ${subName ? `<p class="truncate text-xs leading-tight text-ink-muted" title="${esc(subName)}">${esc(subName)}</p>` : ''}
+                  ${f.designer ? `<p class="truncate text-xs leading-tight text-ink-muted/75" title="${esc(f.designer)}">${esc(f.designer)}</p>` : ''}
                 </div>
-                <span class="chip bg-line/5 text-ink-muted shrink-0">${esc(catLabel)}</span>
+                <span class="chip shrink-0 whitespace-nowrap bg-line/5 text-ink-muted">${esc(catLabel)}</span>
               </div>
               <div class="flex flex-wrap gap-1.5">${scriptChips}</div>
-              <div class="relative z-10 mt-auto flex items-center justify-between gap-2 border-t border-line/8 pt-3">
-                <a href="${esc(licHref)}" class="chip relative z-10 py-1.5 bg-amber/10 text-amber-text hover:bg-amber/20" title="${esc(licName)}">
-                  <span class="i-ph:seal-check-fill"></span>
-                  ${esc(licName)}
+              <div class="relative z-10 mt-auto flex min-w-0 items-center justify-between gap-2 border-t border-line/8 pt-3">
+                <a href="${esc(licHref)}" class="chip relative z-10 min-w-0 max-w-full py-1.5 bg-amber/10 text-amber-text hover:bg-amber/20" title="${esc(licName)}">
+                  <span class="i-ph:seal-check-fill shrink-0" aria-hidden="true"></span>
+                  <span class="truncate">${esc(licName)}</span>
                 </a>
-                <div class="flex shrink-0 items-center gap-2 text-xs text-ink-muted">
+                <div class="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-ink-muted">
                   ${italicBadge}
                   <span>${f.weights.length} ${esc(weightsUnit)}</span>
                 </div>

@@ -190,9 +190,11 @@ const jsonLd = {
                   data-mix-add={f.slug}
                   data-name={`${f.zh} ${f.en}`.toLowerCase()}
                 >
-                  <span class="truncate">
+                  <span class="min-w-0 flex-1 truncate" title={f.zh === f.en ? f.en : `${f.zh} ${f.en}`}>
                     <span class="font-medium text-ink">{locale === 'zh-Hant' ? f.zh : f.en}</span>
-                    <span class="ml-1 text-xs text-ink-muted">{locale === 'zh-Hant' ? f.en : f.zh}</span>
+                    {f.zh !== f.en && (
+                      <span class="ml-1 text-xs text-ink-muted">{locale === 'zh-Hant' ? f.en : f.zh}</span>
+                    )}
                   </span>
                   <span class="i-ph:plus shrink-0 text-ink-muted"></span>
                 </button>
@@ -280,9 +282,14 @@ const jsonLd = {
       stackEl.innerHTML = stack
         .map((slug, i) => {
           const f = bySlug.get(slug)!;
-          return `<li class="flex items-center gap-2 rounded-lg border border-line/12 bg-paper-soft px-2 py-1.5">
-            <span class="w-5 text-center text-xs text-ink-muted">${i + 1}</span>
-            <span class="flex-1 truncate text-sm text-ink">${esc(f.zh)} <span class="text-ink-muted">${esc(f.en)}</span></span>
+          const labelHtml =
+            f.zh === f.en
+              ? esc(f.en)
+              : `${esc(f.zh)} <span class="text-ink-muted">${esc(f.en)}</span>`;
+          const fullTitle = f.zh === f.en ? f.en : `${f.zh} ${f.en}`;
+          return `<li class="flex min-w-0 items-center gap-2 rounded-lg border border-line/12 bg-paper-soft px-2 py-1.5">
+            <span class="w-5 shrink-0 text-center text-xs text-ink-muted">${i + 1}</span>
+            <span class="min-w-0 flex-1 truncate text-sm text-ink" title="${esc(fullTitle)}">${labelHtml}</span>
             <button type="button" title="${esc(S.up)}" aria-label="${esc(S.up)}" data-act="up" data-slug="${esc(slug)}" class="mix-mini" ${i === 0 ? 'disabled' : ''}><span class="i-ph:arrow-up"></span></button>
             <button type="button" title="${esc(S.down)}" aria-label="${esc(S.down)}" data-act="down" data-slug="${esc(slug)}" class="mix-mini" ${i === stack.length - 1 ? 'disabled' : ''}><span class="i-ph:arrow-down"></span></button>
             <button type="button" title="${esc(S.remove)}" aria-label="${esc(S.remove)}" data-act="remove" data-slug="${esc(slug)}" class="mix-mini"><span class="i-ph:x"></span></button>

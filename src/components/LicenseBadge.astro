@@ -13,9 +13,9 @@ const href = `${localizedPath('/license', locale)}#${licenseId}`;
 
 <a
   href={href}
-  class={`chip relative z-10 py-1.5 bg-amber/10 text-amber-text hover:bg-amber/20 ${className}`}
+  class={`chip relative z-10 min-w-0 max-w-full py-1.5 bg-amber/10 text-amber-text hover:bg-amber/20 ${className}`}
   title={name}
 >
-  <span class="i-ph:seal-check-fill"></span>
-  {name}
+  <span class="i-ph:seal-check-fill shrink-0" aria-hidden="true"></span>
+  <span class="truncate">{name}</span>
 </a>
