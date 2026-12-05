@@ -94,6 +94,7 @@ export const ui = {
       previewLang: '預覽樣本語言',
       metaDesc: (name: string, lic: string) =>
         `在示範網站中預覽 ${name}——查看它在各種字級、字重、字距與行高下的實際效果。授權：${lic}，可免費商用。`,
+      pageTitle: (name: string) => `${name} 免費商用？授權、下載與網頁嵌入`,
       titleSuffix: '字體示範',
       useTitle: '在你的網站使用',
       useHint: '複製下列語法即可在網頁套用這款字體。',
@@ -312,6 +313,7 @@ export const ui = {
       previewLang: 'Preview language',
       metaDesc: (name: string, lic: string) =>
         `Preview ${name} inside a demo site — see it across sizes, weights, letter-spacing and line-height. License: ${lic}, free for commercial use.`,
+      pageTitle: (name: string) => `${name} — Free for Commercial Use · Download & Web Embed`,
       titleSuffix: 'font specimen',
       useTitle: 'Use it on your site',
       useHint: 'Copy the snippets below to apply this font on a web page.',
@@ -531,6 +533,7 @@ export const ui = {
       previewLang: 'プレビュー言語',
       metaDesc: (name: string, lic: string) =>
         `${name} をデモサイトでプレビュー — 文字サイズ・ウェイト・字間・行間での見え方を確認できます。ライセンス：${lic}、商用利用可。`,
+      pageTitle: (name: string) => `${name} 商用無料？ライセンス・ダウンロード・Web埋め込み`,
       titleSuffix: 'フォント見本',
       useTitle: 'あなたのサイトで使う',
       useHint: '下のコードをコピーすれば、ウェブページにこのフォントを適用できます。',

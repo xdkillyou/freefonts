@@ -49,7 +49,7 @@ const fallback = packs.en;
   hreflangLocales={['en']}
   chrome={false}
 >
-  <!-- 在 paint 前判定語系，避免錯語系 FOUC -->
+  {/* 在 paint 前判定語系，避免錯語系 FOUC */}
   <script is:inline define:vars={{ packs }}>
     (function () {
       function detectLocale() {

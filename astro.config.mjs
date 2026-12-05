@@ -11,6 +11,7 @@ const SITE = site.url;
 export default defineConfig({
   site: SITE,
   output: 'static',
+  trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh-Hant', 'ja'],

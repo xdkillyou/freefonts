@@ -91,13 +91,13 @@ const jsonLd = [
 
 <BaseLayout
   locale={locale}
-  title={`${name} ${t.demo.titleSuffix}`}
+  title={t.demo.pageTitle(name)}
   description={description}
   type="article"
   jsonLd={jsonLd}
   fontCss={fontCss}
 >
-  <!-- 麵包屑 -->
+  {/* 麵包屑 */}
   <section class="container-page pt-6">
     <nav aria-label="breadcrumb" class="flex items-center gap-1.5 text-sm text-ink-muted">
       <a href={localizedPath('/', locale)} class="hover:text-ink">{t.nav.library}</a>
@@ -106,7 +106,7 @@ const jsonLd = [
     </nav>
   </section>
 
-  <!-- 字體資訊列 -->
+  {/* 字體資訊列 */}
   <section class="container-page py-4">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
@@ -148,7 +148,7 @@ const jsonLd = [
       </div>
     </div>
 
-    <!-- 預覽樣本語言切換（只列該字體支援的字集） -->
+    {/* 預覽樣本語言切換（只列該字體支援的字集） */}
     {
       sampleLangs.length > 1 && (
         <div class="mt-5 flex items-center gap-2">
@@ -166,7 +166,7 @@ const jsonLd = [
     }
   </section>
 
-  <!-- 假的示範網站畫布 -->
+  {/* 假的示範網站畫布 */}
   <section class="container-page pb-8">
     <div
       class="overflow-hidden rounded-2xl border border-line/15 bg-surface shadow-sm"
@@ -190,7 +190,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- 在你的網站使用（嵌入語法） -->
+  {/* 在你的網站使用（嵌入語法） */}
   <section class="container-page pb-8">
     <div class="rounded-2xl border border-line/12 bg-surface p-6">
       <h2 class="text-xl font-bold text-ink">{t.demo.useTitle}</h2>
@@ -219,7 +219,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- 相關字體 -->
+  {/* 相關字體 */}
   {
     related.length > 0 && (
       <section class="container-page pb-8">
@@ -239,7 +239,7 @@ const jsonLd = [
     )
   }
 
-  <!-- 上一個 / 下一個 -->
+  {/* 上一個 / 下一個 */}
   <section class="container-page pb-12">
     <div class="flex items-stretch justify-between gap-4">
       <a href={localizedPath(`/font/${prev.id}`, locale)} class="group flex flex-1 items-center gap-2 rounded-xl border border-line/12 bg-surface p-4 hover:border-amber">

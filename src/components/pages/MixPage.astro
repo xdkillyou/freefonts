@@ -66,9 +66,9 @@ const jsonLd = {
     <p class="mt-3 max-w-2xl text-ink-muted" style="line-height:1.8">{t.mix.lead}</p>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <!-- 左：預覽與對照 -->
+      {/* 左：預覽與對照 */}
       <div class="order-2 lg:order-1">
-        <!-- 控制列 -->
+        {/* 控制列 */}
         <div class="flex flex-wrap items-center gap-4 rounded-xl border border-line/12 bg-surface p-4">
           <label class="flex items-center gap-2 text-sm text-ink-soft">
             {t.mix.sizeLabel}
@@ -83,7 +83,7 @@ const jsonLd = {
           </div>
         </div>
 
-        <!-- 即時預覽（可編輯） -->
+        {/* 即時預覽（可編輯） */}
         <div class="mt-4">
           {/* contenteditable 不是表單元件，label 綁不上 → 用 aria-labelledby */}
           <span id="mix-preview-label" class="text-xs font-semibold text-ink-muted">{t.mix.previewTitle}</span>
@@ -103,7 +103,7 @@ const jsonLd = {
           >{t.mix.sampleDefault}</div>
         </div>
 
-        <!-- 排序對照 -->
+        {/* 排序對照 */}
         <div class="mt-6">
           <h2 class="text-lg font-bold text-ink">{t.mix.compareTitle}</h2>
           <p class="text-sm text-ink-muted">{t.mix.compareHint}</p>
@@ -119,7 +119,7 @@ const jsonLd = {
           </div>
         </div>
 
-        <!-- 產生的 CSS -->
+        {/* 產生的 CSS */}
         <div class="mt-6">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold text-ink">{t.mix.cssTitle}</h2>
@@ -136,7 +136,7 @@ const jsonLd = {
           <pre class="code-block mt-2"><code data-mix-css></code></pre>
         </div>
 
-        <!-- 說明 -->
+        {/* 說明 */}
         <div class="mt-6 rounded-xl border border-line/12 bg-surface p-5">
           <h2 class="text-lg font-bold text-ink">{t.mix.explainTitle}</h2>
           <ul class="mt-3 space-y-2">
@@ -150,9 +150,9 @@ const jsonLd = {
         </div>
       </div>
 
-      <!-- 右：字體池與堆疊 -->
+      {/* 右：字體池與堆疊 */}
       <aside class="order-1 lg:order-2">
-        <!-- 已選堆疊 -->
+        {/* 已選堆疊 */}
         <div class="rounded-xl border border-line/12 bg-surface p-4">
           <h2 class="text-sm font-bold text-ink">{t.mix.stackTitle}</h2>
           {/* 上移／下移／移除原本只有 title tooltip，行動裝置沒有 hover 就看不到 */}
@@ -169,7 +169,7 @@ const jsonLd = {
           </div>
         </div>
 
-        <!-- 字體池 -->
+        {/* 字體池 */}
         <div class="mt-4 rounded-xl border border-line/12 bg-surface p-4">
           <h2 class="text-sm font-bold text-ink">{t.mix.poolTitle}</h2>
           <p class="text-xs text-ink-muted">{t.mix.poolHint}</p>

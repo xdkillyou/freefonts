@@ -52,11 +52,14 @@ export function stripLocale(pathname: string): string {
   return p || '/';
 }
 
-/** 把基準路徑套上指定 locale 的前綴（en 為預設，不帶前綴） */
+/** 把基準路徑套上指定 locale 的前綴（en 為預設，不帶前綴；目錄路徑一律帶結尾斜線以與 canonical/sitemap 一致） */
 export function localizedPath(basePath: string, locale: Locale): string {
-  const base = basePath.startsWith('/') ? basePath : `/${basePath}`;
-  if (locale === defaultLocale) return base;
-  return base === '/' ? `/${locale}/` : `/${locale}${base}`;
+  const normalized = basePath.startsWith('/') ? basePath : `/${basePath}`;
+  const isFile = /\/[^/]+\.[a-z0-9]+$/i.test(normalized);
+  const withSlash =
+    normalized === '/' || isFile || normalized.endsWith('/') ? normalized : `${normalized}/`;
+  if (locale === defaultLocale) return withSlash;
+  return withSlash === '/' ? `/${locale}/` : `/${locale}${withSlash}`;
 }
 
 /** 由目前完整路徑求另一語系的對應路徑 */

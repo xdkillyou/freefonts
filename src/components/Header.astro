@@ -38,7 +38,7 @@ const otherLocales = locales.filter((l) => l !== locale);
       <span class="hidden text-base sm:inline">{t.site.name}</span>
     </a>
     <nav aria-label="primary" class="flex items-center gap-0.5 text-sm sm:gap-1">
-      <!-- 桌機：inline 連結 -->
+      {/* 桌機：inline 連結 */}
       <div class="hidden items-center gap-0.5 sm:flex sm:gap-1">
         {
           links.map((l) => (
@@ -57,7 +57,7 @@ const otherLocales = locales.filter((l) => l !== locale);
         }
       </div>
 
-      <!-- 行動版：漢堡選單 -->
+      {/* 行動版：漢堡選單 */}
       <details class="nav-menu relative sm:hidden">
         <summary
           class="flex cursor-pointer list-none items-center justify-center rounded-md border border-line/15 h-10 w-10 text-ink-muted transition-colors hover:text-ink"

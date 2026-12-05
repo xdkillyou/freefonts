@@ -52,7 +52,7 @@ const t = getUI(locale);
     <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16161a" media="(prefers-color-scheme: dark)" />
 
-    <!-- 主題：手動偏好 > 瀏覽器 prefers-color-scheme > 預設 light（抓不到時） -->
+    {/* 主題：手動偏好 > 瀏覽器 prefers-color-scheme > 預設 light（抓不到時） */}
     <script is:inline>
       (function () {
         var theme = 'light';
@@ -74,7 +74,7 @@ const t = getUI(locale);
       })();
     </script>
 
-    <!-- 語系導向：僅 `/`。手動偏好 > 瀏覽器語系 > 預設 en（抓不到時）；深層 EN 路徑不劫持 -->
+    {/* 語系導向：僅 `/`；手動偏好 > 瀏覽器語系 > 預設 en；深層 EN 路徑不劫持 */}
     <script is:inline>
       (function () {
         try {
@@ -120,7 +120,7 @@ const t = getUI(locale);
       })();
     </script>
 
-    <!-- 字體 CDN 提前連線，縮短 lazy load 的首次請求延遲 -->
+    {/* 字體 CDN 提前連線，縮短 lazy load 的首次請求延遲 */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://font.emtech.cc" crossorigin />

@@ -40,7 +40,7 @@ const leading = [
 ---
 
 <div data-demo-lang={lang} hidden={hidden} lang={lang} style={weightVars}>
-  <!-- Hero -->
+  {/* Hero */}
   <section class="border-b border-line/8 px-6 py-14 text-center sm:py-20">
     <p class="chip mx-auto bg-amber/10 text-amber-text">{copy.badge}</p>
     <p class="mx-auto mt-5 max-w-3xl text-4xl leading-tight sm:text-6xl" style="font-weight:var(--w-max)">
@@ -53,7 +53,7 @@ const leading = [
     </div>
   </section>
 
-  <!-- Features -->
+  {/* Features */}
   <section class="px-6 py-12">
     <p class="text-center text-2xl" style="font-weight:var(--w-bold)">
       {copy.featuresTitle}
@@ -70,7 +70,7 @@ const leading = [
     </div>
   </section>
 
-  <!-- Article -->
+  {/* Article */}
   <section class="mx-auto max-w-2xl px-6 py-12">
     <p class="text-3xl" style="font-weight:var(--w-bold)">{copy.articleTitle}</p>
     {copy.paragraphs.map((p) => <p class="mt-5 text-lg text-ink-soft" style="line-height:1.9">{p}</p>)}
@@ -80,13 +80,13 @@ const leading = [
     </blockquote>
   </section>
 
-  <!-- UI 元件：看字體在小尺寸介面下的可讀性（純視覺樣本，不可聚焦） -->
+  {/* UI 元件：看字體在小尺寸介面下的可讀性（純視覺樣本，不可聚焦） */}
   <section class="mx-auto max-w-3xl px-6 py-12">
     <p class="text-2xl" style="font-weight:var(--w-bold)">
       {copy.uiTitle}
     </p>
 
-    <!-- 導覽列 -->
+    {/* 導覽列 */}
     <div class="mt-6 flex flex-wrap items-center gap-1 rounded-xl border border-line/12 bg-paper-soft p-2 text-sm">
       {
         copy.uiNav.map((item, i) => (
@@ -99,14 +99,14 @@ const leading = [
       }
     </div>
 
-    <!-- 按鈕 -->
+    {/* 按鈕 */}
     <div class="mt-5 flex flex-wrap items-center gap-3">
       <span class="btn-primary">{copy.uiBtnPrimary}</span>
       <span class="btn-ghost">{copy.uiBtnSecondary}</span>
       <span class="text-sm font-medium text-amber-text underline">{copy.uiBtnText}</span>
     </div>
 
-    <!-- 表單欄位 -->
+    {/* 表單欄位 */}
     <div class="mt-5 max-w-sm">
       <span class="block text-sm font-medium text-ink">{copy.uiFieldLabel}</span>
       <span class="mt-1.5 block rounded-lg border border-line/15 bg-surface px-3 py-2 text-sm text-ink-soft">
@@ -115,7 +115,7 @@ const leading = [
       <span class="mt-1.5 block text-xs text-ink-muted">{copy.uiFieldHint}</span>
     </div>
 
-    <!-- 狀態標籤 -->
+    {/* 狀態標籤 */}
     <div class="mt-5 flex flex-wrap gap-2">
       {
         copy.uiTags.map((tag, i) => (
@@ -135,7 +135,7 @@ const leading = [
     </div>
   </section>
 
-  <!-- 數字與表格：中日文字體的數字與全形標點差異最明顯之處 -->
+  {/* 數字與表格：中日文字體的數字與全形標點差異最明顯之處 */}
   <section class="mx-auto max-w-3xl px-6 py-12">
     <p class="text-2xl" style="font-weight:var(--w-bold)">
       {copy.numbersTitle}
@@ -188,7 +188,7 @@ const leading = [
     </div>
   </section>
 
-  <!-- Specimen：字級 × 字重（放在最後，作為完整字體樣本收尾） -->
+  {/* Specimen：字級 × 字重（放在最後，作為完整字體樣本收尾） */}
   <section class="mx-auto max-w-3xl px-6 pb-16">
     <p class="text-2xl" style="font-weight:var(--w-bold)">{copy.specimenTitle}</p>
 
