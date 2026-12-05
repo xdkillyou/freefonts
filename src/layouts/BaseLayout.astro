@@ -20,6 +20,8 @@ interface Props {
   fontCss?: string;
   /** If set, only these locales get hreflang (default: all locales). Use for mono-locale content. */
   hreflangLocales?: Locale[];
+  ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
   /** 是否顯示 Header / Footer / BackToTop（404 等自管 chrome 時可關） */
   chrome?: boolean;
@@ -34,6 +36,8 @@ const {
   jsonLd,
   fontCss,
   hreflangLocales,
+  ogImage,
+  ogImageAlt,
   noindex,
   chrome = true,
 } = Astro.props;
@@ -154,6 +158,8 @@ const t = getUI(locale);
       type={type}
       jsonLd={jsonLd}
       hreflangLocales={hreflangLocales}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
       noindex={noindex}
     />
   </head>

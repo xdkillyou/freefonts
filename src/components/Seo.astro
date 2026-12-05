@@ -21,6 +21,9 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** If set, only these locales get hreflang (default: all locales). Use for mono-locale content. */
   hreflangLocales?: Locale[];
+  /** 頁面專屬 OG 分享圖路徑（未傳則預設 /og.png） */
+  ogImage?: string;
+  ogImageAlt?: string;
   /** Soft 404 / utility pages that should not be indexed */
   noindex?: boolean;
 }
@@ -33,6 +36,8 @@ const {
   type = 'website',
   jsonLd,
   hreflangLocales,
+  ogImage: ogImageProp,
+  ogImageAlt,
   noindex = false,
 } = Astro.props;
 
@@ -50,7 +55,8 @@ function ensureTrailingSlash(pathname: string): string {
 const basePath = stripLocale(path);
 const hreflangSet = hreflangLocales ?? locales;
 const canonical = new URL(ensureTrailingSlash(localizedPath(basePath, locale)), site.url).href;
-const ogImage = new URL('/og.png', site.url).href;
+const ogImage = new URL(ogImageProp ?? '/og.png', site.url).href;
+const imageAlt = ogImageAlt ?? t.site.name;
 
 // hreflang 交互連結。x-default 只在該頁確實有預設語系版本時才發出——
 // 單一語系內容（如日文文章）若指向自己，等於宣告它是全球後備，並不正確。
@@ -99,6 +105,6 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={desc} />
 <meta name="twitter:image" content={ogImage} />
-<meta name="twitter:image:alt" content={t.site.name} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 {jsonLdList.map((data) => <script type="application/ld+json" set:html={jsonScript(data)} />)}
