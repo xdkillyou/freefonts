@@ -5,7 +5,7 @@
  */
 
 export type AnalyticsEvents = {
-  copy_embed: { font: string; kind: 'html' | 'css' };
+  copy_embed: { font: string; kind: 'html' | 'css' | 'font-face' | 'tailwind' | 'npm' | 'notice' };
   get_font: { font: string; provider: string };
   copy_mix_css: { count: number };
   share_mix: { count: number };

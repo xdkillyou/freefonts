@@ -4,10 +4,18 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DemoSite from '@/components/DemoSite.astro';
 import LicenseBadge from '@/components/LicenseBadge.astro';
 import FontCard from '@/components/FontCard.astro';
+import DonateButton from '@/components/DonateButton.astro';
 import LazyFonts from '@/components/LazyFonts.astro';
 import FavoriteSync from '@/components/FavoriteSync.astro';
 import { demoCopy, type DemoCopy } from '@/lib/demoCopy';
-import { demoCssUrl, fontFamilyStack, embedSnippet, type FontEntry } from '@/lib/fonts';
+import {
+  demoCssUrl,
+  fontFamilyStack,
+  embedSnippet,
+  extraEmbedSnippets,
+  isCJKFont,
+  type FontEntry,
+} from '@/lib/fonts';
 import { getUI } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
 import { site } from '@/lib/site';
@@ -28,11 +36,13 @@ const family = fontFamilyStack(d);
 const sortedWeights = [...d.weights].sort((a, b) => a - b);
 
 const name = locale === 'zh-Hant' ? d.name.zh : d.name.en;
-// 英/日語系只在中文名確實不同時才顯示為副標，避免出現「Roboto / Roboto」這種重複
 const subName =
   locale === 'zh-Hant' ? d.name.en : d.name.zh === d.name.en ? undefined : d.name.zh;
-// 結構化資料用的完整名稱（兩名相同時不重複）
 const fullName = d.name.zh === d.name.en ? d.name.en : `${d.name.zh} ${d.name.en}`;
+
+const localeContent = d.i18n?.[locale] ?? d.i18n?.en;
+const summary = localeContent?.summary;
+const fontFaqs = localeContent?.faq ?? [];
 
 // 預覽樣本語言：只顯示該字體支援的字集，英文為基準
 type SampleLang = 'zh-Hant' | 'en' | 'ja';
@@ -42,16 +52,21 @@ const sampleLangs: { key: SampleLang; label: string; copy: DemoCopy }[] = [];
 if (hasJa) sampleLangs.push({ key: 'ja', label: '日本語', copy: demoCopy.ja });
 if (hasZh) sampleLangs.push({ key: 'zh-Hant', label: '繁體中文', copy: demoCopy['zh-Hant'] });
 sampleLangs.push({ key: 'en', label: 'English', copy: demoCopy.en });
-// 依目前語系挑預設樣本（該字體有支援才選，否則退回英文）
 const prefOrder: SampleLang[] =
-  locale === 'ja' ? ['ja', 'zh-Hant', 'en'] : locale === 'zh-Hant' ? ['zh-Hant', 'ja', 'en'] : ['en', 'ja', 'zh-Hant'];
+  locale === 'ja'
+    ? ['ja', 'zh-Hant', 'en']
+    : locale === 'zh-Hant'
+      ? ['zh-Hant', 'ja', 'en']
+      : ['en', 'ja', 'zh-Hant'];
 const defaultSample: SampleLang =
   prefOrder.find((l) => sampleLangs.some((s) => s.key === l)) ?? 'en';
 
 const { html: embedHtml, css: embedCss } = embedSnippet(d);
+const extraEmbeds = extraEmbedSnippets(d, font.id, licenseName);
 
-// 相關字體（同分類）＋ 上一個/下一個（穩定排序：featured → 英文名）
+// 相關字體（同分類）＋ 推薦搭配 ＋ 上一個/下一個
 const all = await getCollection('fonts');
+const bySlug = new Map(all.map((f) => [f.id, f]));
 const licenses = await getCollection('licenses');
 const licenseNames = new Map(licenses.map((l) => [l.id, l.data.name]));
 const ordered = [...all].sort((a, b) => {
@@ -61,21 +76,128 @@ const ordered = [...all].sort((a, b) => {
 const idx = ordered.findIndex((f) => f.id === font.id);
 const prev = ordered[(idx - 1 + ordered.length) % ordered.length];
 const next = ordered[(idx + 1) % ordered.length];
-const related = ordered.filter((f) => f.id !== font.id && f.data.category === d.category).slice(0, 6);
+const related = ordered
+  .filter((f) => f.id !== font.id && f.data.category === d.category)
+  .slice(0, 6);
+
+// 推薦搭配：組裝直連 /mix/?fonts= 連結（若一拉丁一 CJK，自動排成「拉丁在前、CJK 在後」）
+const currentIsCJK = isCJKFont(d);
+const pairingCards = (d.pairings ?? [])
+  .map((slug) => bySlug.get(slug))
+  .filter((f): f is FontEntry => Boolean(f))
+  .map((other) => {
+    const otherIsCJK = isCJKFont(other.data);
+    const pairOrder =
+      currentIsCJK && !otherIsCJK
+        ? [other.id, font.id]
+        : !currentIsCJK && otherIsCJK
+          ? [font.id, other.id]
+          : [font.id, other.id];
+    const otherName = locale === 'zh-Hant' ? other.data.name.zh : other.data.name.en;
+    return {
+      entry: other,
+      name: otherName,
+      mixHref: `${localizedPath('/mix', locale)}?fonts=${pairOrder.join(',')}`,
+      detailHref: localizedPath(`/font/${other.id}`, locale),
+    };
+  });
+
+// 商用範圍快查表資料列
+type UsageRow = {
+  label: string;
+  status: string;
+  positive: boolean;
+  note: string;
+};
+const usageRows: UsageRow[] = d.usage
+  ? [
+      {
+        label: t.demo.usageRows.print,
+        status: t.demo.usageBadge[d.usage.print],
+        positive: d.usage.print === 'yes',
+        note: t.demo.usageNotes.printYes,
+      },
+      {
+        label: t.demo.usageRows.webEmbed,
+        status: t.demo.usageBadge[d.usage.webEmbed],
+        positive: d.usage.webEmbed === 'yes',
+        note: t.demo.usageNotes.webEmbedYes,
+      },
+      {
+        label: t.demo.usageRows.appEmbed,
+        status: t.demo.usageBadge[d.usage.appEmbed],
+        positive: d.usage.appEmbed === 'yes',
+        note: t.demo.usageNotes.appEmbedYes,
+      },
+      {
+        label: t.demo.usageRows.logo,
+        status: t.demo.usageBadge[d.usage.logo],
+        positive: d.usage.logo === 'yes',
+        note: t.demo.usageNotes.logoYes,
+      },
+      {
+        label: t.demo.usageRows.video,
+        status: t.demo.usageBadge[d.usage.video],
+        positive: d.usage.video === 'yes',
+        note: t.demo.usageNotes.videoYes,
+      },
+      {
+        label: t.demo.usageRows.modify,
+        status: t.demo.usageBadge[d.usage.modify],
+        positive: d.usage.modify === 'yes',
+        note:
+          d.usage.modify === 'rename-required'
+            ? t.demo.usageNotes.modifyRename
+            : t.demo.usageNotes.modifyYes,
+      },
+      {
+        label: t.demo.usageRows.redistribute,
+        status: t.demo.usageBadge[d.usage.redistribute],
+        positive: d.usage.redistribute === 'yes',
+        note: t.demo.usageNotes.redistributeWithLicense,
+      },
+      {
+        label: t.demo.usageRows.attribution,
+        status: t.demo.usageBadge[d.usage.attribution],
+        positive: d.usage.attribution === 'no',
+        note:
+          d.usage.attribution === 'no'
+            ? t.demo.usageNotes.attributionNo
+            : t.demo.usageNotes.attributionWithFile,
+      },
+    ]
+  : [];
 
 const homeUrl = new URL(localizedPath('/', locale), site.url).href;
 const selfUrl = new URL(localizedPath(`/font/${font.id}`, locale), site.url).href;
+const ogImagePath = `/og/fonts/${font.id}.png`;
+const ogImageAlt = `${name} — ${licenseName} · ${site.name}`;
 
-const description = t.demo.metaDesc(name, licenseName);
+const description = summary ?? t.demo.metaDesc(name, licenseName);
+const sameAsLinks = [...new Set([d.downloadUrl, d.license.url].filter(Boolean))];
+const keywords = [
+  fullName,
+  d.category,
+  licenseName,
+  ...d.scripts,
+  ...(d.useCases ?? []),
+].join(', ');
 
-const jsonLd = [
+const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: fullName,
+    description,
+    inLanguage: locale,
     creator: d.designer ? { '@type': 'Organization', name: d.designer } : undefined,
-    license: license?.data.url,
+    publisher: { '@type': 'Organization', name: site.author, url: site.url },
+    license: d.license.url ?? license?.data.url,
     url: selfUrl,
+    sameAs: sameAsLinks.length > 0 ? sameAsLinks : undefined,
+    dateModified: d.license.verifiedAt,
+    keywords,
+    image: new URL(ogImagePath, site.url).href,
     isAccessibleForFree: true,
   },
   {
@@ -87,6 +209,25 @@ const jsonLd = [
     ],
   },
 ];
+
+if (fontFaqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: fontFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+
+const previewWeightMid = sortedWeights.includes(500)
+  ? 500
+  : sortedWeights[Math.floor(sortedWeights.length / 2)] ?? sortedWeights[0];
+const previewWeightBold = sortedWeights.includes(700)
+  ? 700
+  : sortedWeights[sortedWeights.length - 1];
 ---
 
 <BaseLayout
@@ -96,6 +237,8 @@ const jsonLd = [
   type="article"
   jsonLd={jsonLd}
   fontCss={fontCss}
+  ogImage={ogImagePath}
+  ogImageAlt={ogImageAlt}
 >
   {/* 麵包屑 */}
   <section class="container-page pt-6">
@@ -109,14 +252,33 @@ const jsonLd = [
   {/* 字體資訊列 */}
   <section class="container-page py-4">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 class="text-3xl font-black text-ink">{name}</h1>
-        <p class="text-ink-muted">{[subName, d.designer].filter(Boolean).join('・')}</p>
+      <div class="max-w-3xl">
+        <h1 class="text-3xl font-black text-ink sm:text-4xl">{name}</h1>
+        <p class="mt-1 text-ink-muted">{[subName, d.designer].filter(Boolean).join('・')}</p>
         <div class="mt-3 flex flex-wrap items-center gap-2">
           <LicenseBadge locale={locale} licenseId={d.license.id} name={licenseName} />
           <span class="chip bg-line/5 text-ink-muted">{t.categories[d.category]}</span>
+          {d.variable && (
+            <span class="chip bg-amber/10 text-amber-text">{t.demo.variableBadge}</span>
+          )}
           {d.scripts.map((s) => <span class="chip bg-line/5 text-ink-soft">{t.scripts[s] ?? s}</span>)}
+          <span class="chip bg-line/5 text-ink-muted">
+            {d.weights.length} {locale === 'en' && d.weights.length === 1 ? 'weight' : t.card.weightsSuffix}
+          </span>
         </div>
+        {summary && (
+          <p class="mt-4 text-base text-ink-soft" style="line-height:1.8">{summary}</p>
+        )}
+        {d.useCases && d.useCases.length > 0 && (
+          <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-semibold text-ink-muted">{t.demo.useCasesLabel}:</span>
+            {d.useCases.map((uc) => (
+              <span class="chip bg-paper-soft border border-line/12 text-ink-soft">
+                {t.useCases[uc] ?? uc}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <div class="flex shrink-0 items-center gap-2">
@@ -136,34 +298,82 @@ const jsonLd = [
             <a
               href={d.downloadUrl}
               target="_blank"
-              rel="noopener"
-              class="btn-ghost"
+              rel="noopener noreferrer"
+              class="btn-primary text-sm"
               data-track-get-font={font.id}
               data-track-provider={d.source.provider ?? d.source.type}
             >
-              <span class="i-ph:download-simple"></span> {t.demo.getFont}
+              <span class="i-ph:download-simple" aria-hidden="true"></span> {t.demo.getFont}
             </a>
           )
         }
       </div>
     </div>
 
-    {/* 預覽樣本語言切換（只列該字體支援的字集） */}
-    {
-      sampleLangs.length > 1 && (
-        <div class="mt-5 flex items-center gap-2">
-          <span class="text-xs text-ink-muted">{t.demo.previewLang}</span>
-          {/* 用 aria-pressed 的按鈕群組，而非不完整的 tablist（無 tabpanel／方向鍵） */}
-          <div class="inline-flex rounded-lg border border-line/15 bg-surface p-1" role="group" aria-label={t.demo.previewLang}>
-            {sampleLangs.map((s) => (
-              <button type="button" class="lang-btn" data-lang-btn={s.key} aria-pressed={defaultSample === s.key}>
-                {s.label}
-              </button>
-            ))}
+    {/* 樣本語言切換 ＋ 自訂即時預覽輸入 */}
+    <div class="mt-6 flex flex-col gap-3 rounded-xl border border-line/12 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-1 items-center gap-2">
+        <label for="demo-custom-text" class="sr-only">{t.demo.customPreviewLabel}</label>
+        <span class="i-ph:text-t shrink-0 text-ink-muted" aria-hidden="true"></span>
+        <input
+          id="demo-custom-text"
+          type="text"
+          data-custom-input
+          placeholder={t.demo.customPreviewPlaceholder}
+          class="w-full rounded-lg border border-line/15 bg-paper-soft px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-amber focus:outline-none"
+        />
+        <button
+          type="button"
+          data-custom-reset
+          hidden
+          class="btn-ghost shrink-0 px-3 py-2 text-xs"
+        >
+          {t.demo.customPreviewReset}
+        </button>
+      </div>
+
+      {
+        sampleLangs.length > 1 && (
+          <div class="flex shrink-0 items-center gap-2">
+            <span class="text-xs text-ink-muted">{t.demo.previewLang}</span>
+            <div class="inline-flex rounded-lg border border-line/15 bg-paper-soft p-1" role="group" aria-label={t.demo.previewLang}>
+              {sampleLangs.map((s) => (
+                <button type="button" class="lang-btn" data-lang-btn={s.key} aria-pressed={defaultSample === s.key}>
+                  {s.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      )
-    }
+        )
+      }
+    </div>
+
+    {/* 使用者輸入自訂文字時展開的即時預覽區（零位移影響下方示範站） */}
+    <div
+      data-custom-specimen
+      hidden
+      class="mt-4 rounded-2xl border border-amber/35 bg-surface p-6 shadow-sm"
+      style={`font-family:${family}`}
+    >
+      <p class="text-xs font-semibold uppercase tracking-wider text-amber-text" style="font-family:system-ui">
+        {t.demo.customPreviewLabel}
+      </p>
+      <p
+        data-custom-out
+        class="mt-3 break-words text-4xl leading-snug text-ink sm:text-5xl"
+        style={`font-weight:${previewWeightBold}`}
+      ></p>
+      <p
+        data-custom-out
+        class="mt-3 break-words text-2xl leading-relaxed text-ink-soft"
+        style={`font-weight:${previewWeightMid}`}
+      ></p>
+      <p
+        data-custom-out
+        class="mt-2 break-words text-base leading-relaxed text-ink-muted"
+        style={`font-weight:${sortedWeights[0]}`}
+      ></p>
+    </div>
   </section>
 
   {/* 假的示範網站畫布 */}
@@ -190,34 +400,256 @@ const jsonLd = [
     </div>
   </section>
 
-  {/* 在你的網站使用（嵌入語法） */}
+  {/* 商用範圍與義務快查表（語義化 table，供設計師決策與 AI 搜尋精準摘錄） */}
+  {
+    usageRows.length > 0 && (
+      <section class="container-page pb-8" aria-labelledby="usage-quick-check-heading">
+        <div class="rounded-2xl border border-line/12 bg-surface p-6">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 id="usage-quick-check-heading" class="text-xl font-bold text-ink">
+                {t.demo.usageTitle}
+              </h2>
+              <p class="mt-1 text-sm text-ink-muted">{t.demo.usageLead}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              {d.license.verifiedAt && (
+                <span class="chip bg-paper-soft border border-line/12 text-ink-soft">
+                  <span class="i-ph:check-circle text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <span>
+                    {t.demo.verifiedLabel}: <time datetime={d.license.verifiedAt}>{d.license.verifiedAt}</time>
+                  </span>
+                </span>
+              )}
+              {(d.license.url ?? license?.data.url) && (
+                <a
+                  href={d.license.url ?? license?.data.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="chip bg-amber/10 text-amber-text hover:bg-amber/20"
+                >
+                  <span class="i-ph:arrow-square-out" aria-hidden="true" />
+                  <span>{t.demo.licenseSource}</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="mt-5 overflow-x-auto">
+            <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-line/12 text-xs uppercase tracking-wide text-ink-muted">
+                  <th scope="col" class="py-2.5 pr-4 font-semibold">{t.demo.usageColItem}</th>
+                  <th scope="col" class="py-2.5 pr-4 font-semibold">{t.demo.usageColStatus}</th>
+                  <th scope="col" class="py-2.5 font-semibold">{t.demo.usageColNote}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line/8">
+                {usageRows.map((row) => (
+                  <tr>
+                    <th scope="row" class="py-3 pr-4 font-medium text-ink">{row.label}</th>
+                    <td class="whitespace-nowrap py-3 pr-4">
+                      <span
+                        class={`chip ${
+                          row.positive
+                            ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                            : 'bg-amber/12 text-amber-text'
+                        }`}
+                      >
+                        <span
+                          class={row.positive ? 'i-ph:check-bold' : 'i-ph:warning-circle'}
+                          aria-hidden="true"
+                        />
+                        <span>{row.status}</span>
+                      </span>
+                    </td>
+                    <td class="py-3 text-ink-soft">{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mt-4 text-xs text-ink-muted">
+            {t.demo.usageDisclaimer}{' '}
+            <a href={`${localizedPath('/license', locale)}#${d.license.id}`} class="text-amber-text underline">
+              {t.footer.license}
+            </a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {/* 在你的網站使用（多格式嵌入語法 ＋ 複製後下一步引導） */}
   <section class="container-page pb-8">
     <div class="rounded-2xl border border-line/12 bg-surface p-6">
       <h2 class="text-xl font-bold text-ink">{t.demo.useTitle}</h2>
       <p class="mt-1 text-sm text-ink-muted">{t.demo.useHint}</p>
 
-      <div class="mt-4 space-y-4">
-        <div>
+      <div class="mt-4 flex flex-wrap gap-1.5" role="group" aria-label={t.demo.useTitle}>
+        <button type="button" class="embed-tab" data-embed-tab="web" aria-pressed="true">
+          {t.demo.tabWeb}
+        </button>
+        <button type="button" class="embed-tab" data-embed-tab="selfhost" aria-pressed="false">
+          {t.demo.tabSelfHost}
+        </button>
+        <button type="button" class="embed-tab" data-embed-tab="tailwind" aria-pressed="false">
+          {t.demo.tabTailwind}
+        </button>
+        {extraEmbeds.npm && (
+          <button type="button" class="embed-tab" data-embed-tab="npm" aria-pressed="false">
+            {t.demo.tabNpm}
+          </button>
+        )}
+        <button type="button" class="embed-tab" data-embed-tab="notice" aria-pressed="false">
+          {t.demo.tabNotice}
+        </button>
+      </div>
+
+      <div class="mt-4">
+        <div data-embed-panel="web" class="space-y-4">
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-ink-muted">{t.demo.htmlLabel}</span>
+              <button type="button" class="copy-btn" data-copy-target="embed-html" data-copy-kind="html" data-copy-font={font.id}>
+                <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
+              </button>
+            </div>
+            <pre class="code-block"><code id="embed-html">{embedHtml}</code></pre>
+          </div>
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-ink-muted">{t.demo.cssLabel}</span>
+              <button type="button" class="copy-btn" data-copy-target="embed-css" data-copy-kind="css" data-copy-font={font.id}>
+                <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
+              </button>
+            </div>
+            <pre class="code-block"><code id="embed-css">{embedCss}</code></pre>
+          </div>
+        </div>
+
+        <div data-embed-panel="selfhost" hidden>
           <div class="mb-1.5 flex items-center justify-between">
-            <span class="text-xs font-semibold text-ink-muted">{t.demo.htmlLabel}</span>
-            <button type="button" class="copy-btn" data-copy-target="embed-html" data-copy-kind="html" data-copy-font={font.id}>
+            <span class="text-xs font-semibold text-ink-muted">{t.demo.fontFaceLabel}</span>
+            <button type="button" class="copy-btn" data-copy-target="embed-fontface" data-copy-kind="font-face" data-copy-font={font.id}>
               <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
             </button>
           </div>
-          <pre class="code-block"><code id="embed-html">{embedHtml}</code></pre>
+          <pre class="code-block"><code id="embed-fontface">{extraEmbeds.fontFace}</code></pre>
         </div>
-        <div>
+
+        <div data-embed-panel="tailwind" hidden>
           <div class="mb-1.5 flex items-center justify-between">
-            <span class="text-xs font-semibold text-ink-muted">{t.demo.cssLabel}</span>
-            <button type="button" class="copy-btn" data-copy-target="embed-css" data-copy-kind="css" data-copy-font={font.id}>
+            <span class="text-xs font-semibold text-ink-muted">{t.demo.tailwindLabel}</span>
+            <button type="button" class="copy-btn" data-copy-target="embed-tailwind" data-copy-kind="tailwind" data-copy-font={font.id}>
               <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
             </button>
           </div>
-          <pre class="code-block"><code id="embed-css">{embedCss}</code></pre>
+          <pre class="code-block"><code id="embed-tailwind">{extraEmbeds.tailwind}</code></pre>
         </div>
+
+        {extraEmbeds.npm && (
+          <div data-embed-panel="npm" hidden>
+            <div class="mb-1.5 flex items-center justify-between">
+              <span class="text-xs font-semibold text-ink-muted">{t.demo.npmLabel}</span>
+              <button type="button" class="copy-btn" data-copy-target="embed-npm" data-copy-kind="npm" data-copy-font={font.id}>
+                <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
+              </button>
+            </div>
+            <pre class="code-block"><code id="embed-npm">{extraEmbeds.npm}</code></pre>
+          </div>
+        )}
+
+        <div data-embed-panel="notice" hidden>
+          <div class="mb-1.5 flex items-center justify-between">
+            <span class="text-xs font-semibold text-ink-muted">{t.demo.noticeLabel}</span>
+            <button type="button" class="copy-btn" data-copy-target="embed-notice" data-copy-kind="notice" data-copy-font={font.id}>
+              <span class="i-ph:copy"></span> <span data-copy-label>{t.mix.copy}</span>
+            </button>
+          </div>
+          <pre class="code-block"><code id="embed-notice">{extraEmbeds.licenseNotice}</code></pre>
+        </div>
+      </div>
+
+      {/* 複製程式碼後的下一步引導列 */}
+      <div
+        data-after-copy
+        hidden
+        class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber/30 bg-paper-soft px-4 py-3 text-xs"
+      >
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-semibold text-ink">{t.demo.afterCopyPrompt}</span>
+          <a href={`${localizedPath('/mix', locale)}?fonts=${font.id}`} class="font-medium text-amber-text hover:underline">
+            {t.demo.afterCopyMix}
+          </a>
+          <a href={localizedPath('/favorites', locale)} class="font-medium text-ink-soft hover:text-ink hover:underline">
+            {t.demo.afterCopyFav}
+          </a>
+          <a href={localizedPath('/contact', locale)} class="font-medium text-ink-muted hover:text-ink hover:underline">
+            {t.demo.afterCopyReport}
+          </a>
+        </div>
+        <DonateButton locale={locale} variant="compact" />
       </div>
     </div>
   </section>
+
+  {/* 推薦搭配（直連 /mix） */}
+  {
+    pairingCards.length > 0 && (
+      <section class="container-page pb-8">
+        <div class="rounded-2xl border border-line/12 bg-surface p-6">
+          <h2 class="text-xl font-bold text-ink">{t.demo.pairingsTitle}</h2>
+          <p class="mt-1 text-sm text-ink-muted">{t.demo.pairingsLead}</p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pairingCards.map((p) => (
+              <div class="flex flex-col justify-between gap-3 rounded-xl border border-line/12 bg-paper-soft p-4">
+                <div>
+                  <a href={p.detailHref} class="font-bold text-ink hover:text-amber-text hover:underline">
+                    {name} + {p.name}
+                  </a>
+                  <p class="mt-1 text-xs text-ink-muted">
+                    {t.categories[p.entry.data.category]} · {p.entry.data.weights.length}{' '}
+                    {locale === 'en' && p.entry.data.weights.length === 1 ? 'weight' : t.card.weightsSuffix}
+                  </p>
+                </div>
+                <a href={p.mixHref} class="btn-ghost w-fit px-3 py-1.5 text-xs">
+                  <span class="i-ph:stack" aria-hidden="true" />
+                  <span>{t.demo.pairingsCta}</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* 專屬商用 FAQ */}
+  {
+    fontFaqs.length > 0 && (
+      <section class="container-page pb-8" aria-labelledby="font-faq-heading">
+        <h2 id="font-faq-heading" class="mb-4 text-xl font-bold text-ink">
+          {t.demo.faqTitle(name)}
+        </h2>
+        <div class="space-y-3">
+          {fontFaqs.map((item, i) => (
+            <details
+              open={i === 0}
+              class="font-faq group rounded-xl border border-line/12 bg-surface p-5"
+            >
+              <summary class="flex cursor-pointer items-center gap-2 font-semibold text-ink">
+                <span class="i-ph:caret-right shrink-0 text-amber transition-transform group-open:rotate-90" aria-hidden="true" />
+                <span>{item.q}</span>
+              </summary>
+              <p class="mt-3 pl-6 text-sm text-ink-soft" style="line-height:1.8">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   {/* 相關字體 */}
   {
@@ -265,13 +697,28 @@ const jsonLd = [
 
 <style>
   .lang-btn {
-    --uno: 'rounded-md px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors';
+    --uno: 'rounded-md px-3.5 py-1.5 text-sm font-medium text-ink-muted transition-colors';
   }
   .lang-btn[aria-pressed='true'] {
     --uno: 'bg-amber text-on-amber';
   }
+  .embed-tab {
+    --uno: 'rounded-lg border border-line/15 px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:bg-line/5';
+  }
+  .embed-tab[aria-pressed='true'] {
+    --uno: 'border-amber bg-amber text-on-amber';
+  }
   .copy-btn {
     --uno: 'inline-flex items-center gap-1 rounded-md border border-line/15 px-2 py-1 text-xs text-ink-soft transition-colors hover:bg-line/5';
+  }
+  .font-faq > summary {
+    list-style: none;
+  }
+  .font-faq > summary::-webkit-details-marker {
+    display: none;
+  }
+  .font-faq > summary::marker {
+    content: '';
   }
 </style>
 
@@ -294,6 +741,37 @@ const jsonLd = [
       });
     }
 
+    // 自訂預覽文字（即時同步至字體樣本區）
+    const customInput = document.querySelector<HTMLInputElement>('[data-custom-input]');
+    const customReset = document.querySelector<HTMLButtonElement>('[data-custom-reset]');
+    const customSpecimen = document.querySelector<HTMLElement>('[data-custom-specimen]');
+    const customOutputs = Array.from(document.querySelectorAll<HTMLElement>('[data-custom-out]'));
+    if (customInput && customSpecimen) {
+      const updateCustom = () => {
+        const val = customInput.value.trim();
+        customSpecimen.hidden = val === '';
+        if (customReset) customReset.hidden = val === '';
+        customOutputs.forEach((el) => (el.textContent = val));
+      };
+      customInput.addEventListener('input', updateCustom);
+      customReset?.addEventListener('click', () => {
+        customInput.value = '';
+        updateCustom();
+        customInput.focus();
+      });
+    }
+
+    // 嵌入語法分頁切換
+    const embedTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-embed-tab]'));
+    const embedPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-embed-panel]'));
+    embedTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.embedTab!;
+        embedTabs.forEach((b) => b.setAttribute('aria-pressed', String(b === tab)));
+        embedPanels.forEach((p) => (p.hidden = p.dataset.embedPanel !== key));
+      });
+    });
+
     // 追蹤「取得字體」點擊
     document.querySelectorAll<HTMLAnchorElement>('[data-track-get-font]').forEach((a) => {
       a.addEventListener('click', () => {
@@ -304,17 +782,26 @@ const jsonLd = [
       });
     });
 
-    // 複製嵌入語法
+    // 複製嵌入語法＋顯示下一步引導列
+    const afterCopyBar = document.querySelector<HTMLElement>('[data-after-copy]');
+    const validKinds = new Set(['html', 'css', 'font-face', 'tailwind', 'npm', 'notice']);
     document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const code = document.getElementById(btn.dataset.copyTarget!);
         const label = btn.querySelector<HTMLElement>('[data-copy-label]');
         if (!code) return;
-        const kind = btn.dataset.copyKind === 'css' ? 'css' : 'html';
+        const rawKind = btn.dataset.copyKind || 'html';
+        const kind = (validKinds.has(rawKind) ? rawKind : 'html') as
+          | 'html'
+          | 'css'
+          | 'font-face'
+          | 'tailwind'
+          | 'npm'
+          | 'notice';
         if (btn.dataset.copyFont) {
           trackEvent('copy_embed', { font: btn.dataset.copyFont, kind });
         }
-        // 原本失敗時完全靜默，使用者無從得知；改用共用的回饋處理
+        if (afterCopyBar) afterCopyBar.hidden = false;
         copyWithFeedback(
           code.textContent || '',
           label,

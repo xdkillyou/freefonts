@@ -90,4 +90,39 @@ export function embedSnippet(font: FontData): { html: string; css: string } {
   return { html, css };
 }
 
+/** 產生進階取用方式：自架 @font-face、Tailwind/UnoCSS、npm (Fontsource)、授權聲明文字 */
+export function extraEmbedSnippets(
+  font: FontData,
+  slug: string,
+  licenseName: string,
+): {
+  fontFace: string;
+  tailwind: string;
+  npm: string | null;
+  licenseNotice: string;
+} {
+  const primaryWeight = pickPreviewWeight(font.weights);
+  const weightRange = font.variable
+    ? `${Math.min(...font.weights)} ${Math.max(...font.weights)}`
+    : String(primaryWeight);
+
+  const fontFace = `@font-face {\n  font-family: "${font.source.family}";\n  src: url("/fonts/${slug}.woff2") format("woff2");\n  font-weight: ${weightRange};\n  font-style: normal;\n  font-display: swap;\n}`;
+
+  const fallbackList = CATEGORY_FALLBACK[font.category]
+    .split(',')
+    .map((s) => s.trim().replace(/^"|"$/g, ''));
+  const key = font.category === 'mono' ? 'mono' : font.category === 'serif' ? 'serif' : 'sans';
+  const tailwind = `// tailwind.config.js (or uno.config.ts theme.fontFamily)\nfontFamily: {\n  ${key}: [${[font.source.family, ...fallbackList].map((n) => `'${n}'`).join(', ')}],\n}`;
+
+  const npm = font.source.npm
+    ? `npm install ${font.source.npm}\n\n// In your entry file:\nimport '${font.source.npm}';`
+    : null;
+
+  const licUrl = font.license.url ?? font.downloadUrl ?? '';
+  const designerPart = font.designer ? ` by ${font.designer}` : '';
+  const licenseNotice = `${font.name.en}${designerPart}\nLicense: ${licenseName}${licUrl ? `\nSource: ${licUrl}` : ''}`;
+
+  return { fontFace, tailwind, npm, licenseNotice };
+}
+
 // 顯示用的分類 / 字集標籤已移至 src/i18n/ui.ts（locale-aware）。
