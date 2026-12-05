@@ -253,8 +253,8 @@ const previewWeightBold = sortedWeights.includes(700)
   <section class="container-page py-4">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="max-w-3xl">
-        <h1 class="text-3xl font-black text-ink sm:text-4xl">{name}</h1>
-        <p class="mt-1 text-ink-muted">{[subName, d.designer].filter(Boolean).join('・')}</p>
+        <h1 class="page-title">{name}</h1>
+        <p class="mt-1 text-sm text-ink-muted sm:text-base">{[subName, d.designer].filter(Boolean).join('・')}</p>
         <div class="mt-3 flex flex-wrap items-center gap-2">
           <LicenseBadge locale={locale} licenseId={d.license.id} name={licenseName} />
           <span class="chip bg-line/5 text-ink-muted">{t.categories[d.category]}</span>
@@ -267,7 +267,7 @@ const previewWeightBold = sortedWeights.includes(700)
           </span>
         </div>
         {summary && (
-          <p class="mt-4 text-base text-ink-soft" style="line-height:1.8">{summary}</p>
+          <p class="page-subtitle max-w-3xl">{summary}</p>
         )}
         {d.useCases && d.useCases.length > 0 && (
           <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
@@ -407,10 +407,10 @@ const previewWeightBold = sortedWeights.includes(700)
         <div class="rounded-2xl border border-line/12 bg-surface p-6">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h2 id="usage-quick-check-heading" class="text-xl font-bold text-ink">
+              <h2 id="usage-quick-check-heading" class="section-title">
                 {t.demo.usageTitle}
               </h2>
-              <p class="mt-1 text-sm text-ink-muted">{t.demo.usageLead}</p>
+              <p class="section-subtitle">{t.demo.usageLead}</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               {d.license.verifiedAt && (
@@ -484,8 +484,8 @@ const previewWeightBold = sortedWeights.includes(700)
   {/* 在你的網站使用（多格式嵌入語法 ＋ 複製後下一步引導） */}
   <section class="container-page pb-8">
     <div class="rounded-2xl border border-line/12 bg-surface p-6">
-      <h2 class="text-xl font-bold text-ink">{t.demo.useTitle}</h2>
-      <p class="mt-1 text-sm text-ink-muted">{t.demo.useHint}</p>
+      <h2 class="section-title">{t.demo.useTitle}</h2>
+      <p class="section-subtitle">{t.demo.useHint}</p>
 
       <div class="pill-group mt-4 flex flex-wrap gap-1.5" data-pill-radius="lg" data-embed-tab-group role="group" aria-label={t.demo.useTitle}>
         <button type="button" class="embed-tab" data-embed-tab="web" aria-pressed="true">
@@ -600,8 +600,8 @@ const previewWeightBold = sortedWeights.includes(700)
     pairingCards.length > 0 && (
       <section class="container-page pb-8">
         <div class="rounded-2xl border border-line/12 bg-surface p-6">
-          <h2 class="text-xl font-bold text-ink">{t.demo.pairingsTitle}</h2>
-          <p class="mt-1 text-sm text-ink-muted">{t.demo.pairingsLead}</p>
+          <h2 class="section-title">{t.demo.pairingsTitle}</h2>
+          <p class="section-subtitle">{t.demo.pairingsLead}</p>
           <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {pairingCards.map((p) => (
               <div class="flex flex-col justify-between gap-3 rounded-xl border border-line/12 bg-paper-soft p-4">
@@ -630,7 +630,7 @@ const previewWeightBold = sortedWeights.includes(700)
   {
     fontFaqs.length > 0 && (
       <section class="container-page pb-8" aria-labelledby="font-faq-heading">
-        <h2 id="font-faq-heading" class="mb-4 text-xl font-bold text-ink">
+        <h2 id="font-faq-heading" class="section-title mb-4">
           {t.demo.faqTitle(name)}
         </h2>
         <div class="space-y-3">
@@ -655,7 +655,7 @@ const previewWeightBold = sortedWeights.includes(700)
   {
     related.length > 0 && (
       <section class="container-page pb-8">
-        <h2 class="mb-4 text-xl font-bold text-ink">{t.demo.related}</h2>
+        <h2 class="section-title mb-4">{t.demo.related}</h2>
         <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
           {related.map((f) => (
             <li>

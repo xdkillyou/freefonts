@@ -36,9 +36,9 @@ const jsonLd = {
 ---
 
 <BaseLayout locale={locale} title={t.license.title} description={t.license.metaDesc} jsonLd={jsonLd}>
-  <section class="container-page pt-12 pb-8">
-    <h1 class="text-4xl font-black text-ink">{t.license.title}</h1>
-    <p class="mt-3 max-w-2xl text-ink-muted">{t.license.lead}</p>
+  <section class="container-page pt-10 pb-8 sm:pt-12">
+    <h1 class="page-title">{t.license.title}</h1>
+    <p class="page-subtitle">{t.license.lead}</p>
   </section>
 
   {/* 授權比較表 */}
@@ -89,7 +89,7 @@ const jsonLd = {
       licenses.map((l) => (
         <article id={l.id} class="scroll-mt-20 rounded-2xl border border-line/12 bg-surface p-6">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="text-2xl font-bold text-ink">{l.data.name}</h2>
+            <h2 class="section-title">{l.data.name}</h2>
             {l.data.spdxId && <code class="text-xs text-ink-muted">{l.data.spdxId}</code>}
           </div>
           <div class="mt-3 flex items-start gap-3 rounded-xl border border-amber/30 bg-amber/5 p-4">
@@ -122,7 +122,7 @@ const jsonLd = {
 
   {/* 常見誤區 */}
   <section class="container-page mt-12">
-    <h2 class="text-2xl font-bold text-ink">{t.license.misconceptionsTitle}</h2>
+    <h2 class="section-title">{t.license.misconceptionsTitle}</h2>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       {
         mis.map((m) => (

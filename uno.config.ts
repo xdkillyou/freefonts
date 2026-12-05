@@ -67,6 +67,11 @@ export default defineConfig({
   },
   shortcuts: {
     'container-page': 'max-w-6xl mx-auto px-4 sm:px-6',
+    // 全站統一的頁面與區塊標題樣式（單一來源，避免各頁字級／顏色／行高漂移）
+    'page-title': 'text-3xl font-black leading-tight tracking-tight text-ink sm:text-4xl',
+    'page-subtitle': 'mt-3 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg',
+    'section-title': 'text-xl font-bold tracking-tight text-ink sm:text-2xl',
+    'section-subtitle': 'mt-1 text-sm leading-relaxed text-ink-muted',
     'chip': 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium',
     'btn': 'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-colors',
     'btn-primary': 'btn bg-amber text-on-amber hover:bg-amber-soft',

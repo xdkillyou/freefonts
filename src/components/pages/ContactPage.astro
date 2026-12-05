@@ -32,9 +32,9 @@ const jsonLd = {
   path={localizedPath('/contact', locale)}
   jsonLd={jsonLd}
 >
-  <section class="container-page max-w-4xl py-12">
-    <h1 class="text-4xl font-black text-ink">{copy.title}</h1>
-    <p class="mt-4 max-w-2xl text-lg text-ink-soft" style="line-height:1.85">{copy.lead}</p>
+  <section class="container-page max-w-4xl py-10 sm:py-12">
+    <h1 class="page-title">{copy.title}</h1>
+    <p class="page-subtitle">{copy.lead}</p>
 
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       {
@@ -62,7 +62,7 @@ const jsonLd = {
     </div>
 
     <div class="mt-10 rounded-2xl border border-line/12 bg-paper-soft p-6">
-      <h2 class="text-xl font-bold text-ink">{copy.channelsTitle}</h2>
+      <h2 class="section-title">{copy.channelsTitle}</h2>
 
       {
         hasChannel ? (

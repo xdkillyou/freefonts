@@ -30,12 +30,12 @@ const jsonLd = {
 ---
 
 <BaseLayout locale={locale} title={t.about.title} description={t.about.metaDesc} jsonLd={jsonLd}>
-  <section class="container-page py-12">
-    <h1 class="text-4xl font-black text-ink">{t.about.title}</h1>
+  <section class="container-page py-10 sm:py-12">
+    <h1 class="page-title">{t.about.title}</h1>
 
     {/* 支持本站：有設定贊助平台時顯示按鈕；尚未設定時引導分享與推薦字體，避免出現空承諾 */}
     <div class="mt-6 rounded-2xl border border-line/12 bg-paper-soft p-6">
-      <h2 class="text-xl font-bold text-ink">{t.about.supportTitle}</h2>
+      <h2 class="section-title">{t.about.supportTitle}</h2>
       <p class="mt-2 max-w-xl text-ink-soft">
         {hasDonate ? t.about.supportText : t.about.supportFallback}
       </p>
@@ -55,7 +55,7 @@ const jsonLd = {
     </div>
 
     {/* 本站服務 */}
-    <h2 class="mt-12 text-2xl font-bold text-ink">{t.about.servicesTitle}</h2>
+    <h2 class="section-title mt-12">{t.about.servicesTitle}</h2>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       {
         services.map((s) => (
@@ -70,7 +70,7 @@ const jsonLd = {
       }
     </div>
 
-    <h2 class="mt-12 text-2xl font-bold text-ink">{t.about.faqTitle}</h2>
+    <h2 class="section-title mt-12">{t.about.faqTitle}</h2>
     <div class="mt-5 space-y-4">
       {
         faqList.map((f) => (
