@@ -1,7 +1,15 @@
 ---
 import BrandMark from '@/components/BrandMark.astro';
 import { getUI } from '@/i18n/ui';
-import { type Locale, locales, localeName, localizedPath, stripLocale, alternatePath } from '@/lib/i18n';
+import {
+  type Locale,
+  locales,
+  localeName,
+  htmlLang,
+  localizedPath,
+  stripLocale,
+  alternatePath,
+} from '@/lib/i18n';
 
 interface Props {
   locale: Locale;
@@ -123,6 +131,8 @@ const otherLocales = locales.filter((l) => l !== locale);
               <li>
                 <a
                   href={langHref(l)}
+                  hreflang={htmlLang[l]}
+                  lang={htmlLang[l]}
                   data-lang-choice={l}
                   class="block whitespace-nowrap rounded-lg px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-line/5 hover:text-ink"
                 >

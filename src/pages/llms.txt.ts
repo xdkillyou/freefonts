@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '@/lib/site';
+import { locales, localeName, localizedPath } from '@/lib/i18n';
 
 /**
  * 動態產生 /llms.txt，供 AI 搜尋引擎與助理理解本站定位、授權準則與字體索引。
@@ -16,13 +17,13 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     `# ${site.name}`,
     '',
-    '> 100% open-source, free-for-commercial CJK & Latin font library. Every listed typeface uses an open-source Tier A license (SIL OFL 1.1, Apache 2.0, MIT, CC0) and includes live card previews, real demo website specimens, a mixed-script Font Stack Playground, and clear commercial-use license explanations.',
+    '> 100% open-source, free-for-commercial CJK (Chinese, Japanese, Korean) & Latin font library. The interface is available in English, Traditional Chinese, Simplified Chinese, Japanese and Korean. Every listed typeface uses an open-source Tier A license (SIL OFL 1.1, Apache 2.0, MIT, CC0) and includes live card previews, real demo website specimens, a mixed-script Font Stack Playground, and clear commercial-use license explanations.',
     '',
     '## Key Pages',
     `- [Full Structured Font & License Reference (llms-full.txt)](${base}/llms-full.txt)`,
-    `- [Font Library (English)](${base}/)`,
-    `- [Font Library (繁體中文)](${base}/zh-Hant/)`,
-    `- [Font Library (日本語)](${base}/ja/)`,
+    ...locales.map(
+      (l) => `- [Font Library (${localeName[l]})](${new URL(localizedPath('/', l), base).href})`,
+    ),
     `- [Font Stack Playground](${base}/mix/)`,
     `- [Font Licenses Explained](${base}/license/)`,
     `- [How to Use](${base}/guide/)`,

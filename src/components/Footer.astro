@@ -21,9 +21,11 @@ const exploreLinks = [
 const infoLinks = [
   { href: localizedPath('/license', locale), label: t.footer.license },
   { href: localizedPath('/about', locale), label: t.footer.about },
-  { href: localizedPath('/privacy', locale), label: t.footer.privacy },
+  { href: localizedPath('/privacy', locale), label: t.footer.privacy, consentAfter: true },
   { href: localizedPath('/contact', locale), label: t.footer.contact },
 ];
+// 「Cookie 設定」：重新叫出同意橫幅，是撤回 GA 同意的入口（隱私權政策有寫到）。沒設 GA 就不需要
+const showConsentManage = Boolean(site.analytics.gaMeasurementId);
 ---
 
 <footer class="mt-16 border-t border-line/8 bg-paper-soft">
@@ -61,11 +63,24 @@ const infoLinks = [
         <ul class="mt-3 space-y-2 text-sm text-ink-soft">
           {
             infoLinks.map((item) => (
-              <li>
-                <a class="transition-colors hover:text-ink hover:underline" href={item.href}>
-                  {item.label}
-                </a>
-              </li>
+              <>
+                <li>
+                  <a class="transition-colors hover:text-ink hover:underline" href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+                {item.consentAfter && showConsentManage && (
+                  <li>
+                    <button
+                      type="button"
+                      data-consent-open
+                      class="cursor-pointer text-left transition-colors hover:text-ink hover:underline"
+                    >
+                      {t.consent.manage}
+                    </button>
+                  </li>
+                )}
+              </>
             ))
           }
           {

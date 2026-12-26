@@ -41,4 +41,14 @@ export const site = {
   ads: {
     adsenseClient: '', // 例如 'ca-pub-xxxxxxxxxxxxxxxx'
   },
+
+  /**
+   * Google Analytics 4。留空則 `GoogleAnalytics.astro` 不渲染、不載入任何 Google 腳本。
+   * 對應 GA 帳戶「Free Fonts for Work」(411665861) → 資源 558560712 → 網站串流 16629038847。
+   * 與 Vercel Web Analytics 並存（後者無 cookie，見 BaseLayout 的 <Analytics />）。
+   * ⚠️ 換載入方式或加 Google Signals／廣告功能時，要同步檢查 `vercel.json` 的 CSP 與隱私權政策。
+   */
+  analytics: {
+    gaMeasurementId: 'G-9GKVGREMZZ',
+  },
 } as const;

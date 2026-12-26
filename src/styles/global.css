@@ -294,6 +294,31 @@ details[open] > ul {
   pointer-events: auto;
 }
 
+/*
+ * 簡中與韓文介面的系統字：UnoCSS 的 font-sans 是以繁中為主（正黑體／PingFang TC），
+ * Windows 上簡中會退到台灣字形、韓文則缺諺文。這兩個語系改把對應地區的系統字排在前面。
+ * 只用本機字（不新增任何字型網域），日文與繁中維持原本的堆疊。
+ */
+html:lang(zh-Hans) body.font-sans {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans SC',
+    'Microsoft YaHei', sans-serif;
+}
+html:lang(ko) body.font-sans {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', sans-serif;
+}
+/*
+ * 韓文以空格分詞，預設會在音節中間斷行（例：「미/리보기」），改成只在空格處換行。
+ * 標了其他語言的區塊（中日文字體樣本等）要還原，否則中日文只能在標點處換行。
+ */
+html:lang(ko) body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html:lang(ko) [lang]:not([lang|='ko']) {
+  word-break: normal;
+}
+
 /* 換頁過場：預設的淡入淡出即可，不要位移 */
 ::view-transition-old(root),
 ::view-transition-new(root) {

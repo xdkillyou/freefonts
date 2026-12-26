@@ -27,6 +27,11 @@ const officialSources = {
   'mantou-sans': 'https://github.com/mant0u0/MantouSans',
   'xiaolai-mono': 'https://github.com/lxgw/kose-font',
   'taipei-sans-tc': 'https://sites.google.com/view/jtfoundry/',
+  'lxgw-wenkai-gb': 'https://github.com/lxgw/LxgwWenkaiGB',
+  'glow-sans-sc': 'https://github.com/welai/glow-sans',
+  'ibm-plex-sans-sc': 'https://github.com/IBM/plex',
+  'zhuque-fangsong': 'https://github.com/TrionesType/zhuque',
+  'chill-round-gothic': 'https://github.com/Warren2060/ChillRoundGothic',
 };
 
 const files = (await readdir(fontsDir)).filter((f) => f.endsWith('.yaml')).sort();
@@ -70,9 +75,9 @@ const uiWired =
   /href=\{d\.downloadUrl\}/.test(demoSrc);
 
 const errors = [];
-if (rows.length < 83) errors.push(`expected at least 83 fonts, got ${rows.length}`);
+if (rows.length < 109) errors.push(`expected at least 109 fonts, got ${rows.length}`);
 if (missing.length) errors.push(`fonts missing downloadUrl: ${missing.map((r) => r.id).join(',')}`);
-if (google.length < 70) errors.push(`expected at least 70 Google hosts, got ${google.length}`);
+if (google.length < 91) errors.push(`expected at least 91 Google hosts, got ${google.length}`);
 if (emtech.length !== 0) {
   errors.push(
     `expected 0 emtech downloadUrl (user wants no middle hop), got ${emtech.length}: ${emtech

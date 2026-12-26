@@ -4,15 +4,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DemoSite from '@/components/DemoSite.astro';
 import FavoriteSync from '@/components/FavoriteSync.astro';
 import { demoCopy } from '@/lib/demoCopy';
+import { sampleLangOrder, sampleLangLabel } from '@/lib/sampleLang';
 import {
   DEFAULT_PREVIEW,
   demoCssUrl,
+  fontDisplayName,
   fontFamilyStack,
+  fontLabel,
   pickPreviewWeight,
   previewCssUrl,
+  primaryCjkScript,
 } from '@/lib/fonts';
 import { jsonScript } from '@/lib/html';
-import { getUI } from '@/i18n/ui';
+import { getUI, weightsLabel } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
 
 interface Props {
@@ -31,14 +35,19 @@ const sorted = [...fonts].sort((a, b) => {
   return a.data.name.en.localeCompare(b.data.name.en);
 });
 
-// 只輸出輕量 JSON 索引，未收藏時不預先渲染 83 張卡片 DOM 與外部字體樣式表
+// 只輸出輕量 JSON 索引，未收藏時不預先渲染整面卡片 DOM 與外部字體樣式表。
+// 名稱、選單標籤、預覽 lang 與字重標籤都在建置時依語系算好，用戶端不再自行判斷語系規則。
 const fontMeta = sorted.map((f) => {
   const d = f.data;
   const preview = d.previewText || DEFAULT_PREVIEW;
+  const { name, subName } = fontDisplayName(d, locale);
   return {
     id: f.id,
-    zh: d.name.zh,
-    en: d.name.en,
+    name,
+    subName: subName ?? '',
+    label: fontLabel(d, locale),
+    previewLang: primaryCjkScript(d) ?? '',
+    weightsLabel: weightsLabel(locale, d.weights.length),
     designer: d.designer ?? '',
     category: d.category,
     scripts: d.scripts,
@@ -54,26 +63,25 @@ const fontMeta = sorted.map((f) => {
 });
 
 const clientConfig = {
-  locale,
   fontBase: localizedPath('/font', locale),
   licenseBase: localizedPath('/license', locale),
   licenses: licenseMap,
   categories: t.categories,
   scripts: t.scripts,
   card: {
-    weightsSuffix: t.card.weightsSuffix,
     viewDemo: t.card.viewDemo,
     italic: t.card.italic,
     favAdd: t.fav.add,
   },
 };
 
-// 兩欄各含三個語言面板，切換時同步；預設英文（所有字體都有拉丁字符）
-const sampleLangs = [
-  { key: 'ja', label: '日本語', copy: demoCopy.ja },
-  { key: 'zh-Hant', label: '繁體中文', copy: demoCopy['zh-Hant'] },
-  { key: 'en', label: 'English', copy: demoCopy.en },
-] as const;
+// 兩欄各含全部樣本語言面板，切換時同步；預設英文（所有字體都有拉丁字符）。
+// 用戶端只保留兩款字體都支援的語言（見 supportsSample）。
+const sampleLangs = sampleLangOrder.map((l) => ({
+  key: l,
+  label: sampleLangLabel[l],
+  copy: demoCopy[l],
+}));
 const sides = [
   { key: 'a', label: t.fav.sideA },
   { key: 'b', label: t.fav.sideB },
@@ -208,13 +216,17 @@ const sides = [
   import { esc } from '@/lib/html';
   import { onPageLoad } from '@/lib/pageLifecycle';
   import { attachSlidingPill } from '@/lib/slidingPill';
-
-  type SampleLang = 'ja' | 'zh-Hant' | 'en';
+  import { type SampleLang, supportsSample } from '@/lib/sampleLang';
 
   interface FavFont {
     id: string;
-    zh: string;
-    en: string;
+    /** 依介面語系算好的主名稱／副名稱／單行標籤（見 fontDisplayName） */
+    name: string;
+    subName: string;
+    label: string;
+    /** 預覽文字的 lang（字體第一個 CJK 字集；純拉丁字體為空字串） */
+    previewLang: string;
+    weightsLabel: string;
     designer: string;
     category: string;
     scripts: string[];
@@ -229,14 +241,12 @@ const sides = [
   }
 
   interface FavConfig {
-    locale: string;
     fontBase: string;
     licenseBase: string;
     licenses: Record<string, string>;
     categories: Record<string, string>;
     scripts: Record<string, string>;
     card: {
-      weightsSuffix: string;
       viewDemo: string;
       italic: string;
       favAdd: string;
@@ -253,7 +263,6 @@ const sides = [
     const fonts: FavFont[] = JSON.parse(dataEl.textContent || '[]');
     const cfg: FavConfig = JSON.parse(cfgEl.textContent || '{}');
     const byId = new Map(fonts.map((f) => [f.id, f]));
-    const isZh = cfg.locale === 'zh-Hant';
 
     const listEl = document.querySelector<HTMLElement>('[data-fav-list]')!;
     const totalEl = document.querySelector<HTMLElement>('[data-fav-total]')!;
@@ -273,19 +282,13 @@ const sides = [
 
     let lang: SampleLang = 'en';
 
-    const label = (f: FavFont) =>
-      f.zh === f.en ? f.en : isZh ? `${f.zh}・${f.en}` : `${f.en}・${f.zh}`;
-
     function cardHtml(f: FavFont): string {
-      const name = isZh ? f.zh : f.en;
-      const subName = isZh ? f.en : f.zh === f.en ? '' : f.zh;
+      const { name, subName } = f;
       const licName = cfg.licenses[f.licenseId] ?? f.licenseId;
       const catLabel = cfg.categories[f.category] ?? f.category;
       const demoHref = `${cfg.fontBase}${f.id}/`;
       const licHref = `${cfg.licenseBase}#${f.licenseId}`;
-      const weightsUnit =
-        cfg.locale === 'en' && f.weights.length === 1 ? 'weight' : cfg.card.weightsSuffix;
-      const langAttr = f.scripts.includes('zh-Hant') ? ' lang="zh-Hant"' : '';
+      const langAttr = f.previewLang ? ` lang="${esc(f.previewLang)}"` : '';
 
       const scriptChips = f.scripts
         .map((s) => `<span class="chip whitespace-nowrap bg-line/5 text-ink-soft">${esc(cfg.scripts[s] ?? s)}</span>`)
@@ -322,7 +325,7 @@ const sides = [
                 </a>
                 <div class="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-ink-muted">
                   ${italicBadge}
-                  <span>${f.weights.length} ${esc(weightsUnit)}</span>
+                  <span>${esc(f.weightsLabel)}</span>
                 </div>
               </div>
             </div>
@@ -331,12 +334,8 @@ const sides = [
       </li>`;
     }
 
-    /** 該字體是否支援此樣本語言（en 一律視為支援，所有字體都含拉丁字符） */
-    function supports(f: FavFont, l: SampleLang): boolean {
-      if (l === 'en') return true;
-      if (l === 'ja') return f.scripts.includes('ja');
-      return f.scripts.includes('zh-Hant') || f.scripts.includes('zh-Hans');
-    }
+    /** 該字體是否支援此樣本語言（en 一律支援；CJK 需 scripts 含該字集本身，繁簡分開） */
+    const supports = (f: FavFont, l: SampleLang) => supportsSample(f.scripts, l);
 
     function applyLang() {
       langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cmpLang === lang)));
@@ -395,7 +394,7 @@ const sides = [
         const sel = selects[key];
         const prev = sel.value;
         sel.innerHTML = favs
-          .map((f) => `<option value="${esc(f.id)}">${esc(label(f))}</option>`)
+          .map((f) => `<option value="${esc(f.id)}">${esc(f.label)}</option>`)
           .join('');
         sel.value = favs.some((f) => f.id === prev) ? prev : (key === 'a' ? favs[0] : favs[1]).id;
       }

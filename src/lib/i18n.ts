@@ -1,4 +1,8 @@
-export const locales = ['en', 'zh-Hant', 'ja'] as const;
+/**
+ * 站台語系清單（唯一來源）。順序即語系切換選單、hreflang 與 sitemap 的順序。
+ * astro.config.mjs、content.config.ts、BaseLayout／404 的 inline 語系導向腳本都由此衍生。
+ */
+export const locales = ['en', 'zh-Hant', 'zh-Hans', 'ja', 'ko'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
@@ -12,24 +16,39 @@ export const prefixedLocales = locales.filter((l) => l !== defaultLocale) as Exc
 export const htmlLang: Record<Locale, string> = {
   en: 'en',
   'zh-Hant': 'zh-Hant',
+  'zh-Hans': 'zh-Hans',
   ja: 'ja',
+  ko: 'ko',
 };
 
 /** 語系顯示名稱（各語言以自身寫法呈現，供語系切換選單使用） */
 export const localeName: Record<Locale, string> = {
   en: 'English',
   'zh-Hant': '繁體中文',
+  'zh-Hans': '简体中文',
   ja: '日本語',
+  ko: '한국어',
 };
 
 /** Open Graph locale */
 export const ogLocale: Record<Locale, string> = {
   en: 'en_US',
   'zh-Hant': 'zh_TW',
+  'zh-Hans': 'zh_CN',
   ja: 'ja_JP',
+  ko: 'ko_KR',
 };
 
-/** 從網址路徑判斷 locale（/zh-Hant/… → zh-Hant、/ja/… → ja，其餘 → en） */
+/** Intl API（DateTimeFormat 等）用的地區代碼 */
+export const intlLocale: Record<Locale, string> = {
+  en: 'en-US',
+  'zh-Hant': 'zh-TW',
+  'zh-Hans': 'zh-CN',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+};
+
+/** 從網址路徑判斷 locale（/zh-Hant/… → zh-Hant、/ko/… → ko 等，其餘 → en） */
 export function localeFromPath(pathname: string): Locale {
   for (const l of prefixedLocales) {
     if (pathname === `/${l}` || pathname.startsWith(`/${l}/`)) return l;

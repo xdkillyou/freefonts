@@ -1,7 +1,97 @@
 import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '@/lib/i18n';
+import { type CjkScript, isCjkScript } from '@/lib/sampleLang';
 
 export type FontEntry = CollectionEntry<'fonts'>;
 export type FontData = FontEntry['data'];
+
+/**
+ * 字體支援的第一個 CJK 字集（依 YAML scripts 陣列的順序）。
+ * 用於預覽文字的 lang 屬性（讓瀏覽器挑對地區字形的 fallback）與預設樣本語言。
+ */
+export function primaryCjkScript(font: Pick<FontData, 'scripts'>): CjkScript | undefined {
+  return font.scripts.find(isCjkScript);
+}
+
+/**
+ * 字體的「母語名稱」，作為非中文語系介面的副標：
+ * 韓文字體用 name.ko；只支援簡中（不含繁中）的字體用簡體名；其餘用 name.zh（繁中名）。
+ */
+export function nativeFontName(font: Pick<FontData, 'name' | 'scripts'>): string {
+  const n = font.name;
+  if (font.scripts.includes('ko') && n.ko) return n.ko;
+  if (font.scripts.includes('zh-Hans') && !font.scripts.includes('zh-Hant') && n['zh-Hans']) {
+    return n['zh-Hans'];
+  }
+  return n.zh;
+}
+
+/**
+ * 依介面語系決定字體的主名稱與副名稱（全站唯一規則，卡片／詳細頁／組合器／收藏頁共用）。
+ * - zh-Hant：主 name.zh，副 name.en
+ * - zh-Hans：主 name['zh-Hans'] ?? name.zh，副 name.en
+ * - ko：主 name.ko ?? name.en，副為母語名稱
+ * - en / ja：主 name.en，副為母語名稱
+ * 副名稱與主名稱相同時改用英文名；仍相同則省略（避免「Roboto / Roboto」）。
+ */
+export function fontDisplayName(
+  font: Pick<FontData, 'name' | 'scripts'>,
+  locale: Locale,
+): { name: string; subName?: string } {
+  const n = font.name;
+  let name: string;
+  let sub: string;
+  switch (locale) {
+    case 'zh-Hant':
+      name = n.zh;
+      sub = n.en;
+      break;
+    case 'zh-Hans':
+      name = n['zh-Hans'] ?? n.zh;
+      sub = n.en;
+      break;
+    case 'ko':
+      name = n.ko ?? n.en;
+      sub = nativeFontName(font);
+      break;
+    default:
+      name = n.en;
+      sub = nativeFontName(font);
+  }
+  // 例：韓文介面看韓文字體時，母語名稱即主名稱，改以英文名當副標
+  if (sub === name) sub = n.en;
+  return { name, subName: sub === name ? undefined : sub };
+}
+
+/** 主名稱＋副名稱合成單行標籤（下拉選單、title 提示用） */
+export function fontLabel(
+  font: Pick<FontData, 'name' | 'scripts'>,
+  locale: Locale,
+  sep = '・',
+): string {
+  const { name, subName } = fontDisplayName(font, locale);
+  return subName ? `${name}${sep}${subName}` : name;
+}
+
+/**
+ * 字體所有名稱變體（去重），供搜尋比對與 keywords 使用。
+ * 前兩項維持 name.zh、name.en 的順序：首頁「名稱 A–Z」排序也是讀同一個 data-name。
+ */
+export function fontNameVariants(font: Pick<FontData, 'name'>): string[] {
+  const n = font.name;
+  return [
+    ...new Set(
+      [n.zh, n.en, n['zh-Hans'], n.ja, n.ko, n.es, n['pt-BR']].filter((v): v is string =>
+        Boolean(v),
+      ),
+    ),
+  ];
+}
+
+/** 搜尋用的小寫 haystack（首頁卡片與組合器字體池的 data-name） */
+export function fontSearchText(font: Pick<FontData, 'name'>): string {
+  return fontNameVariants(font).join(' ').toLowerCase();
+}
 
 /** 預設中英混合預覽樣句（字體未指定 previewText 時使用） */
 export const DEFAULT_PREVIEW = '字體之美 Typeface 0123';
@@ -76,7 +166,7 @@ export function fontFamilyStack(font: FontData): string {
 
 /** 是否為 CJK 字體（組合器用來判斷排序建議） */
 export function isCJKFont(font: FontData): boolean {
-  return font.scripts.some((s) => s === 'zh-Hant' || s === 'zh-Hans' || s === 'ja' || s === 'ko');
+  return font.scripts.some(isCjkScript);
 }
 
 /** 產生「在你的網站使用」的嵌入語法（HTML link + CSS） */

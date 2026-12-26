@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { site } from './src/lib/site.ts';
+import { locales, defaultLocale, htmlLang } from './src/lib/i18n.ts';
 
 // 站台正式網址的唯一來源為 src/lib/site.ts（robots.txt 與 canonical 也讀同一份）
 const SITE = site.url;
@@ -31,9 +32,10 @@ export default defineConfig({
   site: SITE,
   output: 'static',
   trailingSlash: 'always',
+  // 語系清單的唯一來源為 src/lib/i18n.ts
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'zh-Hant', 'ja'],
+    defaultLocale,
+    locales: [...locales],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -49,12 +51,8 @@ export default defineConfig({
         return item;
       },
       i18n: {
-        defaultLocale: 'en',
-        locales: {
-          en: 'en',
-          'zh-Hant': 'zh-Hant',
-          ja: 'ja',
-        },
+        defaultLocale,
+        locales: Object.fromEntries(locales.map((l) => [l, htmlLang[l]])),
       },
     }),
   ],

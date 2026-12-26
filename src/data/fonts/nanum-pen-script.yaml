@@ -1,0 +1,104 @@
+name:
+  en: Nanum Pen Script
+  zh: Nanum Pen Script
+  ko: 나눔손글씨 펜
+designer: Sandoll / Naver
+category: handwriting
+scripts:
+  - ko
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+variable: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+  url: https://fonts.google.com/specimen/Nanum+Pen+Script/license
+  verifiedAt: "2026-12-26"
+usage:
+  print: "yes"
+  webEmbed: "yes"
+  appEmbed: "yes"
+  logo: "yes"
+  video: "yes"
+  redistribute: with-license
+  modify: rename-required
+  attribution: with-font-file
+  sourceUrl: https://openfontlicense.org/
+source:
+  type: google
+  provider: google
+  family: Nanum Pen Script
+  subsetStrategy: google-text
+  npm: "@fontsource/nanum-pen-script"
+previewText: 손으로 쓴 글씨 Pen
+downloadUrl: https://fonts.google.com/specimen/Nanum+Pen+Script
+featured: false
+pairings:
+  - caveat
+  - nunito
+  - gowun-dodum
+useCases:
+  - subtitle
+  - packaging
+  - poster
+  - presentation
+i18n:
+  en:
+    summary: A casual Korean pen-script font from Naver’s Nanum project, capturing the quick, natural strokes of everyday handwriting. Light and personal, it suits notes, subtitles, social cards, and friendly packaging.
+    faq:
+      - q: Can I use Nanum Pen Script for commercial projects, logos, and client work?
+        a: Yes. Nanum Pen Script is released under the SIL Open Font License 1.1 (OFL-1.1), which allows free commercial use across websites, print, packaging, videos, apps, and brand logos without paying royalties.
+      - q: Do I need to credit the author or include a license file when using Nanum Pen Script?
+        a: No credit is needed on finished designs (such as images, PDFs, videos, or websites typeset with the font). If you bundle or redistribute the font files themselves inside an app, game, or self-hosted package, include the original OFL.txt / LICENSE file unmodified.
+      - q: Can I modify or subset Nanum Pen Script?
+        a: Yes, you may modify and subset Nanum Pen Script under OFL 1.1. If you redistribute a modified version, keep it under OFL 1.1 and do not use the original Reserved Font Name (if declared in the license header).
+      - q: How should I load or pair Nanum Pen Script on the web?
+        a: Nanum Pen Script loads via Google Fonts automatic unicode-range chunking, so browsers only fetch glyphs actually rendered on the page. For crisp mixed-script typography, place a Latin typeface such as Caveat or Nunito ahead of Nanum Pen Script in your CSS font-family stack.
+  zh-Hant:
+    summary: Naver Nanum 字體計畫中的韓文手寫字體，重現日常用筆隨手書寫的自然筆觸，輕巧又帶有個人溫度，適合筆記、字幕、社群圖卡與親切風格的包裝。
+    faq:
+      - q: Nanum Pen Script 可以免費商用、做 Logo 或接案交稿嗎？
+        a: 可以。Nanum Pen Script 採用 SIL OFL 1.1 開源字體授權，可免費使用於商業網站、印刷品、商品包裝、影片字幕、App 與品牌 Logo／設計交稿，無需支付授權費。
+      - q: 使用 Nanum Pen Script 需要標註作者或附上授權檔嗎？
+        a: 單純用字體排出來的圖文成品、海報、影片或網站頁面，不需要標註作者。只有當你「打包或散布字型檔本身」（例如嵌入 App、遊戲或自架字型檔供下載）時，才需將原版 OFL.txt / LICENSE 授權檔原封不動一併附上。
+      - q: 可以修改 Nanum Pen Script 或製作網頁子集（Subset）嗎？
+        a: 可以。SIL OFL 1.1 允許修改與子集化；若要對外散布修改後的衍生字型檔，須沿用 OFL 1.1 授權，且不可使用原作者宣告的保留字體名稱（Reserved Font Name）。
+      - q: 在網站使用 Nanum Pen Script 有什麼效能或搭配建議？
+        a: Nanum Pen Script 透過 Google Fonts 自動分塊（unicode-range） 載入，瀏覽器只會下載頁面實際用到的字符區塊。中英混排時建議將 Caveat、Nunito 等拉丁字體排在 font-family 前面，讓英數更精緻。
+  zh-Hans:
+    summary: Naver Nanum 字体计划中的韩文手写字体，再现日常用笔随手书写的自然笔触，轻巧而有个人温度，适合笔记、字幕、社交媒体配图和亲切风格的包装。
+    faq:
+      - q: Nanum Pen Script 可以免费商用、用于 Logo 设计或客户项目吗？
+        a: 可以。Nanum Pen Script 采用 SIL OFL 1.1 开源字体授权，可免费用于商业网站、印刷品、商品包装、视频字幕、App 以及品牌 Logo 和客户项目交付，无需支付授权费用。
+      - q: 使用 Nanum Pen Script 需要注明作者或附上许可证文件吗？
+        a: 用字体排版制作的图片、海报、视频或网页等成品，不需要注明作者。只有在“打包或分发字体文件本身”时（例如嵌入 App、游戏，或自行托管字体文件供下载），才需要将原版 OFL.txt / LICENSE 许可证文件原样一并附上。
+      - q: 可以修改 Nanum Pen Script 或制作网页子集（Subset）吗？
+        a: 可以。SIL OFL 1.1 允许修改和子集化；如果要对外分发修改后的衍生字体文件，必须继续采用 OFL 1.1 授权，并且不得使用原作者声明的保留字体名称（Reserved Font Name）。
+      - q: 在网站上使用 Nanum Pen Script 有什么性能或搭配建议？
+        a: Nanum Pen Script 通过 Google Fonts 自动分块（unicode-range）加载，浏览器只会下载页面实际用到的字符区块。与英文混排时，建议把 Caveat、Nunito 等拉丁字体放在 font-family 的前面，让英文和数字更精致。
+  ja:
+    summary: Naver のナヌムプロジェクトによる韓国語のペン字手書きフォント。普段の走り書きのような素早く自然な筆致で、メモ、字幕、SNS カード、親しみやすいパッケージに向いています。
+    faq:
+      - q: Nanum Pen Script は商用利用やロゴ作成に無料で使えますか？
+        a: はい。Nanum Pen Script は SIL Open Font License 1.1（OFL-1.1） で公開されており、Web サイト、印刷物、パッケージ、動画、アプリ、ブランドロゴやクライアント案件まで無料で商用利用できます。
+      - q: Nanum Pen Script を使うときクレジット表記やライセンスファイルの同梱は必要ですか？
+        a: フォントで組んだ画像・動画・PDF・Web ページなどの成果物にはクレジット表記は不要です。アプリやゲームにフォントファイル自体を同梱・再配布する場合のみ、元の OFL.txt / LICENSE ファイルを改変せず同梱してください。
+      - q: Nanum Pen Script を改変したりサブセット化したりできますか？
+        a: はい。OFL 1.1 のもとで改変やサブセット化が可能です。改変版を再配布する場合は OFL 1.1 を維持し、予約フォント名（Reserved Font Name）が指定されている場合は別名にしてください。
+      - q: Web サイトで Nanum Pen Script を軽く読み込むコツやおすすめ組み合わせは？
+        a: Nanum Pen Script は Google Fonts の unicode-range 分割配信 に対応しており、ページで使われた文字ブロックのみ取得されます。和欧混植では Caveat・Nunito などの欧文フォントを font-family の先頭に置くと英数字が整います。
+  ko:
+    summary: 네이버 나눔글꼴 프로젝트의 펜 손글씨 폰트로, 일상에서 펜으로 빠르게 쓴 글씨의 자연스러운 획을 담았어요. 가볍고 개성 있는 느낌이라 메모, 자막, SNS 카드, 친근한 패키지에 잘 어울려요.
+    faq:
+      - q: 나눔손글씨 펜 폰트를 상업용 프로젝트, 로고, 클라이언트 작업에 무료로 써도 되나요?
+        a: 네. 나눔손글씨 펜 폰트는 SIL Open Font License 1.1(OFL-1.1)로 배포되어, 웹사이트·인쇄물·패키지·영상·앱·브랜드 로고 등 상업적 용도에 로열티 없이 무료로 사용할 수 있어요.
+      - q: 나눔손글씨 펜 폰트를 쓸 때 출처 표기나 라이선스 파일 첨부가 필요한가요?
+        a: 폰트로 작업한 이미지, PDF, 영상, 웹사이트 같은 결과물에는 출처를 표기하지 않아도 돼요. 앱이나 게임, 직접 호스팅하는 패키지 등에 폰트 파일 자체를 포함하거나 재배포할 때만 원본 OFL.txt / LICENSE 파일을 수정하지 말고 함께 넣어 주세요.
+      - q: 나눔손글씨 펜 폰트를 수정하거나 서브셋으로 만들어도 되나요?
+        a: 네. OFL 1.1에 따라 수정하거나 서브셋을 만들 수 있어요. 수정한 버전을 재배포할 때는 OFL 1.1 라이선스를 그대로 유지하고, 라이선스에 예약 폰트 이름(RFN)이 선언되어 있다면 원래 이름을 사용하지 마세요.
+      - q: 웹에서 나눔손글씨 펜 폰트를 가볍게 불러오는 방법이나 추천 조합이 있나요?
+        a: 나눔손글씨 펜 폰트는 Google Fonts의 unicode-range 자동 분할 방식으로 제공되어, 브라우저가 페이지에서 실제로 쓰인 글자 구간만 내려받아요. 영문과 함께 쓸 때는 CSS font-family에서 Caveat, Nunito 같은 라틴 폰트를 나눔손글씨 펜보다 앞에 두면 영문과 숫자가 더 깔끔해져요.

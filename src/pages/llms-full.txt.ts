@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '@/lib/site';
-import { demoCssUrl } from '@/lib/fonts';
+import { demoCssUrl, fontNameVariants } from '@/lib/fonts';
+import { locales, localeName, localizedPath } from '@/lib/i18n';
 
 /**
  * 動態產生 /llms-full.txt：完整結構化的字體與商用授權全文索引，
@@ -19,6 +20,7 @@ export const GET: APIRoute = async () => {
     `# ${site.name} — Full Font & Commercial License Reference`,
     '',
     `Canonical site: ${base}/`,
+    `Localized home pages: ${locales.map((l) => `${localeName[l]} ${new URL(localizedPath('/', l), base).href}`).join(' | ')}`,
     `Compact index: ${base}/llms.txt`,
     'Policy: 100% Tier A open-source, free-for-commercial fonts only (SIL OFL 1.1, Apache License 2.0, MIT, CC0). No proprietary vendor "free commercial" fonts and no personal-use-only fonts.',
     '',
@@ -34,7 +36,9 @@ export const GET: APIRoute = async () => {
     const d = f.data;
     const lic = licenseMap.get(d.license.id);
     const licName = lic?.spdxId ?? lic?.name ?? d.license.id;
-    const title = d.name.zh && d.name.zh !== d.name.en ? `${d.name.en} (${d.name.zh})` : d.name.en;
+    // 英文名後附上其他名稱變體（繁中、簡中、韓文等），方便以任一寫法查詢
+    const otherNames = fontNameVariants(d).filter((n) => n !== d.name.en);
+    const title = otherNames.length ? `${d.name.en} (${otherNames.join(' / ')})` : d.name.en;
     const u = d.usage;
 
     lines.push(`### ${title}`);

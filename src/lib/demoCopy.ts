@@ -1,3 +1,5 @@
+import type { SampleLang } from '@/lib/sampleLang';
+
 export interface DemoCopy {
   badge: string;
   title: string;
@@ -37,7 +39,8 @@ export interface DemoCopy {
   tableRows: string[][];
 }
 
-export const demoCopy: Record<'zh-Hant' | 'en' | 'ja', DemoCopy> = {
+/** 示範網站文案，依樣本語言（與站台語系獨立，見 src/lib/sampleLang.ts）。各語系使用在地貨幣與用語 */
+export const demoCopy: Record<SampleLang, DemoCopy> = {
   'zh-Hant': {
     badge: '字體示範網站',
     title: '用好的字體，說好一個故事',
@@ -177,6 +180,100 @@ export const demoCopy: Record<'zh-Hant' | 'en' | 'ja', DemoCopy> = {
       ['スターター', '10,000', '¥0'],
       ['プロ', '250,000', '¥5,800'],
       ['エンタープライズ', '3,600,000', '¥66,000'],
+    ],
+  },
+  'zh-Hans': {
+    badge: '字体演示网站',
+    title: '用好的字体，讲好一个故事',
+    lead: '这是一个用于演示的虚拟网站，整页都应用了你刚才选中的字体。向下滚动，看看它在不同字号、字重、字间距与行高下的实际表现。',
+    ctaPrimary: '立即开始',
+    ctaSecondary: '了解更多',
+    featuresTitle: '为什么字体很重要',
+    features: [
+      { title: '易读性', desc: '好的正文字体让长篇阅读毫不费力，减轻视觉疲劳。' },
+      { title: '一致性', desc: '完整的字重让标题、正文与注释层次分明又彼此协调。' },
+      { title: '个性', desc: '字体是品牌的声音，还没开口就先传达了气质与态度。' },
+    ],
+    articleTitle: '关于排版的一些想法',
+    paragraphs: [
+      '排版的本质，是把文字安放在恰当的位置，让读者几乎察觉不到设计的存在，却能顺畅地一路读下去。字号决定了信息的轻重，行高影响着呼吸的节奏，而字间距则在细微之处左右着整体的疏密。',
+      '同一款字体，放大成标题时展现骨架与个性，缩小为正文时则要退居幕后、成全内容。这正是我们把每款字体都放进真实场景演示的原因——只有实际用上，你才会知道它是否适合你的项目。',
+    ],
+    quote: '字体设计是凝固的音乐，节奏就藏在字与字的间距里。',
+    quoteBy: '— 一位不愿具名的排版师',
+    specimenTitle: '字号与字重一览',
+    pangram: '视觉设计 Typography 的关键在于平衡 0123456789',
+    weightsHeading: '所有可用字重',
+    trackingHeading: '字间距 Letter-spacing',
+    leadingHeading: '行高 Line-height',
+    uiTitle: '界面组件',
+    uiNav: ['概览', '项目', '团队成员', '设置'],
+    uiBtnPrimary: '新建项目',
+    uiBtnSecondary: '导入文件',
+    uiBtnText: '查看帮助文档',
+    uiFieldLabel: '项目名称',
+    uiFieldValue: '2026 年度品牌形象升级',
+    uiFieldHint: '名称会显示在侧边栏与分享链接中，之后可随时修改。',
+    uiTags: ['已发布', '待审核', '草稿'],
+    numbersTitle: '数字与表格',
+    numbersPriceLabel: '月费',
+    numbersPrice: '¥298',
+    numbersPercentLabel: '较上月增长',
+    numbersPercent: '+24.8%',
+    numbersDateLabel: '结算日',
+    numbersDate: '2026-03-31',
+    tableHeaders: ['套餐', '用量', '价格'],
+    tableRows: [
+      ['入门版', '10,000', '¥0'],
+      ['专业版', '250,000', '¥298'],
+      ['企业版', '3,600,000', '¥3,280'],
+    ],
+  },
+  ko: {
+    badge: '폰트 데모 사이트',
+    title: '좋은 폰트로 더 좋은 이야기를 전하세요',
+    lead: '데모용으로 만든 가상 사이트로, 방금 고른 폰트가 페이지 전체에 적용되어 있어요. 아래로 스크롤하며 다양한 크기, 웨이트, 자간, 행간에서 어떻게 보이는지 확인해 보세요.',
+    ctaPrimary: '시작하기',
+    ctaSecondary: '자세히 보기',
+    featuresTitle: '폰트가 중요한 이유',
+    features: [
+      { title: '가독성', desc: '좋은 본문 폰트는 긴 글도 편하게 읽히게 하고 눈의 피로를 덜어 줘요.' },
+      { title: '일관성', desc: '다양한 웨이트가 제목, 본문, 캡션을 조화롭게 이어 줘요.' },
+      { title: '개성', desc: '폰트는 브랜드의 목소리예요. 한 글자를 읽기도 전에 분위기를 전하죠.' },
+    ],
+    articleTitle: '타이포그래피에 관한 몇 가지 생각',
+    paragraphs: [
+      '좋은 타이포그래피는 글자를 있어야 할 자리에 놓아, 독자가 디자인을 거의 의식하지 못한 채 자연스럽게 읽어 내려가게 해요. 글자 크기는 정보의 위계를, 행간은 호흡의 리듬을 정하고, 자간은 전체의 짜임새를 조용히 다듬어요.',
+      '같은 폰트라도 큰 제목에서는 뼈대와 개성을 드러내고, 본문 크기에서는 한발 물러나 내용을 받쳐 줘요. 그래서 저희는 모든 폰트를 실제 맥락 속에서 보여 드려요. 직접 써 봐야 비로소 프로젝트에 맞는지 알 수 있으니까요.',
+    ],
+    quote: '타이포그래피는 얼어붙은 음악이다. 리듬은 글자와 글자 사이에 숨어 있다.',
+    quoteBy: '— 이름을 밝히지 않은 어느 조판가',
+    specimenTitle: '크기와 웨이트 한눈에 보기',
+    pangram: '다람쥐 헌 쳇바퀴에 타고파 Typography 0123456789',
+    weightsHeading: '사용 가능한 모든 웨이트',
+    trackingHeading: '자간 Letter-spacing',
+    leadingHeading: '행간 Line-height',
+    uiTitle: 'UI 요소',
+    uiNav: ['개요', '프로젝트', '팀원', '설정'],
+    uiBtnPrimary: '프로젝트 만들기',
+    uiBtnSecondary: '파일 가져오기',
+    uiBtnText: '도움말 문서 보기',
+    uiFieldLabel: '프로젝트 이름',
+    uiFieldValue: '2026 브랜드 아이덴티티 리뉴얼',
+    uiFieldHint: '사이드바와 공유 링크에 표시돼요. 나중에 언제든 바꿀 수 있어요.',
+    uiTags: ['게시됨', '검토 중', '임시 저장'],
+    numbersTitle: '숫자와 표',
+    numbersPriceLabel: '월 요금',
+    numbersPrice: '₩49,000',
+    numbersPercentLabel: '전월 대비',
+    numbersPercent: '+24.8%',
+    numbersDateLabel: '결제일',
+    numbersDate: '2026.03.31',
+    tableHeaders: ['요금제', '사용량', '가격'],
+    tableRows: [
+      ['스타터', '10,000', '₩0'],
+      ['프로', '250,000', '₩49,000'],
+      ['엔터프라이즈', '3,600,000', '₩590,000'],
     ],
   },
 };

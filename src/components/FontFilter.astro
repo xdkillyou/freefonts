@@ -1,5 +1,5 @@
 ---
-import { getUI } from '@/i18n/ui';
+import { getUI, countGap } from '@/i18n/ui';
 import type { Locale } from '@/lib/i18n';
 import type { FontData } from '@/lib/fonts';
 
@@ -11,7 +11,7 @@ interface Props {
 }
 const { locale, categories, scripts, total } = Astro.props;
 const t = getUI(locale);
-// 英文需要單複數；中日文無此區別
+// 英文需要單複數；中日韓文無此區別
 const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
 ---
 
@@ -52,8 +52,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
         </span>
       </label>
       <p class="shrink-0 whitespace-nowrap text-sm tabular-nums text-ink-muted" aria-live="polite">
-        {t.filter.countPrefix} <span data-filter-count>{total}</span>{' '}
-        <span data-filter-count-suffix>{total === 1 ? countSuffixOne : t.filter.countSuffix}</span>
+        {t.filter.countPrefix} <span data-filter-count>{total}</span>{countGap(locale)}<span data-filter-count-suffix>{total === 1 ? countSuffixOne : t.filter.countSuffix}</span>
       </p>
     </div>
   </div>

@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getUI } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
 import { site } from '@/lib/site';
-import { demoCssUrl, isCJKFont } from '@/lib/fonts';
+import { demoCssUrl, isCJKFont, fontDisplayName, fontLabel, fontSearchText } from '@/lib/fonts';
 import { jsonScript } from '@/lib/html';
 
 interface Props {
@@ -14,18 +14,36 @@ const { locale } = Astro.props;
 const t = getUI(locale);
 
 const fonts = await getCollection('fonts');
-const fontList = fonts.map((f) => ({
-  slug: f.id,
-  zh: f.data.name.zh,
-  en: f.data.name.en,
-  family: f.data.source.family,
-  css: demoCssUrl(f.data),
-  category: f.data.category,
-  isCJK: isCJKFont(f.data),
-}));
-
 // 依英文名排序，穩定
-fontList.sort((a, b) => a.en.localeCompare(b.en));
+const sortedFonts = [...fonts].sort((a, b) => a.data.name.en.localeCompare(b.data.name.en));
+const fontList = sortedFonts.map((f) => {
+  const { name, subName } = fontDisplayName(f.data, locale);
+  return {
+    slug: f.id,
+    // 依介面語系算好的主／副名稱與單行標籤（見 fontDisplayName）
+    name,
+    subName: subName ?? '',
+    family: f.data.source.family,
+    css: demoCssUrl(f.data),
+    category: f.data.category,
+    isCJK: isCJKFont(f.data),
+  };
+});
+// 字體池的搜尋 haystack 與 title 只在伺服器端用，不放進用戶端 JSON
+const searchText = new Map(sortedFonts.map((f) => [f.id, fontSearchText(f.data)]));
+const poolTitle = new Map(sortedFonts.map((f) => [f.id, fontLabel(f.data, locale, ' ')]));
+
+// 快速範例：一款拉丁 sans ＋ 一款 CJK sans。CJK 優先挑支援「介面語系字集」的字體，
+// 讓預設的中／日／韓混排樣句真的由該字體排出（英文介面不限字集）。
+const latinPreset =
+  sortedFonts.find((f) => !isCJKFont(f.data) && f.data.category === 'sans') ??
+  sortedFonts.find((f) => !isCJKFont(f.data));
+const cjkCandidates = sortedFonts.filter((f) => isCJKFont(f.data));
+const localeCjk =
+  locale === 'en' ? cjkCandidates : cjkCandidates.filter((f) => f.data.scripts.includes(locale));
+const pickSans = (list: typeof sortedFonts) =>
+  list.find((f) => f.data.category === 'sans') ?? list[0];
+const cjkPreset = pickSans(localeCjk) ?? pickSans(cjkCandidates);
 
 // 客戶端要用的 i18n 字串
 const clientStrings = {
@@ -38,6 +56,8 @@ const clientStrings = {
   share: t.mix.share,
   shareCopied: t.mix.shareCopied,
   stackEmpty: t.mix.stackEmpty,
+  presetLatin: latinPreset?.id ?? '',
+  presetCjk: cjkPreset?.id ?? '',
 };
 
 // 這頁是工具而非問答頁，先前的 FAQPage 標記內容並非問句（有被判定為假 FAQ 的風險），已移除
@@ -188,13 +208,11 @@ const jsonLd = {
                   type="button"
                   class="pool-item flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-line/5"
                   data-mix-add={f.slug}
-                  data-name={`${f.zh} ${f.en}`.toLowerCase()}
+                  data-name={searchText.get(f.slug)}
                 >
-                  <span class="min-w-0 flex-1 truncate" title={f.zh === f.en ? f.en : `${f.zh} ${f.en}`}>
-                    <span class="font-medium text-ink">{locale === 'zh-Hant' ? f.zh : f.en}</span>
-                    {f.zh !== f.en && (
-                      <span class="ml-1 text-xs text-ink-muted">{locale === 'zh-Hant' ? f.en : f.zh}</span>
-                    )}
+                  <span class="min-w-0 flex-1 truncate" title={poolTitle.get(f.slug)}>
+                    <span class="font-medium text-ink">{f.name}</span>
+                    {f.subName && <span class="ml-1 text-xs text-ink-muted">{f.subName}</span>}
                   </span>
                   <span class="i-ph:plus shrink-0 text-ink-muted"></span>
                 </button>
@@ -230,8 +248,8 @@ const jsonLd = {
 
   interface MixFont {
     slug: string;
-    zh: string;
-    en: string;
+    name: string;
+    subName: string;
     family: string;
     css: string;
     category: string;
@@ -282,11 +300,10 @@ const jsonLd = {
       stackEl.innerHTML = stack
         .map((slug, i) => {
           const f = bySlug.get(slug)!;
-          const labelHtml =
-            f.zh === f.en
-              ? esc(f.en)
-              : `${esc(f.zh)} <span class="text-ink-muted">${esc(f.en)}</span>`;
-          const fullTitle = f.zh === f.en ? f.en : `${f.zh} ${f.en}`;
+          const labelHtml = f.subName
+            ? `${esc(f.name)} <span class="text-ink-muted">${esc(f.subName)}</span>`
+            : esc(f.name);
+          const fullTitle = f.subName ? `${f.name} ${f.subName}` : f.name;
           return `<li class="flex min-w-0 items-center gap-2 rounded-lg border border-line/12 bg-paper-soft px-2 py-1.5">
             <span class="w-5 shrink-0 text-center text-xs text-ink-muted">${i + 1}</span>
             <span class="min-w-0 flex-1 truncate text-sm text-ink" title="${esc(fullTitle)}">${labelHtml}</span>
@@ -380,11 +397,11 @@ const jsonLd = {
     document.querySelectorAll<HTMLButtonElement>('[data-mix-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const cjkFirst = btn.dataset.mixPreset === 'cjk';
-        // 挑一款代表性拉丁 + 一款繁中，依 preset 決定順序
-        const latin = fonts.find((f) => !f.isCJK && f.category === 'sans') ?? fonts.find((f) => !f.isCJK);
-        const cjk = fonts.find((f) => f.isCJK && f.category === 'sans') ?? fonts.find((f) => f.isCJK);
-        if (!latin || !cjk) return;
-        stack = cjkFirst ? [cjk.slug, latin.slug] : [latin.slug, cjk.slug];
+        // 一款代表性拉丁 + 一款 CJK（伺服器端依介面語系挑好），依 preset 決定順序
+        const latin: string = S.presetLatin;
+        const cjk: string = S.presetCjk;
+        if (!bySlug.has(latin) || !bySlug.has(cjk)) return;
+        stack = cjkFirst ? [cjk, latin] : [latin, cjk];
         render();
       });
     });

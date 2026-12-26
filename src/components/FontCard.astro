@@ -1,7 +1,14 @@
 ---
 import type { FontEntry } from '@/lib/fonts';
-import { previewCssUrl, fontFamilyStack, pickPreviewWeight, DEFAULT_PREVIEW } from '@/lib/fonts';
-import { getUI } from '@/i18n/ui';
+import {
+  previewCssUrl,
+  fontFamilyStack,
+  pickPreviewWeight,
+  DEFAULT_PREVIEW,
+  fontDisplayName,
+  primaryCjkScript,
+} from '@/lib/fonts';
+import { getUI, weightsLabel } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
 import LicenseBadge from './LicenseBadge.astro';
 
@@ -18,10 +25,10 @@ const preview = d.previewText || DEFAULT_PREVIEW;
 const href = previewCssUrl(d);
 const family = fontFamilyStack(d);
 const weight = pickPreviewWeight(d.weights);
-const name = locale === 'zh-Hant' ? d.name.zh : d.name.en;
-// 英/日語系只在中文名確實不同時才顯示為副標，避免出現「Roboto / Roboto」這種重複
-const subName =
-  locale === 'zh-Hant' ? d.name.en : d.name.zh === d.name.en ? undefined : d.name.zh;
+// 主／副名稱規則集中在 fontDisplayName()；副標與主名稱相同時會省略
+const { name, subName } = fontDisplayName(d, locale);
+// 預覽文字的 lang 依字體字集，讓瀏覽器挑對地區字形（繁／簡／日／韓）的 fallback
+const previewLang = primaryCjkScript(d);
 ---
 
 <article
@@ -52,7 +59,7 @@ const subName =
       data-orig-preview={preview}
       data-orig-href={href}
       style={`font-family:${family};font-weight:${weight}`}
-      lang={d.scripts.includes('zh-Hant') ? 'zh-Hant' : undefined}
+      lang={previewLang}
     >
       <span data-preview-text class="line-clamp-2 max-w-full break-words">{preview}</span>
     </div>
@@ -100,10 +107,7 @@ const subName =
               {t.card.italic}
             </span>
           )}
-          <span>
-            {d.weights.length}{' '}
-            {locale === 'en' && d.weights.length === 1 ? 'weight' : t.card.weightsSuffix}
-          </span>
+          <span>{weightsLabel(locale, d.weights.length)}</span>
         </div>
       </div>
     </div>

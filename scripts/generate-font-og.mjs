@@ -50,20 +50,60 @@ function escXml(str) {
     .replace(/'/g, '&apos;');
 }
 
-function previewFontStack(category) {
+const CJK_SCRIPTS = ['zh-Hant', 'zh-Hans', 'ja', 'ko'];
+
+/** 字體第一個 CJK 字集（與 src/lib/fonts.ts 的 primaryCjkScript 相同規則） */
+function primaryCjk(d) {
+  return (d.scripts ?? []).find((s) => CJK_SCRIPTS.includes(s));
+}
+
+/**
+ * 標題英文名後面附的「母語名稱」與其字集（與 src/lib/fonts.ts 的 nativeFontName 相同規則）：
+ * 韓文字體 → name.ko（韓文）；只支援簡中的字體 → name['zh-Hans']（簡體）；其餘 → name.zh（繁體）。
+ */
+function nativeName(d) {
+  const n = d.name;
+  const scripts = d.scripts ?? [];
+  if (scripts.includes('ko') && n.ko) return { text: n.ko, script: 'ko' };
+  if (scripts.includes('zh-Hans') && !scripts.includes('zh-Hant') && n['zh-Hans']) {
+    return { text: n['zh-Hans'], script: 'zh-Hans' };
+  }
+  return { text: n.zh, script: 'zh-Hant' };
+}
+
+/*
+ * 系統字體堆疊（macOS 產圖）。韓文需 Apple SD Gothic Neo／AppleMyungjo 才有諺文字形，
+ * 簡中用 PingFang SC／Songti SC 才是大陸字形；繁中與日文維持原本的堆疊，既有圖不變。
+ */
+const LATIN_TAIL = "system-ui,-apple-system,'Segoe UI'";
+const TEXT_STACK = {
+  'zh-Hant': `'PingFang TC','Hiragino Sans','Noto Sans TC',${LATIN_TAIL},sans-serif`,
+  'zh-Hans': `'PingFang SC','Hiragino Sans GB','Noto Sans SC',${LATIN_TAIL},sans-serif`,
+  ko: `'Apple SD Gothic Neo','Noto Sans KR','PingFang TC',${LATIN_TAIL},sans-serif`,
+};
+
+function previewFontStack(category, script) {
   if (category === 'serif') {
+    if (script === 'ko') return "'AppleMyungjo','Apple SD Gothic Neo','Noto Serif KR',Georgia,serif";
+    if (script === 'zh-Hans') return "'Songti SC','Noto Serif SC','Songti TC',Georgia,serif";
     return "'Songti TC','Hiragino Mincho ProN','Noto Serif TC',Georgia,serif";
   }
   if (category === 'mono') {
+    if (script === 'ko') return "'SF Mono',Menlo,'Apple SD Gothic Neo',monospace";
+    if (script === 'zh-Hans') return "'SF Mono',Menlo,'PingFang SC',monospace";
     return "'SF Mono',Menlo,'PingFang TC',monospace";
   }
+  if (script === 'ko' || script === 'zh-Hans') return TEXT_STACK[script];
   return "'PingFang TC','Hiragino Sans','Noto Sans TC',system-ui,-apple-system,'Segoe UI',sans-serif";
 }
 
 function buildFontOgSvg(slug, d) {
   const titleEn = d.name.en;
-  const titleZh = d.name.zh && d.name.zh !== d.name.en ? d.name.zh : '';
-  const displayTitle = titleZh ? `${titleEn} · ${titleZh}` : titleEn;
+  const native = nativeName(d);
+  const titleNative = native.text && native.text !== titleEn ? native.text : '';
+  const displayTitle = titleNative ? `${titleEn} · ${titleNative}` : titleEn;
+  // 標題與設計師列的字體堆疊跟著母語名稱的字集走（韓文名要有諺文字形、簡體名用大陸字形）
+  const textStack = TEXT_STACK[native.script] ?? TEXT_STACK['zh-Hant'];
   const titleSize =
     displayTitle.length > 30 ? 48 : displayTitle.length > 22 ? 58 : displayTitle.length > 16 ? 66 : 74;
 
@@ -116,12 +156,12 @@ function buildFontOgSvg(slug, d) {
   </g>
 
   <!-- Font title & metadata -->
-  <text x="72" y="210" font-family="'PingFang TC','Hiragino Sans','Noto Sans TC',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="${titleSize}" font-weight="800" fill="#1a1a1a" letter-spacing="-1">${escXml(displayTitle)}</text>
-  <text x="72" y="264" font-family="'PingFang TC','Hiragino Sans','Noto Sans TC',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="24" fill="#5c574f">${escXml(metaLine)}</text>
+  <text x="72" y="210" font-family="${textStack}" font-size="${titleSize}" font-weight="800" fill="#1a1a1a" letter-spacing="-1">${escXml(displayTitle)}</text>
+  <text x="72" y="264" font-family="${textStack}" font-size="24" fill="#5c574f">${escXml(metaLine)}</text>
 
   <!-- Specimen preview card -->
   <rect x="72" y="302" width="1056" height="214" rx="22" fill="#ffffff" stroke="#e4ddd0" stroke-width="2"/>
-  <text x="600" y="424" text-anchor="middle" font-family="${previewFontStack(d.category)}" font-size="${previewSize}" font-weight="600" fill="#1a1a1a">${escXml(rawPreview)}</text>
+  <text x="600" y="424" text-anchor="middle" font-family="${previewFontStack(d.category, primaryCjk(d))}" font-size="${previewSize}" font-weight="600" fill="#1a1a1a">${escXml(rawPreview)}</text>
   <text x="108" y="344" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="16" font-weight="700" fill="#b47114" letter-spacing="1.2">SPECIMEN PREVIEW</text>
   <text x="1092" y="492" text-anchor="end" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="17" fill="#7a746a">freefontsforwork.com/font/${escXml(slug)}/</text>
 

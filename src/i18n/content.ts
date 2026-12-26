@@ -27,7 +27,7 @@ interface GuideSection {
   items: GuideItem[];
 }
 
-/** About 頁 FAQ（三語系） */
+/** About 頁 FAQ（五語系） */
 export const faqs: Record<Locale, QA[]> = {
   'zh-Hant': [
     {
@@ -74,12 +74,42 @@ export const faqs: Record<Locale, QA[]> = {
       a: 'カードのライセンスバッジをクリックすると解説ページへ、「フォントを入手」で公式ページへ進み、最新の条件を確認できます。',
     },
   ],
+  'zh-Hans': [
+    {
+      q: '这里的字体都可以免费商用吗？',
+      a: '是的。本站只收录确认为免费商用授权的字体（大多为 SIL OFL 或 Apache-2.0）。任何“商用需付费”或“仅限个人免费”的字体都不会出现在这里。',
+    },
+    {
+      q: '字体文件存放在哪里？我要怎么在自己的网站上使用？',
+      a: '本站不转存字体文件，而是通过 Google Fonts 与官方 CDN 加载。你可以通过每款字体的“获取字体”链接前往官方来源下载，或获取嵌入代码。以 Google Fonts 为例，在网页中加入下面两段即可：',
+      code: '<!-- 放在 <head> 里 -->\n<link rel="stylesheet"\n  href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC&display=swap">\n\n/* CSS */\nbody { font-family: "Noto Sans SC", sans-serif; }',
+    },
+    {
+      q: '怎么确认某款字体真的可以商用？',
+      a: '点击字体卡片上的授权标签会前往授权说明页；再点“获取字体”前往官方页面，即可查看最新授权条款。',
+    },
+  ],
+  ko: [
+    {
+      q: '여기 있는 폰트는 모두 상업적으로 무료로 쓸 수 있나요?',
+      a: '네. 이 사이트는 상업적 이용이 무료라고 확인된 폰트(대부분 SIL OFL 또는 Apache-2.0)만 소개해요. 상업적으로 쓰려면 비용이 드는 폰트나 ‘개인 사용만 무료’인 폰트는 싣지 않아요.',
+    },
+    {
+      q: '폰트 파일은 어디에 있나요? 내 사이트에서 쓰려면 어떻게 하나요?',
+      a: '이 사이트는 폰트 파일을 따로 호스팅하지 않고 Google Fonts와 공식 CDN에서 불러와요. 각 폰트의 ‘폰트 받기’ 링크로 공식 출처에 가서 내려받거나 임베드 코드를 가져오세요. Google Fonts라면 페이지에 아래 두 가지만 추가하면 돼요.',
+      code: '<!-- <head> 안에 넣기 -->\n<link rel="stylesheet"\n  href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap">\n\n/* CSS */\nbody { font-family: "Noto Sans KR", sans-serif; }',
+    },
+    {
+      q: '폰트를 정말 상업적으로 써도 되는지 어떻게 확인하나요?',
+      a: '폰트 카드의 라이선스 배지를 누르면 라이선스 안내 페이지로 이동해요. ‘폰트 받기’를 누르면 공식 페이지에서 최신 조건을 확인할 수 있어요.',
+    },
+  ],
 };
 
-/** About 頁介紹段落（三語系，聚焦本站提供的服務與價值） */
+/** About 頁介紹段落（五語系，聚焦本站提供的服務與價值） */
 export const aboutIntro: Record<Locale, string[]> = {
   'zh-Hant': [
-    '本站是一個精選「免費商用」中英文字體的字庫。我們只收錄確認可免費用於商業用途的字體，替你把授權這關先把好，讓你不必再一款一款查證是否踩雷。',
+    '本站是一個精選「免費商用」中日韓英字體的字庫。我們只收錄確認可免費用於商業用途的字體，替你把授權這關先把好，讓你不必再一款一款查證是否踩雷。',
     '除了瀏覽字體，你還能點進任一款字體，在一個真實的示範網站裡看它套用在各種字級、字重、字距與行高下的實際樣子，也看得到它用在介面元件、數字與表格時的表現——所見即所得，挑字更有把握。',
   ],
   en: [
@@ -87,15 +117,23 @@ export const aboutIntro: Record<Locale, string[]> = {
     'Beyond browsing, you can open any font inside a real demo site to see it across sizes, weights, letter-spacing and line-height — plus how it holds up in interface elements, numerals and tables. What you see is what you get, so you can pick with confidence.',
   ],
   ja: [
-    '本サイトは「商用無料」の日本語・中国語・欧文フォントを厳選したライブラリです。商用利用可と確認できたフォントだけを掲載し、ライセンス確認の手間を肩代わりします。一つずつ地雷を踏まないか調べる必要はありません。',
+    '本サイトは「商用無料」の日本語・中国語・韓国語・欧文フォントを厳選したライブラリです。商用利用可と確認できたフォントだけを掲載し、ライセンス確認の手間を肩代わりします。一つずつ地雷を踏まないか調べる必要はありません。',
     '閲覧だけでなく、任意のフォントを実際のデモサイトで開き、各文字サイズ・ウェイト・字間・行間での見え方を確認できます。UI パーツや数字・表組みでの見え方まで確認可能。見たままが結果なので、安心して選べます。',
+  ],
+  'zh-Hans': [
+    '本站是一个精选“免费商用”中日韩英字体的字体库。我们只收录确认可以免费用于商业用途的字体，先替你把好授权这一关，你不必再一款一款地查证会不会踩雷。',
+    '除了浏览字体，你还可以点进任意一款字体，在一个真实的演示网站里查看它在各种字号、字重、字间距与行高下的实际效果，也能看到它用在界面组件、数字与表格中的表现——所见即所得，挑选字体更有把握。',
+  ],
+  ko: [
+    '이 사이트는 ‘상업용 무료’ 한글·중국어·일본어·영문 폰트를 엄선한 라이브러리예요. 상업적 이용이 무료라고 확인된 폰트만 소개하니, 라이선스를 하나하나 확인하며 문제가 생기지 않을까 걱정하지 않아도 돼요.',
+    '폰트를 둘러보는 것은 물론, 원하는 폰트를 실제 데모 사이트에서 열어 다양한 크기, 웨이트, 자간, 행간에서 어떻게 보이는지 확인할 수 있어요. UI 요소와 숫자, 표에서의 모습까지 보이는 그대로 확인할 수 있으니 자신 있게 고를 수 있어요.',
   ],
 };
 
-/** About 頁「本站服務」清單（三語系） */
+/** About 頁「本站服務」清單（五語系） */
 export const aboutServices: Record<Locale, Service[]> = {
   'zh-Hant': [
-    { icon: 'i-ph:cards', title: '字體庫即時預覽', desc: '以卡片瀏覽數十款可免費商用的中英字體，捲到哪就即時預覽到哪，還能依分類、字集與關鍵字篩選。' },
+    { icon: 'i-ph:cards', title: '字體庫即時預覽', desc: '以卡片瀏覽數十款可免費商用的中日韓英字體，捲到哪就即時預覽到哪，還能依分類、字集與關鍵字篩選。' },
     { icon: 'i-ph:browser', title: '示範網站 Demo', desc: '點進任一字體，在一個假的示範網站看它套用在各種字級、字重、字距與行高下的效果，也看得到介面元件、數字與表格的表現。' },
     { icon: 'i-ph:stack', title: '字體組合器', desc: '把多款字體拼成一組 font-family，看看中英夾雜時排列順序如何影響呈現，並可一鍵複製 CSS。' },
     { icon: 'i-ph:seal-check', title: '授權說明', desc: '一次搞懂 OFL、Apache、CC 等常見授權，附懶人包與常見誤區，讓你安心把字體用在商業專案上。' },
@@ -112,10 +150,22 @@ export const aboutServices: Record<Locale, Service[]> = {
     { icon: 'i-ph:stack', title: 'フォント組み合わせ', desc: '複数フォントを一つの font-family に組み立て、和欧混植で並び順が与える影響を確認、CSS をワンクリックでコピー。' },
     { icon: 'i-ph:seal-check', title: 'ライセンス解説', desc: 'OFL・Apache・CC などを要点と誤解ポイント付きで一気に理解。商用プロジェクトでも安心して使えます。' },
   ],
+  'zh-Hans': [
+    { icon: 'i-ph:cards', title: '字体库实时预览', desc: '以卡片形式浏览数十款可免费商用的中日韩英字体，滚动到哪里就实时预览到哪里，还能按分类、字符集与关键词筛选。' },
+    { icon: 'i-ph:browser', title: '演示网站 Demo', desc: '点进任意一款字体，在一个模拟网站中查看它在各种字号、字重、字间距与行高下的效果，也能看到界面组件、数字与表格的表现。' },
+    { icon: 'i-ph:stack', title: '字体组合器', desc: '把多款字体拼成一组 font-family，看看中英混排时排列顺序如何影响显示效果，还能一键复制 CSS。' },
+    { icon: 'i-ph:seal-check', title: '授权说明', desc: '一次弄懂 OFL、Apache、CC 等常见授权，附有要点总结与常见误区，让你放心地把字体用在商业项目中。' },
+  ],
+  ko: [
+    { icon: 'i-ph:cards', title: '실시간 폰트 미리보기', desc: '상업용 무료 한글·중국어·일본어·영문 폰트 수십 종을 카드로 둘러보세요. 스크롤하는 대로 바로 미리 보이고, 카테고리·지원 문자·키워드로 걸러 볼 수 있어요.' },
+    { icon: 'i-ph:browser', title: '데모 사이트 미리보기', desc: '원하는 폰트를 가상 웹사이트에서 열어 다양한 크기, 웨이트, 자간, 행간에서의 모습과 UI 요소, 숫자, 표에서의 표현까지 확인하세요.' },
+    { icon: 'i-ph:stack', title: '폰트 조합기', desc: '여러 폰트를 하나의 font-family로 조합해, 한글과 영문을 섞었을 때 순서가 어떤 차이를 만드는지 확인하고 CSS를 클릭 한 번으로 복사하세요.' },
+    { icon: 'i-ph:seal-check', title: '라이선스 안내', desc: 'OFL, Apache, CC 등 자주 쓰이는 라이선스를 핵심 요약, 흔한 오해와 함께 한 번에 이해하고 상업 프로젝트에 안심하고 쓰세요.' },
+  ],
 };
 
 /**
- * 使用說明頁的內容（三語系）。
+ * 使用說明頁的內容（五語系）。
  *
  * 收錄的原則：**只寫「不講就不會知道」的事**。畫面上已經有文字標示的功能
  * （例如「排序」下拉、「取得字型」按鈕）不必重複，這裡專注在隱藏的網址參數、
@@ -163,7 +213,7 @@ export const guideSections: Record<Locale, GuideSection[]> = {
         },
         {
           title: '樣本語言可以切換',
-          desc: '若這套字同時支援多種語言，上方會出現語言切換鈕，可以看它排日文、繁中或英文的效果。只支援一種語言時就不會顯示。',
+          desc: '若這套字同時支援多種語言，上方會出現語言切換鈕，可以看它排繁中、簡中、日文、韓文或英文的效果。只支援一種語言時就不會顯示。',
         },
         {
           title: '一鍵複製嵌入語法',
@@ -287,7 +337,7 @@ export const guideSections: Record<Locale, GuideSection[]> = {
         },
         {
           title: 'Switch the sample language',
-          desc: 'If a typeface covers more than one language, buttons appear to switch the sample between Japanese, Traditional Chinese and English. Single-language fonts show no switcher.',
+          desc: 'If a typeface covers more than one language, buttons appear to switch the sample between Traditional Chinese, Simplified Chinese, Japanese, Korean and English. Single-language fonts show no switcher.',
         },
         {
           title: 'Copy the embed code',
@@ -411,7 +461,7 @@ export const guideSections: Record<Locale, GuideSection[]> = {
         },
         {
           title: 'サンプル言語の切り替え',
-          desc: '複数言語に対応したフォントでは、日本語・繁体字中国語・英語を切り替えるボタンが表示されます。1 言語のみの場合は表示されません。',
+          desc: '複数言語に対応したフォントでは、繁体字中国語・簡体字中国語・日本語・韓国語・英語を切り替えるボタンが表示されます。1 言語のみの場合は表示されません。',
         },
         {
           title: '埋め込みコードをコピー',
@@ -494,9 +544,257 @@ export const guideSections: Record<Locale, GuideSection[]> = {
       ],
     },
   ],
+  'zh-Hans': [
+    {
+      icon: 'i-ph:cards',
+      title: '字体库（首页）',
+      items: [
+        {
+          title: '分类与字符集是“单选”',
+          desc: '两排标签看起来像是可以多选，其实每一排同时只有一个生效。点另一个标签就会切换过去，点“全部”则取消这一排的筛选。',
+          note: '两排之间是“且”的关系：可以同时限定“等宽”和“简中”。',
+        },
+        {
+          title: '预览文字可以换成你自己的文字',
+          desc: '搜索框下方那个输入框不是搜索，而是“预览文字”。输入什么，所有卡片就用什么文字显示，方便直接看看你的品牌名或标语长什么样。',
+          note: '停止输入约 0.5 秒后才会应用（避免每输入一个字就发一次请求）；屏幕外的卡片会等你滚动到时才更新，并不是坏了。',
+        },
+        {
+          title: '筛选结果可以直接分享或加入书签',
+          desc: '每次筛选、搜索、排序，网址都会随之更新。把当前网址复制给别人，对方打开看到的就是同一份列表。',
+        },
+        {
+          title: '整张卡片都是链接',
+          desc: '不用特意对准字体名称，点击卡片上任何空白处都能进入字体详情页。',
+          note: '右上角的星星是例外——点它是加入收藏，不会跳转页面。',
+        },
+        {
+          title: '字体是滚动到才加载的',
+          desc: '为了让首页打开得更快，每张卡片的字体都要等到快进入屏幕时才下载。所以快速滚动时，偶尔会看到字体从默认样式“换”成正确的样式。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:browser',
+      title: '字体详情页',
+      items: [
+        {
+          title: '演示网站是用来看排版效果的',
+          desc: '页面中间那个模拟的浏览器窗口里有导航栏、按钮、表单、表格与数字，用来查看这款字体在真实界面中的样子。',
+          note: '里面的按钮和表单都是静态样本，点击不会有反应，这是有意为之。',
+        },
+        {
+          title: '样本语言可以切换',
+          desc: '如果这款字体支持多种语言，上方会出现语言切换按钮，可以查看它排繁体中文、简体中文、日文、韩文或英文的效果。只支持一种语言时则不会显示。',
+        },
+        {
+          title: '一键复制嵌入代码',
+          desc: '页面下方有现成的 HTML `<link>` 与 CSS `font-family` 两段代码，各带一个复制按钮，粘贴到项目里就能用。',
+        },
+        {
+          title: '上一个／下一个会循环',
+          desc: '底部的上一个／下一个按钮按固定顺序在所有字体之间循环，到最后一款会回到第一款。',
+          note: '这个顺序与你在首页做的筛选无关，是全站固定的顺序。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:stack',
+      title: '字体组合器',
+      items: [
+        {
+          title: '它是做什么的',
+          desc: '把多款字体叠成一组 font-family。浏览器排每一个字时，会在列表中从左到右找“第一个包含这个字的字体”来用——所以顺序会直接改变中英混排时的样子。',
+          note: '常见做法是“拉丁字体在前、中文字体在后”：英文数字用漂亮的拉丁字形，中文自动回退到中文字体。',
+        },
+        {
+          title: '预览区可以直接输入',
+          desc: '中间那块大字区域是可编辑的，点进去就能改成你自己的文案，下方两栏对照会实时跟着变。',
+        },
+        {
+          title: '用箭头调整顺序',
+          desc: '右侧列表每一行都有上移、下移、移除三个小按钮。这里不支持拖拽。',
+        },
+        {
+          title: '组合可以通过网址分享',
+          desc: '你的字体栈会实时写进网址，点击“分享这个组合”就能复制链接，对方打开会看到一模一样的字体顺序。',
+          note: '字号与字重不会写进网址，只有字体顺序会。',
+        },
+        {
+          title: '快速示例会覆盖现有组合',
+          desc: '两个示例按钮会直接替换你当前排好的字体栈，而不是追加上去。',
+        },
+        {
+          title: '字号滑块只影响上方预览',
+          desc: '下方“顺序对照”的两栏使用固定字号，方便你专心比较字形差异。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:star',
+      title: '我感兴趣（收藏）',
+      items: [
+        {
+          title: '收藏只保存在你的浏览器里',
+          desc: '不需要注册，也不会上传，收藏清单保存在这台设备的浏览器中。换设备、换浏览器或清除浏览数据就会消失。',
+          note: '在同一个浏览器里打开多个标签页时，收藏会实时同步。',
+        },
+        {
+          title: '收藏两款以上才能左右对比',
+          desc: '收藏页下半部分可以挑两款字体并排，套用同一份演示内容、整页一起滚动，左右段落始终对齐，很适合做最后的取舍。',
+        },
+        {
+          title: '对比的语言选项会自动收窄',
+          desc: '样本语言只会列出“两款字体都支持”的语言。所以换了字体之后，某些语言按钮可能会消失。',
+        },
+        {
+          title: '清空要点两次',
+          desc: '“清空收藏”第一次点击会变成“确定清空？”，再点一次才会真正清除；5 秒内没有操作就会自动取消。',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:gear',
+      title: '全站设置',
+      items: [
+        {
+          title: '深色／浅色主题',
+          desc: '默认跟随你的系统设置。只要手动点过一次右上角的主题按钮，之后就以你的选择为准。',
+        },
+        {
+          title: '语言',
+          desc: '第一次从首页进入时，会根据浏览器语言自动跳转到对应的版本。只要通过右上角菜单手动选过一次语言，之后就不会再自动切换。',
+        },
+      ],
+    },
+  ],
+  ko: [
+    {
+      icon: 'i-ph:cards',
+      title: '폰트 목록(홈)',
+      items: [
+        {
+          title: '카테고리와 지원 문자는 하나만 선택돼요',
+          desc: '두 줄의 태그는 여러 개를 고를 수 있을 것처럼 보이지만, 각 줄에서는 항상 하나만 적용돼요. 다른 태그를 누르면 그쪽으로 바뀌고, ‘전체’를 누르면 그 줄의 필터가 해제돼요.',
+          note: '두 줄은 AND 조건이에요. ‘고정폭’이면서 ‘한글’을 지원하는 폰트처럼 함께 지정할 수 있어요.',
+        },
+        {
+          title: '미리보기 문구를 원하는 글자로 바꿀 수 있어요',
+          desc: '검색창 아래 입력란은 검색이 아니라 ‘미리보기 문구’예요. 입력한 글자가 모든 카드에 그대로 표시되니, 브랜드 이름이나 슬로건이 폰트마다 어떻게 보이는지 바로 확인할 수 있어요.',
+          note: '입력을 멈추고 약 0.5초 뒤에 적용돼요(글자를 칠 때마다 요청이 가지 않도록). 화면 밖 카드는 스크롤해서 보일 때 업데이트되니 고장이 아니에요.',
+        },
+        {
+          title: '필터 결과를 그대로 공유할 수 있어요',
+          desc: '필터, 검색, 정렬을 바꿀 때마다 URL이 업데이트돼요. 그 URL을 보내면 상대방도 같은 목록을 볼 수 있어요.',
+        },
+        {
+          title: '카드 전체가 링크예요',
+          desc: '폰트 이름을 정확히 누를 필요 없이, 카드의 아무 곳이나 누르면 상세 페이지로 이동해요.',
+          note: '오른쪽 위의 별표만 예외예요. 누르면 관심 목록에 추가되고 페이지는 이동하지 않아요.',
+        },
+        {
+          title: '폰트는 스크롤할 때 불러와요',
+          desc: '홈을 가볍게 유지하려고 각 카드는 화면에 가까워질 때 폰트를 내려받아요. 빠르게 스크롤하면 잠깐 기본 폰트로 보이다가 원래 폰트로 바뀌는 모습이 보일 수 있어요.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:browser',
+      title: '폰트 상세 페이지',
+      items: [
+        {
+          title: '데모 사이트로 실제 레이아웃을 확인하세요',
+          desc: '가상 브라우저 창 안에 내비게이션, 버튼, 입력 폼, 표, 숫자가 들어 있어 실제 화면에서 폰트가 어떻게 보이는지 판단할 수 있어요.',
+          note: '버튼과 입력란은 일부러 만든 정적인 샘플이라 눌러도 반응하지 않아요.',
+        },
+        {
+          title: '샘플 언어를 바꿀 수 있어요',
+          desc: '여러 언어를 지원하는 폰트라면 번체 중국어, 간체 중국어, 일본어, 한국어, 영어 샘플을 오가는 버튼이 나타나요. 한 가지 언어만 지원하는 폰트에는 표시되지 않아요.',
+        },
+        {
+          title: '임베드 코드를 복사하세요',
+          desc: '페이지 아래쪽에 HTML `<link>`와 CSS `font-family` 코드가 준비되어 있고, 각각 복사 버튼이 있어요.',
+        },
+        {
+          title: '이전 / 다음은 한 바퀴 돌아요',
+          desc: '아래쪽 버튼은 모든 폰트를 정해진 순서로 돌며, 마지막 폰트 다음에는 첫 번째 폰트로 돌아가요.',
+          note: '이 순서는 사이트 공통이며, 홈에서 적용한 필터와는 상관없어요.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:stack',
+      title: '폰트 조합기',
+      items: [
+        {
+          title: '무엇을 하는 도구인가요',
+          desc: '여러 폰트를 하나의 font-family로 쌓아요. 브라우저는 글자마다 목록을 왼쪽부터 훑어 ‘그 글자를 가진 첫 번째 폰트’를 쓰기 때문에, 순서에 따라 한글과 라틴 문자가 섞인 글의 모양이 달라져요.',
+          note: '보통은 라틴 폰트를 먼저, CJK 폰트를 나중에 둬요. 라틴 문자는 더 다듬어진 라틴 디자인으로 표시되고, 한글·한자는 CJK 폰트로 자동 폴백돼요.',
+        },
+        {
+          title: '미리보기를 직접 편집할 수 있어요',
+          desc: '가운데 큰 글자 영역은 클릭해서 바로 입력할 수 있어요. 원하는 문구로 바꾸면 아래 두 칸의 비교도 즉시 따라 바뀌어요.',
+        },
+        {
+          title: '순서는 화살표로 바꿔요',
+          desc: '목록의 각 줄에 위로, 아래로, 삭제 버튼이 있어요. 드래그 앤 드롭은 지원하지 않아요.',
+        },
+        {
+          title: '조합을 URL로 공유할 수 있어요',
+          desc: '조합한 내용은 바로 URL에 반영돼요. ‘이 조합 공유하기’로 링크를 복사하면 상대방도 똑같은 순서로 열 수 있어요.',
+          note: 'URL에는 폰트 순서만 들어가고, 크기와 웨이트는 포함되지 않아요.',
+        },
+        {
+          title: '빠른 예시는 현재 조합을 덮어써요',
+          desc: '두 예시 버튼은 지금까지 조합한 내용에 추가되는 게 아니라 통째로 바꿔요.',
+        },
+        {
+          title: '크기 슬라이더는 미리보기에만 적용돼요',
+          desc: '아래 두 칸의 비교는 글자 모양의 차이에 집중할 수 있도록 크기가 고정되어 있어요.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:star',
+      title: '관심 목록',
+      items: [
+        {
+          title: '관심 목록은 브라우저에만 저장돼요',
+          desc: '가입도 업로드도 필요 없어요. 목록은 이 기기의 브라우저에 저장되므로, 기기나 브라우저를 바꾸거나 인터넷 사용 기록을 삭제하면 사라져요.',
+          note: '같은 브라우저의 여러 탭 사이에서는 바로 동기화돼요.',
+        },
+        {
+          title: '두 개 이상 별표하면 나란히 비교할 수 있어요',
+          desc: '폰트를 두 개 이상 별표하면 1:1 비교를 할 수 있어요. 같은 데모 내용을 좌우에 놓고 함께 스크롤하니 단락이 항상 맞춰져요.',
+        },
+        {
+          title: '언어 선택지는 자동으로 좁혀져요',
+          desc: '샘플 언어에는 ‘두 폰트가 모두 지원하는 언어’만 표시돼요. 한쪽 폰트를 바꾸면 일부 언어 버튼이 사라질 수 있어요.',
+        },
+        {
+          title: '목록 비우기는 두 번 눌러야 해요',
+          desc: '‘목록 비우기’를 처음 누르면 ‘정말 비울까요?’로 바뀌고, 한 번 더 눌러야 실제로 비워져요. 5초 동안 아무 동작이 없으면 원래대로 돌아가요.',
+        },
+      ],
+    },
+    {
+      icon: 'i-ph:gear',
+      title: '사이트 설정',
+      items: [
+        {
+          title: '다크 / 라이트 테마',
+          desc: '기본적으로 시스템 설정을 따라요. 오른쪽 위 테마 버튼을 한 번 누르면 그다음부터는 직접 고른 테마가 우선이에요.',
+        },
+        {
+          title: '언어',
+          desc: '처음 홈에 들어오면 브라우저 언어에 맞는 버전으로 자동 이동해요. 메뉴에서 언어를 한 번 직접 고르면 이후로는 자동으로 바뀌지 않아요.',
+        },
+      ],
+    },
+  ],
 };
 
-/** 授權頁「常見誤區」（三語系） */
+/** 授權頁「常見誤區」（五語系） */
 export const misconceptions: Record<Locale, QA[]> = {
   'zh-Hant': [
     {
@@ -552,6 +850,42 @@ export const misconceptions: Record<Locale, QA[]> = {
       a: 'はい。Google Fonts のフォントはすべてオープンソースライセンス（多くは OFL または Apache-2.0）で、商用利用が無料です。',
     },
   ],
+  'zh-Hans': [
+    {
+      q: '“个人免费”就等于“可以商用”吗？',
+      a: '不是。很多字体标榜个人免费，但商用需要另外付费购买授权。务必看清楚授权条款中是否明确允许商业使用。',
+    },
+    {
+      q: '用免费字体排版做出的成品，可以拿去卖吗？',
+      a: '可以。OFL、Apache、CC0 等授权限制的是“字体文件本身”的分发，你用字体排出来的海报、商品、网站内容都可以自由商用。',
+    },
+    {
+      q: 'OFL 字体可以单独打包出售吗？',
+      a: '不行。OFL 明确禁止单独售卖字体文件，但可以随你的产品或文档一起分发，并保留授权声明。',
+    },
+    {
+      q: 'Google Fonts 上的字体都能商用吗？',
+      a: '可以。Google Fonts 收录的字体均采用开源授权（大多为 OFL 或 Apache-2.0），全部可以免费商用。',
+    },
+  ],
+  ko: [
+    {
+      q: '‘개인 사용 무료’면 상업적으로 써도 되나요?',
+      a: '아니요. 개인 사용은 무료지만 상업적으로 쓰려면 별도의 유료 라이선스가 필요한 폰트가 많아요. 라이선스 조건에 상업적 이용이 명시적으로 허용되어 있는지 꼭 확인하세요.',
+    },
+    {
+      q: '무료 폰트로 만든 결과물을 팔아도 되나요?',
+      a: '네. OFL, Apache, CC0 같은 라이선스가 제한하는 것은 ‘폰트 파일 자체’의 배포예요. 폰트로 조판한 포스터, 상품, 웹 콘텐츠는 자유롭게 상업적으로 이용할 수 있어요.',
+    },
+    {
+      q: 'OFL 폰트만 따로 팔 수 있나요?',
+      a: '아니요. OFL은 폰트 파일만 단독으로 판매하는 것을 명시적으로 금지해요. 다만 제품이나 문서에 포함해 배포하는 것은 가능하며, 이때 라이선스 고지를 유지해야 해요.',
+    },
+    {
+      q: 'Google Fonts의 폰트는 모두 상업적으로 쓸 수 있나요?',
+      a: '네. Google Fonts의 폰트는 모두 오픈소스 라이선스(대부분 OFL 또는 Apache-2.0)라서 상업적으로 무료로 쓸 수 있어요.',
+    },
+  ],
 };
 
 export interface PolicySection {
@@ -570,45 +904,54 @@ export interface PrivacyCopy {
   contactLinkLabel: string;
 }
 
-/** 隱私權政策頁內容（三語系） */
+/** 隱私權政策頁內容（五語系） */
 export const privacyContent: Record<Locale, PrivacyCopy> = {
   'zh-Hant': {
     title: '隱私權政策',
     metaDesc:
-      '了解 Free Fonts for Work 如何處理瀏覽資料、本機儲存空間（localStorage）、Vercel Web Analytics 與第三方字體 CDN 連線。',
-    lead: 'Free Fonts for Work 是純靜態網站，沒有會員帳號、不設定追蹤型 Cookie，也不收集個人身份資訊。以下透明說明你瀏覽本站時發生的所有資料與網路連線。',
+      '了解 Free Fonts for Work 如何處理瀏覽資料、Cookie、本機儲存空間（localStorage）、Vercel Web Analytics、經你同意才啟用的 Google Analytics，以及第三方字體 CDN 連線。',
+    lead: 'Free Fonts for Work 是純靜態網站，沒有會員帳號，也不使用廣告 Cookie；分析用的 Cookie 只有在你於 Cookie 橫幅按下「同意」後才會設定。以下透明說明你瀏覽本站時發生的所有資料處理與網路連線。',
     updatedLabel: '最後更新',
-    updatedDate: '2026-12-05',
+    updatedDate: '2026-12-26',
     sections: [
       {
         title: '1. 我們不收集的資料',
         body: [
-          '本站沒有註冊或登入機制、沒有後端資料庫，也不會在你的瀏覽器中植入跨站廣告追蹤 Cookie。',
+          '本站沒有註冊或登入機制、沒有後端資料庫，也不會在你的瀏覽器中植入跨站廣告追蹤 Cookie。我們不建立使用者輪廓、不販售個人資料；分析用的 Cookie 只有在你同意後才會設定（見第 3 節）。',
         ],
       },
       {
         title: '2. 匿名流量統計（Vercel Web Analytics）',
         body: [
-          '本站使用 Vercel Web Analytics 統計頁面瀏覽量與基本互動事件（例如複製嵌入語法、點擊取得字體與收藏次數），協助我們了解哪些字體與功能最有幫助。',
-          'Vercel Web Analytics 為無 Cookie（cookieless）統計服務，不跨站追蹤個別訪客，僅提供彙總後的匿名數據。',
+          '本站使用 Vercel Web Analytics 統計頁面瀏覽量與基本互動事件（複製嵌入語法、點擊「取得字體」、收藏字體，以及在字體組合器複製或分享組合），協助我們了解哪些字體與功能最有幫助。',
+          'Vercel Web Analytics 為無 Cookie（cookieless）統計服務，不跨站追蹤個別訪客，僅提供彙總後的匿名數據。它不設定 Cookie，因此不受 Cookie 橫幅中的選擇影響。',
         ],
       },
       {
-        title: '3. 本機儲存空間（localStorage 與 sessionStorage）',
+        title: '3. Google Analytics（僅在你同意後啟用）',
         body: [
-          '為了記住你的介面偏好，本站會在你的瀏覽器本機儲存以下項目：深色／淺色主題（theme）、手動選擇的語系（lang）、單次工作階段語系自動導向標記（langRedirected），以及你的「我有興趣」字體清單（fav-fonts）。',
+          '本站也使用 Google Analytics 4，但只有在你於 Cookie 橫幅按下「同意」後才會啟用。在你同意之前，或你選擇拒絕時，本站不會載入 Google Analytics 的程式、不會傳送任何資料給 Google Analytics，也不會設定任何 Google Analytics Cookie。這適用於所有訪客，不分地區。',
+          '你同意後，Google Analytics 會設定第一方 Cookie（_ga 與 _ga_<id>）以區分不同訪客，並記錄頁面瀏覽與上述相同的互動事件（複製嵌入語法、點擊「取得字體」、收藏字體，以及在字體組合器複製或分享組合）。Google 會收到頁面網址與標題、來源網址（referrer）、瀏覽器與裝置資訊，以及由 IP 位址推算的大致地理位置；Google Analytics 4 不會儲存 IP 位址。',
+          '廣告相關功能一律關閉：廣告儲存（ad storage）、廣告使用者資料（ad user data）與廣告個人化（ad personalization）一律設為拒絕，未啟用 Google 信號（Google Signals），資料也不會用於廣告投放。',
+          '你可以隨時透過頁尾的「Cookie 設定」連結更改選擇；同意後再改為拒絕，會停止 Google Analytics 並刪除它的 Cookie。你也可以使用 Google 提供的停用瀏覽器外掛程式（tools.google.com/dlpage/gaoptout）。關於 Google 如何處理這些資料，請參閱 Google 官方隱私權政策（policies.google.com/privacy）。',
+        ],
+      },
+      {
+        title: '4. 本機儲存空間（localStorage 與 sessionStorage）',
+        body: [
+          '為了記住你的介面偏好，本站會在你的瀏覽器本機儲存以下項目：深色／淺色主題（theme）、手動選擇的語系（lang）、單次工作階段語系自動導向標記（langRedirected）、你的「我有興趣」字體清單（favorites），以及你在 Cookie 橫幅中的選擇（analytics-consent）。',
           '這些資料僅存在你的裝置上，不會上傳至任何伺服器；清除瀏覽資料即可隨時刪除。',
         ],
       },
       {
-        title: '4. 第三方字體 CDN 連線（Google Fonts 與 emfont）',
+        title: '5. 第三方字體 CDN 連線（Google Fonts 與 emfont）',
         body: [
           '本站不自行託管字型檔。當你瀏覽字體預覽卡片、示範網站或字體組合器時，你的瀏覽器會直接向 Google Fonts（fonts.googleapis.com / fonts.gstatic.com）與 emfont（font.emtech.cc）發送標準 HTTP 請求以載入字體子集。',
           '依照網路通訊協定運作方式，這些第三方 CDN 會收到你的 IP 位址與瀏覽器 User-Agent。關於 Google Fonts 的隱私權說明，請參閱 Google 官方隱私權政策（policies.google.com/privacy）。',
         ],
       },
       {
-        title: '5. 外部連結',
+        title: '6. 外部連結',
         body: [
           '每款字體頁的「取得字體」與授權原文連結皆指向官方來源（如 Google Fonts、GitHub 專案頁或字型開發者網站），該等網站適用各自的隱私權條款。',
         ],
@@ -620,40 +963,49 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
   en: {
     title: 'Privacy Policy',
     metaDesc:
-      'How Free Fonts for Work handles analytics, browser localStorage, and third-party font CDN requests (Google Fonts and emfont).',
-    lead: 'Free Fonts for Work is a fully static website with no user accounts, no tracking cookies, and no personal data collection. Here is a transparent summary of everything that happens when you browse this site.',
+      'How Free Fonts for Work handles analytics (Vercel Web Analytics, plus Google Analytics only if you consent), cookies, browser localStorage, and third-party font CDN requests (Google Fonts and emfont).',
+    lead: 'Free Fonts for Work is a fully static website with no user accounts and no advertising cookies. Analytics cookies are set only if you accept them in the cookie banner. Here is a transparent summary of everything that happens when you browse this site.',
     updatedLabel: 'Last updated',
-    updatedDate: '2026-12-05',
+    updatedDate: '2026-12-26',
     sections: [
       {
         title: '1. Data we do not collect',
         body: [
-          'This site has no registration, login, backend database, or cross-site advertising cookies. We do not build user profiles or sell personal data.',
+          'This site has no registration, login, backend database, or cross-site advertising cookies. We do not build user profiles or sell personal data. Analytics cookies are set only if you accept them (see section 3).',
         ],
       },
       {
         title: '2. Privacy-friendly analytics (Vercel Web Analytics)',
         body: [
-          'We use Vercel Web Analytics to measure aggregate page views and basic feature interactions (such as copying embed code, clicking “Get font”, and starring fonts) so we know what helps visitors most.',
-          'Vercel Web Analytics is cookieless and does not track individuals across websites; we only see aggregated metrics.',
+          'We use Vercel Web Analytics to measure aggregate page views and basic feature interactions (copying embed code, clicking “Get font”, starring fonts, and copying or sharing a stack in the Font Stack Playground) so we know what helps visitors most.',
+          'Vercel Web Analytics is cookieless and does not track individuals across websites; we only see aggregated metrics. Because it sets no cookies, it is not affected by your choice in the cookie banner.',
         ],
       },
       {
-        title: '3. Local browser storage (localStorage & sessionStorage)',
+        title: '3. Google Analytics (only with your consent)',
         body: [
-          'To remember your preferences, this site stores small keys locally in your browser: light/dark theme (theme), selected interface language (lang), a per-session redirect flag (langRedirected), and your Shortlist of starred fonts (fav-fonts).',
+          'We also use Google Analytics 4, but only if you click “Accept” in the cookie banner. Until you do, and if you decline, the Google Analytics script is not loaded, nothing is sent to Google Analytics, and no Google Analytics cookies are set. This applies to every visitor, wherever you are.',
+          'If you accept, Google Analytics sets first-party cookies (_ga and _ga_<id>) to tell visitors apart, and records page views plus the same interactions listed above (copying embed code, “Get font” clicks, starring fonts, and copying or sharing a stack in the Font Stack Playground). Google receives the page URL and title, the referrer, browser and device information, and an approximate location derived from your IP address. Google Analytics 4 does not store IP addresses.',
+          'Advertising features are turned off: ad storage, ad user data and ad personalization are always denied, Google Signals is not enabled, and the data is not used for ad targeting.',
+          'You can change your choice at any time with the “Cookie settings” link in the footer. Declining after you have accepted stops Google Analytics and deletes its cookies. You can also use Google’s opt-out browser add-on (tools.google.com/dlpage/gaoptout). For how Google processes this data, see Google’s Privacy Policy (policies.google.com/privacy).',
+        ],
+      },
+      {
+        title: '4. Local browser storage (localStorage & sessionStorage)',
+        body: [
+          'To remember your preferences, this site stores small keys locally in your browser: light/dark theme (theme), selected interface language (lang), a per-session redirect flag (langRedirected), your Shortlist of starred fonts (favorites), and your choice in the cookie banner (analytics-consent).',
           'These values never leave your device and are never uploaded to any server. Clearing your browser site data removes them immediately.',
         ],
       },
       {
-        title: '4. Third-party font CDNs (Google Fonts & emfont)',
+        title: '5. Third-party font CDNs (Google Fonts & emfont)',
         body: [
           'We do not re-host font files on our own servers. When you preview fonts on cards, demo pages, or the Font Stack Playground, your browser requests subsetted stylesheets and font files directly from Google Fonts (fonts.googleapis.com / fonts.gstatic.com) and emfont (font.emtech.cc).',
           'As with any standard web request, those third-party CDNs receive your IP address and browser User-Agent. For details on how Google handles requests, please review Google’s Privacy Policy (policies.google.com/privacy).',
         ],
       },
       {
-        title: '5. External links',
+        title: '6. External links',
         body: [
           '“Get font” and license links take you directly to official upstream sources (such as Google Fonts, GitHub repositories, or foundry pages), which are governed by their own privacy policies.',
         ],
@@ -665,40 +1017,49 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
   ja: {
     title: 'プライバシーポリシー',
     metaDesc:
-      'Free Fonts for Work におけるアクセス解析、localStorage の利用、および Google Fonts や emfont などの外部フォント CDN 通信について説明します。',
-    lead: 'Free Fonts for Work は完全な静的サイトです。アカウント登録やトラッキング Cookie は使用せず、個人を特定する情報も収集しません。閲覧時に発生するデータ処理と外部通信を以下に明示します。',
+      'Free Fonts for Work におけるアクセス解析（Vercel Web Analytics と、同意いただいた場合のみの Google Analytics）、Cookie、localStorage の利用、Google Fonts や emfont などの外部フォント CDN 通信について説明します。',
+    lead: 'Free Fonts for Work は完全な静的サイトです。アカウント登録はなく、広告用 Cookie も使用しません。アクセス解析用の Cookie は、Cookie バナーで「同意する」を選んだ場合にのみ設定されます。閲覧時に発生するデータ処理と外部通信を以下に明示します。',
     updatedLabel: '最終更新日',
-    updatedDate: '2026-12-05',
+    updatedDate: '2026-12-26',
     sections: [
       {
         title: '1. 収集しない情報',
         body: [
-          '本サイトには会員登録・ログイン機能、バックエンドデータベース、クロスサイト追跡用の広告 Cookie は一切ありません。',
+          '本サイトには会員登録・ログイン機能、バックエンドデータベース、クロスサイト追跡用の広告 Cookie は一切ありません。ユーザープロファイルの作成や個人情報の販売も行いません。アクセス解析用の Cookie は、同意いただいた場合にのみ設定されます（第 3 項参照）。',
         ],
       },
       {
         title: '2. 匿名アクセス解析（Vercel Web Analytics）',
         body: [
-          'どのフォントや機能が役立っているかを把握するため、Vercel Web Analytics を用いてページビューおよび基本的な操作イベント（コードコピー、「フォントを入手」クリック、お気に入り登録など）を集計しています。',
-          'Vercel Web Analytics は Cookie を使用しない（cookieless）解析ツールであり、個人を跨いで追跡せず、集計データのみを扱います。',
+          'どのフォントや機能が役立っているかを把握するため、Vercel Web Analytics を用いてページビューおよび基本的な操作イベント（埋め込みコードのコピー、「フォントを入手」のクリック、お気に入り登録、フォント組み合わせツールでのコピー・共有）を集計しています。',
+          'Vercel Web Analytics は Cookie を使用しない（cookieless）解析ツールであり、サイトを跨いで個人を追跡せず、集計データのみを扱います。Cookie を使用しないため、Cookie バナーでの選択には影響されません。',
         ],
       },
       {
-        title: '3. ブラウザのローカル保存（localStorage / sessionStorage）',
+        title: '3. Google Analytics（同意いただいた場合のみ）',
         body: [
-          '表示設定を保持するため、お使いのブラウザ内にテーマ設定（theme）、選択言語（lang）、セッション内の言語リダイレクト判定（langRedirected）、「気になる」フォント一覧（fav-fonts）を保存します。',
+          '本サイトでは Google Analytics 4 も使用していますが、Cookie バナーで「同意する」を選んだ場合に限ります。同意いただくまで、また拒否された場合は、Google Analytics のスクリプトを読み込まず、Google Analytics へは何も送信せず、Google Analytics の Cookie も設定しません。これは地域を問わず、すべての訪問者に適用されます。',
+          '同意いただいた場合、Google Analytics は訪問者を区別するためにファーストパーティ Cookie（_ga および _ga_<id>）を設定し、ページビューと上記と同じ操作イベント（埋め込みコードのコピー、「フォントを入手」のクリック、お気に入り登録、フォント組み合わせツールでのコピー・共有）を記録します。Google には、ページの URL とタイトル、参照元（リファラー）、ブラウザと端末の情報、IP アドレスから推定されるおおよその地域が送信されます。なお、Google Analytics 4 は IP アドレスを保存しません。',
+          '広告関連の機能は無効にしています。広告ストレージ（ad storage）、広告ユーザーデータ（ad user data）、広告のパーソナライズ（ad personalization）は常に拒否に設定し、Google シグナル（Google Signals）も有効にしていません。データが広告配信に使われることはありません。',
+          '選択はページ下部の「Cookie 設定」リンクからいつでも変更できます。同意後に拒否へ切り替えると、Google Analytics は停止し、その Cookie も削除されます。Google のオプトアウト アドオン（tools.google.com/dlpage/gaoptout）も利用できます。Google によるデータの取り扱いについては Google プライバシーポリシー（policies.google.com/privacy）をご参照ください。',
+        ],
+      },
+      {
+        title: '4. ブラウザのローカル保存（localStorage / sessionStorage）',
+        body: [
+          '表示設定を保持するため、お使いのブラウザ内にテーマ設定（theme）、選択言語（lang）、セッション内の言語リダイレクト判定（langRedirected）、「気になる」フォント一覧（favorites）、Cookie バナーでの選択（analytics-consent）を保存します。',
           'これらのデータはお使いの端末内にのみ保存され、サーバーへ送信されることはありません。ブラウザのサイトデータを消去するといつでも削除できます。',
         ],
       },
       {
-        title: '4. 外部フォント CDN との通信（Google Fonts・emfont）',
+        title: '5. 外部フォント CDN との通信（Google Fonts・emfont）',
         body: [
           '本サイトはフォントファイルを自前で再配布していません。カード一覧、デモサイト、フォント組み合わせツールを表示する際、ブラウザは Google Fonts（fonts.googleapis.com / fonts.gstatic.com）や emfont（font.emtech.cc）から直接フォントのサブセットを取得します。',
           '通常の HTTP 通信の仕組み上、これらの外部 CDN にはお客様の IP アドレスや User-Agent が送信されます。Google の取り扱いについては Google プライバシーポリシー（policies.google.com/privacy）をご参照ください。',
         ],
       },
       {
-        title: '5. 外部リンクについて',
+        title: '6. 外部リンクについて',
         body: [
           '各フォントページの「フォントを入手」およびライセンス原文リンクは、公式配布元（Google Fonts、GitHub リポジトリ、制作者公式サイトなど）へ移動します。移動先サイトのプライバシーポリシーに従ってください。',
         ],
@@ -706,6 +1067,114 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
     ],
     contactPrompt: 'プライバシーに関するご質問がある場合は、お問い合わせページよりご連絡ください。',
     contactLinkLabel: 'お問い合わせ・報告ページへ',
+  },
+  'zh-Hans': {
+    title: '隐私政策',
+    metaDesc:
+      '了解 Free Fonts for Work 如何处理浏览数据、Cookie、本地存储（localStorage）、Vercel Web Analytics、经你同意才启用的 Google Analytics，以及与第三方字体 CDN 的连接。',
+    lead: 'Free Fonts for Work 是纯静态网站，没有用户账号，也不使用广告 Cookie；统计分析用的 Cookie 只有在你点击 Cookie 提示栏中的“同意”后才会设置。下面透明地说明你浏览本站时发生的所有数据处理与网络连接。',
+    updatedLabel: '最后更新',
+    updatedDate: '2026-12-26',
+    sections: [
+      {
+        title: '1. 我们不收集的数据',
+        body: [
+          '本站没有注册或登录机制，没有后端数据库，也不会在你的浏览器中植入跨站广告追踪 Cookie。我们不建立用户画像，也不出售个人信息；统计分析用的 Cookie 只有在你同意后才会设置（见第 3 节）。',
+        ],
+      },
+      {
+        title: '2. 匿名流量统计（Vercel Web Analytics）',
+        body: [
+          '本站使用 Vercel Web Analytics 统计页面浏览量与基本交互事件（复制嵌入代码、点击“获取字体”、收藏字体，以及在字体组合器中复制或分享组合），帮助我们了解哪些字体与功能最有用。',
+          'Vercel Web Analytics 是无 Cookie（cookieless）的统计服务，不会跨站追踪个人访客，只提供汇总后的匿名数据。它不设置 Cookie，因此不受 Cookie 提示栏中选择的影响。',
+        ],
+      },
+      {
+        title: '3. Google Analytics（仅在你同意后启用）',
+        body: [
+          '本站还使用 Google Analytics 4，但只有在你点击 Cookie 提示栏中的“同意”后才会启用。在你同意之前，或者你选择拒绝时，本站不会加载 Google Analytics 脚本，不会向 Google Analytics 发送任何数据，也不会设置任何 Google Analytics Cookie。这一点适用于所有访客，不分地区。',
+          '你同意后，Google Analytics 会设置第一方 Cookie（_ga 和 _ga_<id>）来区分不同访客，并记录页面浏览以及上述相同的交互事件（复制嵌入代码、点击“获取字体”、收藏字体，以及在字体组合器中复制或分享组合）。Google 会收到页面网址与标题、来源页面（referrer）、浏览器与设备信息，以及根据 IP 地址推算的大致地理位置；Google Analytics 4 不会存储 IP 地址。',
+          '广告相关功能全部关闭：广告存储（ad storage）、广告用户数据（ad user data）与广告个性化（ad personalization）始终设为拒绝，未启用 Google 信号（Google Signals），数据也不会用于广告投放。',
+          '你可以随时通过页脚的“Cookie 设置”链接更改选择；同意后再改为拒绝，会停止 Google Analytics 并删除它的 Cookie。你也可以使用 Google 提供的“Google Analytics 停用”浏览器插件（tools.google.com/dlpage/gaoptout）。关于 Google 如何处理这些数据，请参阅 Google 官方隐私政策（policies.google.com/privacy）。',
+        ],
+      },
+      {
+        title: '4. 本地存储（localStorage 与 sessionStorage）',
+        body: [
+          '为了记住你的界面偏好，本站会在你的浏览器本地保存以下项目：深色／浅色主题（theme）、手动选择的语言（lang）、单次会话内的语言自动跳转标记（langRedirected）、你的“我感兴趣”字体清单（favorites），以及你在 Cookie 提示栏中的选择（analytics-consent）。',
+          '这些数据只保存在你的设备上，不会上传到任何服务器；清除浏览数据即可随时删除。',
+        ],
+      },
+      {
+        title: '5. 第三方字体 CDN 连接（Google Fonts 与 emfont）',
+        body: [
+          '本站不自行托管字体文件。当你浏览字体预览卡片、演示网站或字体组合器时，你的浏览器会直接向 Google Fonts（fonts.googleapis.com / fonts.gstatic.com）与 emfont（font.emtech.cc）发送标准 HTTP 请求，以加载字体子集。',
+          '根据网络通信协议的运作方式，这些第三方 CDN 会收到你的 IP 地址与浏览器 User-Agent。关于 Google Fonts 的隐私说明，请参阅 Google 官方隐私政策（policies.google.com/privacy）。',
+        ],
+      },
+      {
+        title: '6. 外部链接',
+        body: [
+          '每款字体页面上的“获取字体”与授权原文链接都指向官方来源（如 Google Fonts、GitHub 项目页或字体开发者网站），这些网站适用各自的隐私条款。',
+        ],
+      },
+    ],
+    contactPrompt: '如果你对本站的隐私说明有任何疑问，欢迎通过联系页面与我们联系。',
+    contactLinkLabel: '前往联系与反馈页面',
+  },
+  ko: {
+    title: '개인정보 처리방침',
+    metaDesc:
+      'Free Fonts for Work가 방문 분석(Vercel Web Analytics, 동의한 경우에만 쓰는 Google Analytics), 쿠키, 브라우저 localStorage, 외부 폰트 CDN(Google Fonts, emfont) 요청을 어떻게 다루는지 안내해요.',
+    lead: 'Free Fonts for Work는 완전한 정적 웹사이트예요. 회원 계정도 광고 쿠키도 없으며, 분석용 쿠키는 쿠키 배너에서 ‘동의’를 눌렀을 때만 설정돼요. 이 사이트를 둘러볼 때 일어나는 데이터 처리와 네트워크 연결을 아래에 투명하게 정리했어요.',
+    updatedLabel: '최종 업데이트',
+    updatedDate: '2026-12-26',
+    sections: [
+      {
+        title: '1. 수집하지 않는 정보',
+        body: [
+          '이 사이트에는 회원가입이나 로그인 기능, 백엔드 데이터베이스가 없고, 여러 사이트를 넘나들며 추적하는 광고 쿠키도 사용하지 않아요. 사용자 프로필을 만들거나 개인정보를 판매하지도 않아요. 분석용 쿠키는 동의한 경우에만 설정돼요(3항 참고).',
+        ],
+      },
+      {
+        title: '2. 개인정보 친화적인 방문 분석(Vercel Web Analytics)',
+        body: [
+          '어떤 폰트와 기능이 가장 도움이 되는지 파악하기 위해 Vercel Web Analytics로 페이지 조회수와 기본적인 기능 사용 이벤트(임베드 코드 복사, ‘폰트 받기’ 클릭, 별표, 폰트 조합기에서의 복사·공유)를 집계해요.',
+          'Vercel Web Analytics는 쿠키를 쓰지 않는(cookieless) 분석 도구로, 여러 웹사이트에 걸쳐 개인을 추적하지 않으며 저희는 집계된 수치만 볼 수 있어요. 쿠키를 쓰지 않기 때문에 쿠키 배너에서의 선택과 관계없이 작동해요.',
+        ],
+      },
+      {
+        title: '3. Google Analytics(동의한 경우에만)',
+        body: [
+          '이 사이트는 Google Analytics 4도 사용하지만, 쿠키 배너에서 ‘동의’를 누른 경우에만 사용해요. 동의하기 전이나 거부한 경우에는 Google Analytics 스크립트를 불러오지 않고, Google Analytics로 아무것도 보내지 않으며, Google Analytics 쿠키도 설정하지 않아요. 이는 지역과 관계없이 모든 방문자에게 똑같이 적용돼요.',
+          '동의하면 Google Analytics가 방문자를 구별하기 위해 퍼스트 파티 쿠키(_ga, _ga_<id>)를 설정하고, 페이지 조회와 위와 같은 기능 사용 이벤트(임베드 코드 복사, ‘폰트 받기’ 클릭, 별표, 폰트 조합기에서의 복사·공유)를 기록해요. Google에는 페이지 URL과 제목, 리퍼러, 브라우저와 기기 정보, IP 주소로 추정한 대략적인 위치가 전달돼요. Google Analytics 4는 IP 주소를 저장하지 않아요.',
+          '광고 관련 기능은 모두 꺼져 있어요. 광고 저장소(ad storage), 광고 사용자 데이터(ad user data), 광고 맞춤설정(ad personalization)은 항상 거부 상태이고, Google 신호 데이터(Google Signals)는 사용하지 않으며, 데이터를 광고 타기팅에 쓰지 않아요.',
+          '선택은 페이지 아래쪽의 ‘쿠키 설정’ 링크에서 언제든지 바꿀 수 있어요. 동의한 뒤 거부로 바꾸면 Google Analytics가 중지되고 관련 쿠키도 삭제돼요. Google의 차단용 브라우저 부가기능(tools.google.com/dlpage/gaoptout)을 사용할 수도 있어요. Google이 데이터를 처리하는 방식은 Google 개인정보 처리방침(policies.google.com/privacy)을 참고하세요.',
+        ],
+      },
+      {
+        title: '4. 브라우저 로컬 저장소(localStorage 및 sessionStorage)',
+        body: [
+          '설정을 기억하기 위해 브라우저에 다음 항목을 저장해요. 다크/라이트 테마(theme), 직접 선택한 인터페이스 언어(lang), 세션 동안의 언어 자동 이동 여부(langRedirected), 별표한 폰트의 관심 목록(favorites), 쿠키 배너에서의 선택(analytics-consent).',
+          '이 값들은 사용자의 기기를 벗어나지 않으며 어떤 서버에도 업로드되지 않아요. 브라우저의 사이트 데이터를 삭제하면 바로 지워져요.',
+        ],
+      },
+      {
+        title: '5. 외부 폰트 CDN 연결(Google Fonts 및 emfont)',
+        body: [
+          '이 사이트는 폰트 파일을 자체 서버에 호스팅하지 않아요. 카드 미리보기, 데모 페이지, 폰트 조합기에서 폰트를 볼 때 브라우저가 Google Fonts(fonts.googleapis.com / fonts.gstatic.com)와 emfont(font.emtech.cc)에 직접 요청해 폰트 서브셋을 불러와요.',
+          '일반적인 웹 요청과 마찬가지로 이 외부 CDN에는 사용자의 IP 주소와 브라우저 User-Agent가 전달돼요. Google이 요청을 처리하는 방식은 Google 개인정보 처리방침(policies.google.com/privacy)을 참고하세요.',
+        ],
+      },
+      {
+        title: '6. 외부 링크',
+        body: [
+          '‘폰트 받기’와 라이선스 링크는 공식 출처(Google Fonts, GitHub 저장소, 폰트 제작사 페이지 등)로 바로 연결되며, 해당 사이트에는 각자의 개인정보 처리방침이 적용돼요.',
+        ],
+      },
+    ],
+    contactPrompt: '이 개인정보 처리방침에 관해 궁금한 점이 있다면 문의 페이지로 연락해 주세요.',
+    contactLinkLabel: '문의 및 제보 페이지로 이동',
   },
 };
 
@@ -729,7 +1198,7 @@ export interface ContactCopy {
   licenseLinkLabel: string;
 }
 
-/** 聯絡與回報頁內容（三語系） */
+/** 聯絡與回報頁內容（五語系） */
 export const contactContent: Record<Locale, ContactCopy> = {
   'zh-Hant': {
     title: '聯絡與回報',
@@ -868,5 +1337,97 @@ export const contactContent: Record<Locale, ContactCopy> = {
     channelFallbackDesc:
       '現在、公開 GitHub リポジトリおよび専用連絡先を整備しています。それまでの間、ライセンス解説ページで掲載基準をご確認いただけます。',
     licenseLinkLabel: 'ライセンス解説を見る',
+  },
+  'zh-Hans': {
+    title: '联系与反馈',
+    metaDesc:
+      '反馈字体授权错误或失效链接、推荐符合 A 级开源授权的免费商用字体，或以字体作者身份联系 Free Fonts for Work。',
+    lead: '发现授权标注有误、下载链接失效，或想推荐一款优质的开源免费商用字体？欢迎通过下方渠道告诉我们。',
+    cards: [
+      {
+        key: 'license',
+        title: '反馈授权错误或失效链接',
+        desc: '我们重视每一条授权信息的准确性。如果发现条款更新、链接失效或字体无法加载，请提供：',
+        checklist: [
+          '字体名称或本站页面网址',
+          '问题说明（例如授权变更、链接 404、缺少字重）',
+          '官方来源或授权原文链接',
+        ],
+      },
+      {
+        key: 'suggest',
+        title: '推荐收录开源字体',
+        desc: '本站目前只收录 A 级开源授权字体，推荐前请先确认符合以下条件：',
+        checklist: [
+          '授权为 SIL OFL 1.1、Apache 2.0、MIT、CC0 或 Ubuntu Font License',
+          '有可公开查询的官方下载页与授权原文页',
+          '支持子集化或分块加载（如 Google Fonts、jsDelivr dynamic-subset、emfont）',
+        ],
+      },
+      {
+        key: 'author',
+        title: '致字体作者与厂商',
+        desc: '如果你是已收录字体的作者或维护者，想更新设计师署名、官方链接、预览文字或授权备注，随时欢迎联系我们协助调整。',
+        checklist: [
+          '字体名称与你希望更新的字段',
+          '官方网站或 GitHub 项目链接',
+        ],
+      },
+    ],
+    channelsTitle: '联系渠道',
+    channelGithub: '在 GitHub 提交 Issue',
+    channelGithubDesc: '适合反馈授权变更、失效链接或公开推荐开源字体。',
+    channelEmail: '发送邮件',
+    channelForm: '填写在线反馈／推荐表单',
+    channelFallbackTitle: '公开反馈与推荐渠道筹备中',
+    channelFallbackDesc:
+      '我们正在整理公开的 GitHub 仓库与专用联系邮箱。在此之前，你也可以先查看授权说明页，了解收录标准。',
+    licenseLinkLabel: '查看授权说明与收录原则',
+  },
+  ko: {
+    title: '문의 및 제보',
+    metaDesc:
+      '폰트 라이선스 오류나 깨진 다운로드 링크를 제보하고, A등급 오픈소스 폰트를 추천하거나, 폰트 제작자로서 Free Fonts for Work에 연락해 주세요.',
+    lead: '라이선스 표기가 잘못되었거나 다운로드 링크가 깨졌나요? 추가했으면 하는 오픈소스 폰트가 있나요? 아래 방법으로 알려 주세요.',
+    cards: [
+      {
+        key: 'license',
+        title: '라이선스 오류·깨진 링크 제보',
+        desc: '정확한 정보를 가장 중요하게 생각해요. 라이선스가 바뀌었거나, 다운로드 URL이 깨졌거나, 미리보기가 불러와지지 않는다면 다음 내용을 함께 알려 주세요.',
+        checklist: [
+          '폰트 이름 또는 이 사이트의 페이지 URL',
+          '문제 내용(라이선스 변경, 404 링크, 누락된 웨이트 등)',
+          '공식 페이지 또는 라이선스 원문 링크',
+        ],
+      },
+      {
+        key: 'suggest',
+        title: '오픈소스 폰트 추천',
+        desc: '현재 이 사이트는 A등급 오픈소스 라이선스 폰트만 소개해요. 추천하기 전에 다음 조건을 확인해 주세요.',
+        checklist: [
+          'SIL OFL 1.1, Apache 2.0, MIT, CC0, Ubuntu Font License 중 하나로 배포될 것',
+          '공식 다운로드 페이지와 라이선스 원문 URL을 확인할 수 있을 것',
+          '서브셋 또는 unicode-range 분할 웹 제공을 지원할 것(Google Fonts, jsDelivr dynamic-subset, emfont 등)',
+        ],
+      },
+      {
+        key: 'author',
+        title: '폰트 디자이너·관리자분께',
+        desc: '소개된 폰트를 만들었거나 관리하고 계시다면 크레디트, 공식 다운로드 URL, 샘플 문구, 라이선스 메모 수정을 요청해 주세요. 빠르게 반영할게요.',
+        checklist: [
+          '폰트 이름과 수정하고 싶은 내용',
+          '공식 웹사이트 또는 GitHub 저장소 링크',
+        ],
+      },
+    ],
+    channelsTitle: '연락 방법',
+    channelGithub: 'GitHub에 이슈 등록',
+    channelGithubDesc: '라이선스 제보, 깨진 링크, 오픈소스 폰트 추천에 가장 적합해요.',
+    channelEmail: '이메일 보내기',
+    channelForm: '제보·추천 양식 작성',
+    channelFallbackTitle: '공개 제보 채널을 준비하고 있어요',
+    channelFallbackDesc:
+      '공개 GitHub 이슈 트래커와 문의 메일함을 정리하고 있어요. 그동안 라이선스 안내 페이지에서 수록 기준을 확인할 수 있어요.',
+    licenseLinkLabel: '라이선스 안내 보기',
   },
 };

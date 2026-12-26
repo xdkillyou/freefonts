@@ -2,7 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getUI } from '@/i18n/ui';
-import { type Locale, localizedPath } from '@/lib/i18n';
+import { type Locale, localizedPath, intlLocale } from '@/lib/i18n';
 import { site } from '@/lib/site';
 
 interface Props {
@@ -14,7 +14,6 @@ const t = getUI(locale);
 const d = entry.data;
 const { Content } = await render(entry);
 
-const intlLocale: Record<Locale, string> = { en: 'en-US', 'zh-Hant': 'zh-TW', ja: 'ja-JP' };
 const fmtDate = (dt: Date) =>
   new Intl.DateTimeFormat(intlLocale[locale], { year: 'numeric', month: 'long', day: 'numeric' }).format(dt);
 

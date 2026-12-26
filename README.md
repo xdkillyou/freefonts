@@ -1,6 +1,6 @@
 # Free Fonts for Work
 
-精選**可完全免費商用**的中／日／英字體展示站。卡片即時預覽、示範網站實際套用、字體組合器、授權說明。
+精選**可完全免費商用**的中／日／韓／英字體展示站。卡片即時預覽、示範網站實際套用、字體組合器、授權說明。
 
 - 正式站：https://freefontsforwork.com
 - 技術：Astro 5（SSG，`output: 'static'`）＋ UnoCSS ＋ TypeScript
@@ -15,10 +15,10 @@ Astro 5 需要 Node 18.17+／20.3+／22+（本專案在 Node 22 開發，`packag
 ```bash
 npm install
 npm run dev        # 開發伺服器
-npm run build      # 建置到 dist/（目前 268 頁）
+npm run build      # 建置到 dist/（目前 586 頁）
 npm run preview    # 預覽建置結果
 npm run gen:og     # 重新產生 og.png 與 PWA 圖示
-npm run validate   # 驗證字體 YAML、CSP 網域與 6 語系術語表
+npm run validate   # 驗證字體 YAML、授權 JSON、CSP 網域與 7 語系術語表
 npm run check:urls # 檢查字體的「取得字型」連結
 npm run check      # 執行全部資料驗證
 ```
@@ -32,16 +32,16 @@ src/
   data/articles/*.md     # 字型文章（目前下架，見下方）
 docs/
   style-guide.md         # 內容風格指南
-  glossary.yaml          # 6 語系術語表
+  glossary.yaml          # 7 語系術語表（es / pt-BR 為預留）
   components/pages/*     # 各頁主體
-  pages/                 # 薄殼路由：en 置根、zh-Hant/ 與 ja/ 帶前綴
-  lib/fonts.ts           # 字體 CSS 網址組裝（子集化的核心）
+  pages/                 # 薄殼路由：en 置根，zh-Hant/、zh-Hans/、ja/、ko/ 帶前綴
+  lib/fonts.ts           # 字體 CSS 網址組裝（子集化的核心）、字體顯示名稱 fontDisplayName()
   lib/loadFont.ts        # injectFontCss：延遲注入、以網址去重
   lib/pageLifecycle.ts   # onPageLoad()：換頁過場下的腳本生命週期（必讀）
   lib/clipboard.ts       # copyWithFeedback()：複製＋成功/失敗回饋
   lib/html.ts            # esc() / jsonScript()：拼 HTML 與 set:html 的跳脫
   lib/site.ts            # 全站設定（網域、Ko-fi、AdSense）
-  i18n/ui.ts, content.ts # 三語系翻譯
+  i18n/ui.ts, content.ts # 五語系翻譯
 vercel.json              # 安全標頭與快取策略
 ```
 
@@ -102,16 +102,18 @@ curl https://font.emtech.cc/list               # emfont 全表
 
 ```
 default-src 'self';
-script-src 'self' 'unsafe-inline';
+script-src 'self' 'unsafe-inline' https://*.googletagmanager.com;
 style-src  'self' 'unsafe-inline' https://fonts.googleapis.com https://font.emtech.cc;
 font-src   'self' data: https://fonts.gstatic.com https://font.emtech.cc;
-img-src    'self' data:;
-connect-src 'self';
+img-src    'self' data: https://*.google-analytics.com https://*.googletagmanager.com;
+connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;
 frame-src 'none'; object-src 'none'; base-uri 'self';
 form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 ```
 
-`'unsafe-inline'` 不能拿掉 —— `BaseLayout.astro` 的主題／語系 inline script 必須在 first paint 前同步執行，否則會閃爍。
+Google 的網域只為 Google Analytics 4 而加（見「部署 → Google Analytics 4」），字體相關的只有 `style-src` 與 `font-src` 那兩行。
+
+`'unsafe-inline'` 不能拿掉 —— `BaseLayout.astro` 的主題／語系 inline script 必須在 first paint 前同步執行，否則會閃爍；GA 的 bootstrap 也是 head 裡的 inline script。
 
 ### 怎麼驗證 CSP
 
@@ -210,7 +212,18 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 
 **體積成本**：該元件的 loader 會被 Astro **inline 進每一頁的 HTML**（不是抽成共用檔），約 2.9 KB raw／1.4 KB gzip per page。首頁因此從 18,981 → 20,343 bytes gzip。因為是 inline，換頁不會共用快取。若日後想省掉這段，可改回原生 `<script defer src="/_vercel/insights/script.js">`（本站是 MPA，腳本內建的自動追蹤已足夠，套件的 SPA 路由追蹤用不到）。
 
-正式環境的腳本與回報端點都在同源 `/_vercel/insights/*`（套件內把 mode 寫死為 `production`），所以 CSP 的 `script-src 'self'` 與 `connect-src 'self'` 已涵蓋，**不需要放寬**。Vercel Web Analytics 是 cookieless 的，不需要 cookie 同意橫幅。
+正式環境的腳本與回報端點都在同源 `/_vercel/insights/*`（套件內把 mode 寫死為 `production`），所以 CSP 的 `script-src 'self'` 與 `connect-src 'self'` 已涵蓋，**不需要放寬**。Vercel Web Analytics 是 cookieless 的，不受 cookie 同意橫幅管轄（橫幅只管 GA）。
+
+### Google Analytics 4（同意後才載入）
+
+與 Vercel Web Analytics 並存，評估 ID 在 `src/lib/site.ts` 的 `analytics.gaMeasurementId`（留空就整套不渲染）。
+
+- `src/components/GoogleAnalytics.astro`：放在 `BaseLayout.astro` 的 `<head>`（主題／語系 inline script 之後、`<ClientRouter />` 之前），**每一頁都要有、位置一致**（含 `chrome={false}` 的 404），ClientRouter 換頁時才會保留同一段 inline script、只執行一次。訪客按「接受」之前**完全不載入 gtag.js、不對 Google 發任何請求**；gtag.js 是同意後才在執行期插入，所以 HTML 裡不會有靜態的 `googletagmanager.com` `<script src>`。廣告相關 consent 一律 denied，不開 Google Signals。
+- `src/components/ConsentBanner.astro`：同意橫幅，放在 `<body>`，不受 `chrome` 影響、每頁都有。選擇存在 localStorage 的 `analytics-consent`，讀寫集中在 `src/lib/consent.ts`（inline script 無法 import，key 與事件名稱以 `define:vars` 帶進 `GoogleAnalytics.astro`）。
+- 撤回同意的入口：任何帶 `data-consent-open` 的元素都會重新叫出橫幅，目前是頁尾「Cookie 設定」按鈕（`Footer.astro`，只在有設 GA 時渲染）。隱私權政策有寫到這個入口，別拿掉。
+- 自訂事件由 `src/lib/analytics.ts` 同時送往 Vercel（`window.va`）與 GA（`window.gtag`，同意後才存在）。
+- ⚠️ **GA 後台的「頁面根據瀏覽器記錄事件而變更」必須保持關閉**（資料串流 → 加強型評估 → 網頁瀏覽 → 進階設定）。第一頁的 `page_view` 由 gtag 自動送出，之後每次 ClientRouter 換頁由本站在 `astro:page-load` 補送一次；首頁篩選器與組合器會用 `history.replaceState` 改網址，那個選項打開會把每次 replaceState 都算成瀏覽、換頁也會重複計算。細節見元件開頭註解。
+- 改載入方式（例如換 GTM 容器）、開 Google Signals 或廣告功能時，要同步檢查 CSP 與 `src/i18n/content.ts` 的 `privacyContent`（五語系）。
 
 ### 待填設定（`src/lib/site.ts`）
 
@@ -218,6 +231,7 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 |---|---|
 | `donate.kofi` | `DonateButton` 不渲染 |
 | `ads.adsenseClient` | 廣告不載入 |
+| `analytics.gaMeasurementId`（目前已填） | GA、同意橫幅與頁尾「Cookie 設定」都不渲染 |
 
 > 啟用 AdSense 時**必須同步放寬 CSP**，否則廣告會被完全擋下。要加回哪四個指令寫在 `src/lib/site.ts` 的 `ads` 欄位註解裡。
 
@@ -227,25 +241,40 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 
 文章與 RSS 尚未完成，首版不出。作法是 Astro 的底線前綴規則（`src/pages/` 下 `_` 開頭不進路由）：
 
-- `src/pages/{,ja/,zh-Hant/}_articles/`
-- `src/pages/{,ja/,zh-Hant/}_rss.xml.ts`
+- `src/pages/{,zh-Hant/,zh-Hans/,ja/,ko/}_articles/`
+- `src/pages/{,zh-Hant/,zh-Hans/,ja/,ko/}_rss.xml.ts`
 
 同時移除了 4 處引用：`Header.astro` 的 nav 項與 `isArticleDetail` 判斷、`BaseLayout.astro` 的 RSS `<link rel="alternate">` 與 `feedPath` import、`robots.txt.ts` 的 Feed 行。
 
-**復原方式**：把上述 6 個名字的底線拿掉，再還原那 4 處引用即可。元件（`ArticlesListPage` / `ArticlePage`）、`src/lib/feed.ts`、`src/data/articles/*.md` 與 i18n 字串全部保留未動。
+**復原方式**：把上述 10 個名字的底線拿掉，再還原那 4 處引用即可。元件（`ArticlesListPage` / `ArticlePage`）、`src/lib/feed.ts`、`src/data/articles/*.md` 與 i18n 字串全部保留未動。
 
 ## 使用說明頁 `/guide`
 
 站上有不少功能不講就不會被發現（組合器的 `?fonts=` 分享連結、可直接編輯的預覽區、分類 chips 是單選、收藏只存在本機⋯）。說明頁把這些集中整理，另外在最容易誤解的 6 處加了就地提示。
 
-- 內容資料：`src/i18n/content.ts` 的 `guideSections`（三語系，結構 `{ icon, title, items: [{ title, desc, note? }] }`）
-- 頁面主體：`src/components/pages/GuidePage.astro`；薄殼 `src/pages/{,ja/,zh-Hant/}guide.astro`
+- 內容資料：`src/i18n/content.ts` 的 `guideSections`（五語系，結構 `{ icon, title, items: [{ title, desc, note? }] }`）
+- 頁面主體：`src/components/pages/GuidePage.astro`；薄殼 `src/pages/{,zh-Hant/,zh-Hans/,ja/,ko/}guide.astro`
 - **新增 section 用到新圖示時，記得加進 `uno.config.ts` 的 `safelist`** —— 資料驅動的 class 不會被 UnoCSS 掃到
 
 收錄原則：**只寫「不講就不會知道」的事**。畫面上已有文字標示的功能不必重複。
 
 ## i18n
 
-三語系，英文置根：`/`(en) + `/zh-Hant/` + `/ja/`。翻譯在 `src/i18n/ui.ts` 與 `content.ts`，路徑工具在 `src/lib/i18n.ts`。
+五語系，英文置根：`/`(en) + `/zh-Hant/` + `/zh-Hans/` + `/ja/` + `/ko/`。語系清單、`htmlLang`、`ogLocale`、`intlLocale` 的單一來源是 `src/lib/i18n.ts`（`astro.config.mjs`、內容 schema、`validate-data.mjs` 都從這裡讀）。翻譯在 `src/i18n/ui.ts` 與 `content.ts`，兩者每個語系的鍵與陣列長度必須一致；授權說明的多語文字在 `src/data/licenses/*.json`。
 
-首頁有瀏覽器語系自動導向（僅英文根路徑、每 session 一次、尊重 `localStorage.lang`）。字體名稱顯示規則：`locale === 'zh-Hant' ? name.zh : name.en`。
+**新增語系**：在 `locales` 加一筆並補齊 `ui.ts`、`content.ts`、`demoCopy.ts`（若是新的 CJK 字集）、授權 JSON、`docs/glossary.yaml`，再複製一份 `src/pages/ja/` 的薄殼（含 `_articles/`、`_rss.xml.ts`）把 `locale` 換掉。
+
+首頁有瀏覽器語系自動導向（僅英文根路徑、每 session 一次、尊重 `localStorage.lang`）：`ko*`→`/ko/`、`ja*`→`/ja/`；`zh-TW`／`zh-HK`／`zh-MO` 或含 `Hant` → `/zh-Hant/`，其他 `zh*` → `/zh-Hans/`。規則寫在 `BaseLayout.astro` 與 `404.astro` 兩處，改一處要同步另一處。
+
+字體名稱顯示一律走 `src/lib/fonts.ts` 的 `fontDisplayName(font, locale)`（主名＋副名），不要在元件裡自己判斷：
+
+| 介面語系 | 主名 | 副名 |
+| --- | --- | --- |
+| `zh-Hant` | `name.zh` | `name.en` |
+| `zh-Hans` | `name['zh-Hans'] ?? name.zh` | `name.en` |
+| `ko` | `name.ko ?? name.en` | 字體的母語名 |
+| `en`、`ja` | `name.en` | 字體的母語名 |
+
+「母語名」：支援 `ko` 的字體用 `name.ko`；只支援簡中（不含繁中）的用 `name['zh-Hans']`；其餘用 `name.zh`。副名與主名相同時改顯示 `name.en`，仍相同就不顯示。搜尋比對（`fontSearchText()`）涵蓋所有名稱變體。
+
+預覽樣本語言（`src/lib/sampleLang.ts`、`src/lib/demoCopy.ts`）：繁中、簡中、日文、韓文只在字體 `scripts` 含該字集時提供，英文永遠提供；預設是介面語系本身的樣本（字體支援時），否則取字體第一個 CJK 字集，再否則英文。

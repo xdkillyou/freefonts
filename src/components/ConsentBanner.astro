@@ -1,0 +1,83 @@
+---
+/**
+ * 分析 cookie 同意橫幅。沒設定 GA 評估 ID 時不渲染（沒有東西需要同意）。
+ *
+ * - 預設 `hidden`，由腳本在確認「尚未選擇」後才顯示，所以已選過的訪客與
+ *   沒開 JS 的訪客都不會看到閃現（沒 JS 時 GA 本來也不會載入）。
+ * - 「接受」與「拒絕」並排、同尺寸：拒絕不能比接受難按。
+ * - 任何帶 `data-consent-open` 的元素（頁尾的「Cookie 設定」）可以重新叫出橫幅，
+ *   這是撤回同意的入口，隱私權政策有寫到，別拿掉。
+ * - `data-consent-message`／`data-consent-privacy` 是給 404 頁用的：404 只有一份英文
+ *   靜態檔，由它自己的腳本依網址換成對應語系（見 `src/pages/404.astro`）。
+ * - 橫幅在 <body> 內，ClientRouter 每次換頁都會換掉它，所以 setup 掛在
+ *   onPageLoad；監聽器都綁在頁面自身的元素上，不需要 cleanup。
+ */
+import { getUI } from '@/i18n/ui';
+import { type Locale, localizedPath } from '@/lib/i18n';
+import { site } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getUI(locale);
+const enabled = Boolean(site.analytics.gaMeasurementId);
+---
+
+{
+  enabled && (
+    <section
+      data-consent-banner
+      hidden
+      aria-label={t.consent.label}
+      class="fixed inset-x-0 bottom-0 z-50 border-t border-line/12 bg-surface shadow-[0_-4px_16px_rgb(0_0_0/0.08)] print:hidden"
+    >
+      <div class="container-page flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <p class="text-sm leading-relaxed text-ink-soft">
+          <span data-consent-message>{t.consent.message}</span>{' '}
+          <a
+            data-consent-privacy
+            href={localizedPath('/privacy', locale)}
+            class="whitespace-nowrap text-ink underline underline-offset-2 hover:text-amber-text"
+          >
+            {t.consent.learnMore}
+          </a>
+        </p>
+        <div class="flex shrink-0 gap-2">
+          <button type="button" data-consent-choice="denied" class="btn-ghost flex-1 text-sm sm:flex-none">
+            {t.consent.decline}
+          </button>
+          <button type="button" data-consent-choice="granted" class="btn-primary flex-1 text-sm sm:flex-none">
+            {t.consent.accept}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { onPageLoad } from '@/lib/pageLifecycle';
+  import { getConsent, setConsent } from '@/lib/consent';
+
+  onPageLoad(() => {
+    const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+    if (!banner) return;
+
+    banner.hidden = getConsent() !== null;
+
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setConsent(btn.dataset.consentChoice === 'granted' ? 'granted' : 'denied');
+        banner.hidden = true;
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((opener) => {
+      opener.addEventListener('click', () => {
+        banner.hidden = false;
+        banner.querySelector<HTMLButtonElement>('[data-consent-choice]')?.focus();
+      });
+    });
+  });
+</script>

@@ -5,7 +5,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BrandMark from '@/components/BrandMark.astro';
 import { ui } from '@/i18n/ui';
-import { locales, htmlLang, localizedPath, type Locale } from '@/lib/i18n';
+import { locales, defaultLocale, htmlLang, localizedPath, type Locale } from '@/lib/i18n';
 
 const packs = Object.fromEntries(
   locales.map((l) => {
@@ -20,6 +20,15 @@ const packs = Object.fromEntries(
         homeHref: localizedPath('/', l),
         siteName: t.site.name,
         lang: htmlLang[l],
+        // 同意橫幅由 BaseLayout 以英文渲染，這裡帶各語系字串給下方腳本替換
+        consent: {
+          label: t.consent.label,
+          message: t.consent.message,
+          learnMore: t.consent.learnMore,
+          decline: t.consent.decline,
+          accept: t.consent.accept,
+          privacyHref: localizedPath('/privacy', l),
+        },
       },
     ];
   }),
@@ -33,6 +42,14 @@ const packs = Object.fromEntries(
     homeHref: string;
     siteName: string;
     lang: string;
+    consent: {
+      label: string;
+      message: string;
+      learnMore: string;
+      decline: string;
+      accept: string;
+      privacyHref: string;
+    };
   }
 >;
 
@@ -50,16 +67,19 @@ const fallback = packs.en;
   chrome={false}
 >
   {/* 在 paint 前判定語系，避免錯語系 FOUC */}
-  <script is:inline define:vars={{ packs }}>
+  <script is:inline define:vars={{ packs, siteLocales: locales, siteDefaultLocale: defaultLocale }}>
     (function () {
+      // 瀏覽器語言對應規則與 BaseLayout.astro 的語系導向腳本相同，修改時兩處一起改
       function detectLocale() {
         try {
           var p = location.pathname || '';
-          if (p === '/zh-Hant' || p.indexOf('/zh-Hant/') === 0) return 'zh-Hant';
-          if (p === '/ja' || p.indexOf('/ja/') === 0) return 'ja';
+          for (var i = 0; i < siteLocales.length; i++) {
+            var l = siteLocales[i];
+            if (l !== siteDefaultLocale && (p === '/' + l || p.indexOf('/' + l + '/') === 0)) return l;
+          }
           try {
             var chosen = localStorage.getItem('lang');
-            if (chosen === 'en' || chosen === 'zh-Hant' || chosen === 'ja') return chosen;
+            if (chosen && siteLocales.indexOf(chosen) !== -1) return chosen;
           } catch (e) {}
           var nav = '';
           try {
@@ -67,14 +87,18 @@ const fallback = packs.en;
               navigator.language ||
               (navigator.languages && navigator.languages[0]) ||
               ''
-            ).toLowerCase();
+            )
+              .toLowerCase()
+              .replace(/_/g, '-');
           } catch (e) {
             nav = '';
           }
-          if (nav.indexOf('zh') === 0) return 'zh-Hant';
-          if (nav.indexOf('ja') === 0) return 'ja';
+          if (/^ko(-|$)/.test(nav)) return 'ko';
+          if (/^ja(-|$)/.test(nav)) return 'ja';
+          if (/^zh(-|$)/.test(nav))
+            return /^zh-(tw|hk|mo)(-|$)/.test(nav) || nav.indexOf('hant') !== -1 ? 'zh-Hant' : 'zh-Hans';
         } catch (e) {}
-        return 'en';
+        return siteDefaultLocale;
       }
 
       var loc = detectLocale();
@@ -98,6 +122,23 @@ const fallback = packs.en;
         if (brand) {
           brand.textContent = pack.siteName;
           brand.setAttribute('href', pack.homeHref);
+        }
+        // 同意橫幅（沒設定 GA 時不存在）
+        var banner = document.querySelector('[data-consent-banner]');
+        if (banner) {
+          var c = pack.consent;
+          banner.setAttribute('aria-label', c.label);
+          var msg = banner.querySelector('[data-consent-message]');
+          var privacy = banner.querySelector('[data-consent-privacy]');
+          var decline = banner.querySelector('[data-consent-choice="denied"]');
+          var accept = banner.querySelector('[data-consent-choice="granted"]');
+          if (msg) msg.textContent = c.message;
+          if (privacy) {
+            privacy.textContent = c.learnMore;
+            privacy.setAttribute('href', c.privacyHref);
+          }
+          if (decline) decline.textContent = c.decline;
+          if (accept) accept.textContent = c.accept;
         }
       }
 

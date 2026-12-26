@@ -1,7 +1,8 @@
 /**
  * Offline validation for Free Fonts for Work data files:
  *  - src/data/fonts/*.yaml (schema, Tier A open-source policy, license refs, pairings, CSP hosts)
- *  - docs/glossary.yaml (all 6 locales populated for every term)
+ *  - src/data/licenses/*.json (tldr / summary / notes present for every site locale)
+ *  - docs/glossary.yaml (all 7 glossary locales populated for every term)
  *
  * Usage:
  *   node scripts/validate-data.mjs           # hard errors fail; Phase 2 enrichment stats reported
@@ -32,7 +33,23 @@ const VALID_USE_CASES = new Set([
   'editorial',
   'poster',
 ]);
-const REQUIRED_GLOSSARY_LOCALES = ['en', 'zh-Hant', 'ja', 'ko', 'es', 'pt-BR'];
+// 站台介面語系：與 src/lib/i18n.ts 的 locales 保持一致（此腳本為純 Node，不直接 import TS）
+const SITE_LOCALES = ['en', 'zh-Hant', 'zh-Hans', 'ja', 'ko'];
+// 術語表涵蓋站台語系＋預留的 es / pt-BR
+const REQUIRED_GLOSSARY_LOCALES = ['en', 'zh-Hant', 'zh-Hans', 'ja', 'ko', 'es', 'pt-BR'];
+
+// 確認上面的 SITE_LOCALES 沒有和 src/lib/i18n.ts 脫節
+{
+  const i18nSrc = await readFile(join(dirname(fileURLToPath(import.meta.url)), '../src/lib/i18n.ts'), 'utf8');
+  const m = i18nSrc.match(/export const locales = \[([^\]]*)\]/);
+  const fromTs = m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : [];
+  if (fromTs.join(',') !== SITE_LOCALES.join(',')) {
+    console.error(
+      `[ERROR] scripts/validate-data.mjs SITE_LOCALES (${SITE_LOCALES.join(', ')}) differs from src/lib/i18n.ts locales (${fromTs.join(', ')})`,
+    );
+    process.exit(1);
+  }
+}
 
 const errors = [];
 const warnings = [];
@@ -99,6 +116,23 @@ for (const file of yamlFiles) {
   // Required fields
   if (!d.name?.en || typeof d.name.en !== 'string') errors.push(`${file}: missing name.en`);
   if (!d.name?.zh || typeof d.name.zh !== 'string') errors.push(`${file}: missing name.zh`);
+  // 簡中介面顯示 name['zh-Hans']：中文名與英文名不同時必須提供簡體寫法
+  if (
+    typeof d.name?.zh === 'string' &&
+    typeof d.name?.en === 'string' &&
+    d.name.zh !== d.name.en &&
+    !(typeof d.name['zh-Hans'] === 'string' && d.name['zh-Hans'].length > 0)
+  ) {
+    errors.push(`${file}: missing name['zh-Hans'] (required when name.zh differs from name.en)`);
+  }
+  // 韓文字體在韓文介面與副標顯示韓文原名
+  if (
+    Array.isArray(d.scripts) &&
+    d.scripts.includes('ko') &&
+    !(typeof d.name?.ko === 'string' && d.name.ko.length > 0)
+  ) {
+    errors.push(`${file}: missing name.ko (required for fonts whose scripts include "ko")`);
+  }
   if (!VALID_CATEGORIES.has(d.category)) errors.push(`${file}: invalid category "${d.category}"`);
 
   if (!Array.isArray(d.scripts) || d.scripts.length === 0) {
@@ -179,14 +213,14 @@ for (const file of yamlFiles) {
   if (d.license?.url) stats.withLicenseUrl++;
   if (Array.isArray(d.pairings) && d.pairings.length > 0) stats.withPairings++;
   if (Array.isArray(d.useCases) && d.useCases.length > 0) stats.withUseCases++;
-  const has3LocaleCopy = ['en', 'zh-Hant', 'ja'].every(
+  const hasAllLocaleCopy = SITE_LOCALES.every(
     (loc) =>
       typeof d.i18n?.[loc]?.summary === 'string' &&
       d.i18n[loc].summary.length > 20 &&
       Array.isArray(d.i18n?.[loc]?.faq) &&
       d.i18n[loc].faq.length >= 3,
   );
-  if (has3LocaleCopy) stats.withI18nAll++;
+  if (hasAllLocaleCopy) stats.withI18nAll++;
 
   // Per-font OG image presence check
   try {
@@ -206,7 +240,35 @@ for (const { slug, file, d } of parsedFonts) {
   }
 }
 
-// 5. Validate docs/glossary.yaml completeness across all 6 locales
+// 5. License JSON: tldr / summary / notes for every site locale
+for (const file of licenseFiles) {
+  let lic;
+  try {
+    lic = JSON.parse(await readFile(join(licensesDir, file), 'utf8'));
+  } catch (err) {
+    errors.push(`src/data/licenses/${file}: invalid JSON (${err.message})`);
+    continue;
+  }
+  for (const loc of SITE_LOCALES) {
+    if (typeof lic.tldr?.[loc] !== 'string' || lic.tldr[loc].length === 0) {
+      errors.push(`src/data/licenses/${file}: tldr missing locale "${loc}"`);
+    }
+    if (typeof lic.summary?.[loc] !== 'string' || lic.summary[loc].length === 0) {
+      errors.push(`src/data/licenses/${file}: summary missing locale "${loc}"`);
+    }
+    if (lic.notes && !Array.isArray(lic.notes[loc])) {
+      errors.push(`src/data/licenses/${file}: notes missing locale "${loc}"`);
+    }
+  }
+  if (lic.notes) {
+    const lengths = new Set(SITE_LOCALES.map((loc) => lic.notes[loc]?.length));
+    if (lengths.size > 1) {
+      errors.push(`src/data/licenses/${file}: notes have different item counts across locales`);
+    }
+  }
+}
+
+// 6. Validate docs/glossary.yaml completeness across all glossary locales
 const glossaryPath = join(root, 'docs/glossary.yaml');
 try {
   const glossary = yaml.load(await readFile(glossaryPath, 'utf8'));
@@ -223,6 +285,12 @@ try {
           errors.push(`docs/glossary.yaml: ${section}.${term} missing locale "${loc}"`);
         }
       }
+    }
+  }
+  const declared = Array.isArray(glossary?.locales) ? glossary.locales : [];
+  for (const loc of REQUIRED_GLOSSARY_LOCALES) {
+    if (!declared.includes(loc)) {
+      errors.push(`docs/glossary.yaml: top-level locales list missing "${loc}"`);
     }
   }
   for (const loc of REQUIRED_GLOSSARY_LOCALES) {
@@ -251,7 +319,9 @@ if (stats.withUseCases < stats.total) {
   warnings.push(`useCases: ${stats.withUseCases}/${stats.total} fonts populated`);
 }
 if (stats.withI18nAll < stats.total) {
-  warnings.push(`i18n (en/zh-Hant/ja summary+faq): ${stats.withI18nAll}/${stats.total} fonts populated`);
+  warnings.push(
+    `i18n (${SITE_LOCALES.join('/')} summary+faq): ${stats.withI18nAll}/${stats.total} fonts populated`,
+  );
 }
 if (stats.withOgImage < stats.total) {
   warnings.push(`per-font OG images: ${stats.withOgImage}/${stats.total} generated`);

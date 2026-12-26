@@ -9,13 +9,15 @@ import AdSlot from '@/components/AdSlot.astro';
 import { getUI } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
 import { site } from '@/lib/site';
-import type { FontData } from '@/lib/fonts';
+import { type FontData, fontLabel, fontSearchText } from '@/lib/fonts';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = getUI(locale);
+// 英文與韓文以空格分詞，標題前後兩段之間要留空格；中日文不留
+const wordSpaced = locale === 'en' || locale === 'ko';
 
 const fonts = await getCollection('fonts');
 const licenses = await getCollection('licenses');
@@ -46,11 +48,8 @@ const jsonLd = [
     itemListElement: sorted.map((f, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      // 兩個名稱相同時不重複（避免產生 "Roboto Roboto"）
-      name:
-        f.data.name.zh === f.data.name.en
-          ? f.data.name.en
-          : `${f.data.name.zh} ${f.data.name.en}`,
+      // 依介面語系的主／副名稱；兩者相同時不重複（避免產生 "Roboto Roboto"）
+      name: fontLabel(f.data, locale, ' '),
       url: new URL(localizedPath(`/font/${f.id}`, locale), site.url).href,
     })),
   },
@@ -86,7 +85,7 @@ const jsonLd = [
       class="mx-auto mt-5 max-w-3xl text-4xl font-black leading-[1.14] tracking-tight text-ink sm:text-5xl sm:leading-[1.12]"
       style="text-wrap:balance"
     >
-      {t.home.titleA}{locale === 'en' ? ' ' : ''}<span class="text-amber underline decoration-amber/35 decoration-[3px] underline-offset-[6px]">{t.home.titleHi}</span>
+      {t.home.titleA}{wordSpaced ? ' ' : ''}<span class="text-amber underline decoration-amber/35 decoration-[3px] underline-offset-[6px]">{t.home.titleHi}</span>
     </h1>
     <p
       class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg"
@@ -130,7 +129,7 @@ const jsonLd = [
             data-font-item
             data-category={font.data.category}
             data-scripts={font.data.scripts.join(',')}
-            data-name={`${font.data.name.zh} ${font.data.name.en}`.toLowerCase()}
+            data-name={fontSearchText(font.data)}
             data-weights={font.data.weights.length}
           >
             <FontCard

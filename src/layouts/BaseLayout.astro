@@ -3,7 +3,9 @@ import Seo from '@/components/Seo.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import BackToTop from '@/components/BackToTop.astro';
-import { type Locale, htmlLang } from '@/lib/i18n';
+import GoogleAnalytics from '@/components/GoogleAnalytics.astro';
+import ConsentBanner from '@/components/ConsentBanner.astro';
+import { type Locale, htmlLang, locales, defaultLocale } from '@/lib/i18n';
 import { getUI } from '@/i18n/ui';
 import Analytics from '@vercel/analytics/astro';
 import { ClientRouter } from 'astro:transitions';
@@ -79,22 +81,29 @@ const t = getUI(locale);
       })();
     </script>
 
-    {/* 語系導向：僅 `/`；手動偏好 > 瀏覽器語系 > 預設 en；深層 EN 路徑不劫持 */}
-    <script is:inline>
+    {/*
+      語系導向：僅 `/`；手動偏好 > 瀏覽器語系 > 預設 en；深層 EN 路徑不劫持。
+      語系清單由 src/lib/i18n.ts 經 define:vars 注入（仍是同步 inline script，於 first paint 前執行）。
+      瀏覽器語言對應規則與 src/pages/404.astro 的 detectLocale() 相同，修改時兩處一起改：
+      ko* → ko、ja* → ja；zh-TW / zh-HK / zh-MO / 含 Hant → zh-Hant，其餘 zh*（zh-CN、zh-SG、zh-Hans-*、zh）→ zh-Hans。
+    */}
+    <script is:inline define:vars={{ siteLocales: locales, siteDefaultLocale: defaultLocale }}>
       (function () {
         try {
           var p = location.pathname;
-          if (p === '/zh-Hant' || p.indexOf('/zh-Hant/') === 0 || p === '/ja' || p.indexOf('/ja/') === 0)
-            return;
+          for (var i = 0; i < siteLocales.length; i++) {
+            var l = siteLocales[i];
+            if (l !== siteDefaultLocale && (p === '/' + l || p.indexOf('/' + l + '/') === 0)) return;
+          }
           if (p !== '/') return;
 
-          var target = 'en';
+          var target = siteDefaultLocale;
           var chosen = null;
           try {
             chosen = localStorage.getItem('lang');
           } catch (e) {}
 
-          if (chosen === 'en' || chosen === 'zh-Hant' || chosen === 'ja') {
+          if (chosen && siteLocales.indexOf(chosen) !== -1) {
             target = chosen;
           } else {
             try {
@@ -106,16 +115,21 @@ const t = getUI(locale);
                 navigator.language ||
                 (navigator.languages && navigator.languages[0]) ||
                 ''
-              ).toLowerCase();
+              )
+                .toLowerCase()
+                .replace(/_/g, '-');
             } catch (e) {
               nav = '';
             }
-            if (nav.indexOf('zh') === 0) target = 'zh-Hant';
-            else if (nav.indexOf('ja') === 0) target = 'ja';
-            else target = 'en'; // 抓不到或非 zh/ja → 英文
+            if (/^ko(-|$)/.test(nav)) target = 'ko';
+            else if (/^ja(-|$)/.test(nav)) target = 'ja';
+            else if (/^zh(-|$)/.test(nav))
+              target = /^zh-(tw|hk|mo)(-|$)/.test(nav) || nav.indexOf('hant') !== -1 ? 'zh-Hant' : 'zh-Hans';
+            else target = siteDefaultLocale; // 抓不到或非 zh/ja/ko → 英文
+            if (siteLocales.indexOf(target) === -1) target = siteDefaultLocale;
           }
 
-          if (target !== 'en') {
+          if (target !== siteDefaultLocale) {
             try {
               sessionStorage.setItem('langRedirected', '1');
             } catch (e) {}
@@ -148,6 +162,13 @@ const t = getUI(locale);
       )
     }
     {fontCss && <noscript><link rel="stylesheet" href={fontCss} /></noscript>}
+
+    {/*
+      Google Analytics 4：只在訪客於同意橫幅按「接受」後才載入 gtag.js（細節見元件開頭註解）。
+      必須在每一頁（含 chrome={false} 的 404）的 <head> 裡、位置一致：ClientRouter 換頁時
+      head 內相同的 inline script 會被保留、不重跑，狀態才能跨頁延續。
+    */}
+    <GoogleAnalytics />
 
     {/*
       換頁過場（View Transitions）。因為 module script 一個 URL 只執行一次，
@@ -187,6 +208,9 @@ const t = getUI(locale);
     </main>
     {chrome && <Footer locale={locale} />}
     {chrome && <BackToTop label={t.a11y.backToTop} />}
+
+    {/* 分析 cookie 同意橫幅：不受 chrome 影響，每一頁都要有（撤回同意的入口在頁尾的 data-consent-open） */}
+    <ConsentBanner locale={locale} />
 
     {/*
       Vercel Web Analytics。正式環境的腳本與回報端點都在同源 /_vercel/insights/*，

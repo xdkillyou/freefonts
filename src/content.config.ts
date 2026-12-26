@@ -1,5 +1,13 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { locales, type Locale } from './lib/i18n';
+
+/** 由站台語系清單產生「每個語系一個欄位」的 object schema（授權 JSON 的 tldr/summary/notes 用） */
+function perLocale<T extends z.ZodTypeAny>(schema: T) {
+  return z.object(
+    Object.fromEntries(locales.map((l) => [l, schema])) as Record<Locale, T>,
+  );
+}
 
 /**
  * 字體資料集合。
@@ -45,9 +53,12 @@ const fonts = defineCollection({
   schema: z
     .object({
       // 顯示名稱（中／英必填，其餘語系選填）
+      // zh：繁體中文名；zh-Hans：簡體中文名（中文名與英文名不同時應提供，見 validate-data）；
+      // ko：韓文原名（scripts 含 ko 時應提供）。顯示規則見 src/lib/fonts.ts 的 fontDisplayName()
       name: z.object({
         zh: z.string().min(1),
         en: z.string().min(1),
+        'zh-Hans': z.string().min(1).optional(),
         ja: z.string().min(1).optional(),
         ko: z.string().min(1).optional(),
         es: z.string().min(1).optional(),
@@ -143,6 +154,7 @@ const fonts = defineCollection({
         .object({
           en: localeContentSchema.optional(),
           'zh-Hant': localeContentSchema.optional(),
+          'zh-Hans': localeContentSchema.optional(),
           ja: localeContentSchema.optional(),
           ko: localeContentSchema.optional(),
           es: localeContentSchema.optional(),
@@ -175,17 +187,13 @@ const licenses = defineCollection({
     embedOk: z.boolean(),
     attributionRequired: z.boolean(),
     shareAlike: z.boolean(),
-    // 一句話懶人包（三語系）
-    tldr: z.object({ 'zh-Hant': z.string(), en: z.string(), ja: z.string() }),
-    // 白話介紹與注意事項（三語系）
-    summary: z.object({ 'zh-Hant': z.string(), en: z.string(), ja: z.string() }),
-    notes: z
-      .object({
-        'zh-Hant': z.array(z.string()),
-        en: z.array(z.string()),
-        ja: z.array(z.string()),
-      })
-      .default({ 'zh-Hant': [], en: [], ja: [] }),
+    // 一句話懶人包（站台所有語系必填，鍵值由 src/lib/i18n.ts 的 locales 產生）
+    tldr: perLocale(z.string().min(1)),
+    // 白話介紹與注意事項（站台所有語系必填）
+    summary: perLocale(z.string().min(1)),
+    notes: perLocale(z.array(z.string())).default(
+      Object.fromEntries(locales.map((l) => [l, []])) as unknown as Record<Locale, string[]>,
+    ),
     url: z.string().url(),
     order: z.number().default(99),
   }),
@@ -204,7 +212,7 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     // 文章語系（en 置根、其餘帶網址前綴）
-    lang: z.enum(['en', 'zh-Hant', 'ja']),
+    lang: z.enum(locales),
     // 原始討論／資料來源（選用）
     source: z.object({ label: z.string(), url: z.string().url() }).optional(),
     draft: z.boolean().default(false),

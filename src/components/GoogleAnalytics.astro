@@ -1,0 +1,138 @@
+---
+/**
+ * Google Analytics 4（gtag.js），同意後才載入。`site.analytics.gaMeasurementId`
+ * 留空就整個不渲染。同意的 UI 在 `ConsentBanner.astro`，儲存在 `src/lib/consent.ts`。
+ *
+ * 幾個不明顯的決定：
+ *
+ * 1. 訪客按下「接受」之前，完全不載入 gtag.js、不對 Google 發任何請求（Google
+ *    稱為 basic consent mode）。沒採用「先送無 cookie ping」的 advanced 模式：
+ *    小流量站達不到 Google 的建模門檻，那些 ping 在報表裡幾乎看不到，卻要在
+ *    隱私權政策多解釋一層。未同意訪客的整體流量仍可從 Vercel Web Analytics 看到。
+ *    廣告相關的 consent 一律 denied（本站不投廣告、不開 Google Signals）。
+ *
+ * 2. 第一頁的 page_view 交給 gtag 自己送（`config` 的預設行為），之後每次
+ *    ClientRouter 換頁才由這裡在 `astro:page-load` 補送一次。
+ *    - 不用 `send_page_view: false`：實測（2026-12-26）這個資源的 Google 代碼會忽略
+ *      它，照樣自動送出第一頁；若再手動送一次，第一頁就被算兩次。所以這裡用
+ *      `lastUrl` 記住「已經算過的網址」，同一個網址不重複送。
+ *    - 本站首頁篩選器與組合器會用 `history.replaceState` 把狀態寫進網址；GA 內建的
+ *      「頁面根據瀏覽器記錄事件而變更」會把每次 replaceState 都算成一次瀏覽，數字會
+ *      灌水。所以那個選項在 GA 後台（資料串流 → 加強型評估 → 網頁瀏覽 → 進階設定）
+ *      是關掉的。⚠️ 後台若被重新打開，換頁會被算兩次。
+ *
+ * 3. 這段 script 是 `is:inline` 且放在 <head>：ClientRouter 換頁時 head 內相同的
+ *    inline script 不會重跑，所以狀態（是否已載入）留在閉包裡，document 上的
+ *    監聽器也只掛一次。`window.__gaInit` 是多一層保險。
+ *
+ * 4. `window.gtag` 在同意後才掛上去。`src/lib/analytics.ts` 用 `window.gtag?.()`
+ *    送自訂事件，所以同意前的互動不會被排進 dataLayer、事後補送。
+ *
+ * 5. 撤回同意時：設 `window['ga-disable-<id>']`（GA 官方的停用開關，之後所有
+ *    送出都變 no-op）、consent 改回 denied、刪掉 `_ga*` cookie。
+ *
+ * CSP：`vercel.json` 的 script-src / connect-src / img-src 已加入 Google 的網域。
+ * 改 GA 載入方式（例如換成 GTM 容器）時要同步檢查。
+ */
+import { site } from '@/lib/site';
+import { CONSENT_EVENT, CONSENT_KEY } from '@/lib/consent';
+
+const id = site.analytics.gaMeasurementId;
+---
+
+{
+  id && (
+    <script is:inline define:vars={{ id, CONSENT_KEY, CONSENT_EVENT }}>
+      if (window.__gaInit) return;
+      window.__gaInit = true;
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      var loaded = false;
+      var granted = false;
+      // 已經算過瀏覽的網址：gtag 載入時會自動送出當下這一頁，同一頁不再手動送
+      var lastUrl = null;
+
+      function sendPageView() {
+        if (!loaded || !granted) return;
+        if (location.href === lastUrl) return;
+        lastUrl = location.href;
+        gtag('event', 'page_view', {
+          page_location: location.href,
+          page_title: document.title,
+        });
+      }
+
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        gtag('consent', 'default', {
+          analytics_storage: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+        gtag('js', new Date());
+        gtag('config', id);
+        lastUrl = location.href;
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+        document.head.appendChild(s);
+      }
+
+      function clearGaCookies() {
+        try {
+          var names = document.cookie.split(';').map(function (c) {
+            return c.split('=')[0].trim();
+          });
+          var parts = location.hostname.split('.');
+          var domains = [''];
+          for (var i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+          names.forEach(function (name) {
+            if (name.indexOf('_ga') !== 0) return;
+            domains.forEach(function (d) {
+              document.cookie =
+                name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '') + '; SameSite=Lax';
+            });
+          });
+        } catch (e) {}
+      }
+
+      function apply(choice) {
+        granted = choice === 'granted';
+        window['ga-disable-' + id] = !granted;
+        if (granted) {
+          var first = !loaded;
+          load();
+          if (!first) gtag('consent', 'update', { analytics_storage: 'granted' });
+        } else if (loaded) {
+          gtag('consent', 'update', { analytics_storage: 'denied' });
+          clearGaCookies();
+        }
+      }
+
+      var stored = null;
+      try {
+        stored = localStorage.getItem(CONSENT_KEY);
+      } catch (e) {}
+      if (stored === 'granted') apply('granted');
+
+      // 首次載入與每次 ClientRouter 換頁都會觸發；此時網址與 <title> 已是新頁的。
+      // 首次載入那一頁已由 gtag 自動送出（lastUrl 相同），這裡只會送出之後的換頁
+      document.addEventListener('astro:page-load', sendPageView);
+
+      // 橫幅上的選擇。第一次同意時 gtag 載入後會自動送出這一頁；
+      // 拒絕後換了頁再同意的情況，這一頁還沒算過，由 sendPageView 補送
+      document.addEventListener(CONSENT_EVENT, function (e) {
+        var wasGranted = granted;
+        apply(e.detail);
+        if (granted && !wasGranted) sendPageView();
+      });
+    </script>
+  )
+}

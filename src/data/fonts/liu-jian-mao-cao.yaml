@@ -1,0 +1,104 @@
+name:
+  en: Liu Jian Mao Cao
+  zh: 鐘齊流江毛筆草體
+  zh-Hans: 钟齐流江毛笔草体
+designer: Liu Zhengjiang / ZhongQi / Kimberly Geswein
+category: handwriting
+scripts:
+  - zh-Hans
+  - latin
+  - number
+weights:
+  - 400
+italic: false
+variable: false
+license:
+  id: ofl
+  tier: A
+  commercialOk: true
+  url: https://fonts.google.com/specimen/Liu+Jian+Mao+Cao/license
+  verifiedAt: "2026-12-26"
+usage:
+  print: "yes"
+  webEmbed: "yes"
+  appEmbed: "yes"
+  logo: "yes"
+  video: "yes"
+  redistribute: with-license
+  modify: rename-required
+  attribution: with-font-file
+  sourceUrl: https://openfontlicense.org/
+source:
+  type: google
+  provider: google
+  family: Liu Jian Mao Cao
+  subsetStrategy: google-text
+  npm: "@fontsource/liu-jian-mao-cao"
+previewText: 笔走龙蛇 草书
+downloadUrl: https://fonts.google.com/specimen/Liu+Jian+Mao+Cao
+featured: false
+pairings:
+  - cormorant-garamond
+  - eb-garamond
+  - noto-serif-sc
+useCases:
+  - poster
+  - logo
+  - packaging
+  - subtitle
+i18n:
+  en:
+    summary: A grass-script (caoshu) brush font based on the calligraphy of Liu Zhengjiang, with Latin by Kimberly Geswein. Boundless yet mellow, its full, flowing strokes bring ink-in-motion energy to posters, book covers, film titles, and cultural branding — best at large sizes and in short phrases.
+    faq:
+      - q: Can I use Liu Jian Mao Cao for commercial projects, logos, and client work?
+        a: Yes. Liu Jian Mao Cao is released under the SIL Open Font License 1.1 (OFL-1.1), which allows free commercial use across websites, print, packaging, videos, apps, and brand logos without paying royalties.
+      - q: Do I need to credit the author or include a license file when using Liu Jian Mao Cao?
+        a: No credit is needed on finished designs (such as images, PDFs, videos, or websites typeset with the font). If you bundle or redistribute the font files themselves inside an app, game, or self-hosted package, include the original OFL.txt / LICENSE file unmodified.
+      - q: Can I modify or subset Liu Jian Mao Cao?
+        a: Yes, you may modify and subset Liu Jian Mao Cao under OFL 1.1. If you redistribute a modified version, keep it under OFL 1.1 and do not use the original Reserved Font Name (if declared in the license header).
+      - q: How should I load or pair Liu Jian Mao Cao on the web?
+        a: Liu Jian Mao Cao loads via Google Fonts automatic unicode-range chunking, so browsers only fetch glyphs actually rendered on the page. For crisp mixed-script typography, place a Latin typeface such as Cormorant Garamond or EB Garamond ahead of Liu Jian Mao Cao in your CSS font-family stack.
+  zh-Hant:
+    summary: 以書法家 Liu Zhengjiang 的草書為本的毛筆字體，拉丁字母由 Kimberly Geswein 設計。筆勢連綿奔放卻不失圓融，如流水般飽滿流暢，適合海報、書封、影視片名與文化品牌，建議以大字短句呈現。
+    faq:
+      - q: 鐘齊流江毛筆草體 可以免費商用、做 Logo 或接案交稿嗎？
+        a: 可以。鐘齊流江毛筆草體 採用 SIL OFL 1.1 開源字體授權，可免費使用於商業網站、印刷品、商品包裝、影片字幕、App 與品牌 Logo／設計交稿，無需支付授權費。
+      - q: 使用 鐘齊流江毛筆草體 需要標註作者或附上授權檔嗎？
+        a: 單純用字體排出來的圖文成品、海報、影片或網站頁面，不需要標註作者。只有當你「打包或散布字型檔本身」（例如嵌入 App、遊戲或自架字型檔供下載）時，才需將原版 OFL.txt / LICENSE 授權檔原封不動一併附上。
+      - q: 可以修改 鐘齊流江毛筆草體 或製作網頁子集（Subset）嗎？
+        a: 可以。SIL OFL 1.1 允許修改與子集化；若要對外散布修改後的衍生字型檔，須沿用 OFL 1.1 授權，且不可使用原作者宣告的保留字體名稱（Reserved Font Name）。
+      - q: 在網站使用 鐘齊流江毛筆草體 有什麼效能或搭配建議？
+        a: 鐘齊流江毛筆草體 透過 Google Fonts 自動分塊（unicode-range） 載入，瀏覽器只會下載頁面實際用到的字符區塊。中英混排時建議將 Cormorant Garamond、EB Garamond 等拉丁字體排在 font-family 前面，讓英數更精緻。
+  zh-Hans:
+    summary: 以书法家 Liu Zhengjiang 的草书为蓝本的毛笔字体，拉丁字母由 Kimberly Geswein 设计。笔势连绵奔放又不失圆融，如流水般饱满流畅，适合海报、书封、影视片名和文化品牌，建议以大字短句呈现。
+    faq:
+      - q: 钟齐流江毛笔草体可以免费商用、用于 Logo 设计或客户项目吗？
+        a: 可以。钟齐流江毛笔草体采用 SIL OFL 1.1 开源字体授权，可免费用于商业网站、印刷品、商品包装、视频字幕、App 以及品牌 Logo 和客户项目交付，无需支付授权费用。
+      - q: 使用钟齐流江毛笔草体需要注明作者或附上许可证文件吗？
+        a: 用字体排版制作的图片、海报、视频或网页等成品，不需要注明作者。只有在“打包或分发字体文件本身”时（例如嵌入 App、游戏，或自行托管字体文件供下载），才需要将原版 OFL.txt / LICENSE 许可证文件原样一并附上。
+      - q: 可以修改钟齐流江毛笔草体或制作网页子集（Subset）吗？
+        a: 可以。SIL OFL 1.1 允许修改和子集化；如果要对外分发修改后的衍生字体文件，必须继续采用 OFL 1.1 授权，并且不得使用原作者声明的保留字体名称（Reserved Font Name）。
+      - q: 在网站上使用钟齐流江毛笔草体有什么性能或搭配建议？
+        a: 钟齐流江毛笔草体通过 Google Fonts 自动分块（unicode-range）加载，浏览器只会下载页面实际用到的字符区块。中英混排时，建议把 Cormorant Garamond、EB Garamond 等拉丁字体放在 font-family 的前面，让英文和数字更精致。
+  ja:
+    summary: 書家 Liu Zhengjiang の草書をもとにした毛筆フォントで、欧文は Kimberly Geswein によるデザイン。奔放でありながら穏やかな、水の流れのような筆勢が、ポスター、書籍の表紙、映像タイトル、文化系ブランディングに躍動感を与えます。大きなサイズの短いフレーズでの使用がおすすめです。
+    faq:
+      - q: Liu Jian Mao Cao は商用利用やロゴ作成に無料で使えますか？
+        a: はい。Liu Jian Mao Cao は SIL Open Font License 1.1（OFL-1.1） で公開されており、Web サイト、印刷物、パッケージ、動画、アプリ、ブランドロゴやクライアント案件まで無料で商用利用できます。
+      - q: Liu Jian Mao Cao を使うときクレジット表記やライセンスファイルの同梱は必要ですか？
+        a: フォントで組んだ画像・動画・PDF・Web ページなどの成果物にはクレジット表記は不要です。アプリやゲームにフォントファイル自体を同梱・再配布する場合のみ、元の OFL.txt / LICENSE ファイルを改変せず同梱してください。
+      - q: Liu Jian Mao Cao を改変したりサブセット化したりできますか？
+        a: はい。OFL 1.1 のもとで改変やサブセット化が可能です。改変版を再配布する場合は OFL 1.1 を維持し、予約フォント名（Reserved Font Name）が指定されている場合は別名にしてください。
+      - q: Web サイトで Liu Jian Mao Cao を軽く読み込むコツやおすすめ組み合わせは？
+        a: Liu Jian Mao Cao は Google Fonts の unicode-range 分割配信 に対応しており、ページで使われた文字ブロックのみ取得されます。和欧混植では Cormorant Garamond・EB Garamond などの欧文フォントを font-family の先頭に置くと英数字が整います。
+  ko:
+    summary: 서예가 Liu Zhengjiang의 초서를 바탕으로 한 붓글씨 폰트로, 라틴 글자는 Kimberly Geswein이 디자인했어요. 거침없으면서도 부드럽게 흐르는 획이 포스터, 책 표지, 영상 타이틀, 문화 브랜딩에 생동감 있는 먹의 기운을 더해요. 큰 크기의 짧은 문구로 쓰는 걸 추천해요.
+    faq:
+      - q: Liu Jian Mao Cao 폰트를 상업용 프로젝트, 로고, 클라이언트 작업에 무료로 써도 되나요?
+        a: 네. Liu Jian Mao Cao 폰트는 SIL Open Font License 1.1(OFL-1.1)로 배포되어, 웹사이트·인쇄물·패키지·영상·앱·브랜드 로고 등 상업적 용도에 로열티 없이 무료로 사용할 수 있어요.
+      - q: Liu Jian Mao Cao 폰트를 쓸 때 출처 표기나 라이선스 파일 첨부가 필요한가요?
+        a: 폰트로 작업한 이미지, PDF, 영상, 웹사이트 같은 결과물에는 출처를 표기하지 않아도 돼요. 앱이나 게임, 직접 호스팅하는 패키지 등에 폰트 파일 자체를 포함하거나 재배포할 때만 원본 OFL.txt / LICENSE 파일을 수정하지 말고 함께 넣어 주세요.
+      - q: Liu Jian Mao Cao 폰트를 수정하거나 서브셋으로 만들어도 되나요?
+        a: 네. OFL 1.1에 따라 수정하거나 서브셋을 만들 수 있어요. 수정한 버전을 재배포할 때는 OFL 1.1 라이선스를 그대로 유지하고, 라이선스에 예약 폰트 이름(RFN)이 선언되어 있다면 원래 이름을 사용하지 마세요.
+      - q: 웹에서 Liu Jian Mao Cao 폰트를 가볍게 불러오는 방법이나 추천 조합이 있나요?
+        a: Liu Jian Mao Cao 폰트는 Google Fonts의 unicode-range 자동 분할 방식으로 제공되어, 브라우저가 페이지에서 실제로 쓰인 글자 구간만 내려받아요. 영문과 함께 쓸 때는 CSS font-family에서 Cormorant Garamond, EB Garamond 같은 라틴 폰트를 Liu Jian Mao Cao보다 앞에 두면 영문과 숫자가 더 깔끔해져요.

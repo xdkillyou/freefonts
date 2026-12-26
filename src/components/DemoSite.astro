@@ -1,9 +1,11 @@
 ---
 import type { DemoCopy } from '@/lib/demoCopy';
+import type { SampleLang } from '@/lib/sampleLang';
 
 interface Props {
   copy: DemoCopy;
-  lang: 'zh-Hant' | 'en' | 'ja';
+  /** 樣本語言，同時作為面板的 lang 屬性（zh-Hant／zh-Hans／ja／ko／en） */
+  lang: SampleLang;
   /**
    * 該字體的可用字重。省略時（左右對比頁）字重改由前端設定 --w-* 變數並
    * 填入 [data-demo-weights]，讓同一份標記可以在用戶端切換字體。

@@ -9,14 +9,23 @@ import LazyFonts from '@/components/LazyFonts.astro';
 import FavoriteSync from '@/components/FavoriteSync.astro';
 import { demoCopy, type DemoCopy } from '@/lib/demoCopy';
 import {
+  type SampleLang,
+  sampleLangOrder,
+  sampleLangLabel,
+  supportsSample,
+} from '@/lib/sampleLang';
+import {
   demoCssUrl,
   fontFamilyStack,
   embedSnippet,
   extraEmbedSnippets,
   isCJKFont,
+  fontDisplayName,
+  fontNameVariants,
+  primaryCjkScript,
   type FontEntry,
 } from '@/lib/fonts';
-import { getUI } from '@/i18n/ui';
+import { getUI, weightsLabel } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
 import { site } from '@/lib/site';
 
@@ -35,31 +44,22 @@ const fontCss = demoCssUrl(d);
 const family = fontFamilyStack(d);
 const sortedWeights = [...d.weights].sort((a, b) => a - b);
 
-const name = locale === 'zh-Hant' ? d.name.zh : d.name.en;
-const subName =
-  locale === 'zh-Hant' ? d.name.en : d.name.zh === d.name.en ? undefined : d.name.zh;
-const fullName = d.name.zh === d.name.en ? d.name.en : `${d.name.zh} ${d.name.en}`;
+const { name, subName } = fontDisplayName(d, locale);
+// 結構化資料用的完整名稱：介面語系的主名稱＋副名稱
+const fullName = subName ? `${name} ${subName}` : name;
 
 const localeContent = d.i18n?.[locale] ?? d.i18n?.en;
 const summary = localeContent?.summary;
 const fontFaqs = localeContent?.faq ?? [];
 
-// 預覽樣本語言：只顯示該字體支援的字集，英文為基準
-type SampleLang = 'zh-Hant' | 'en' | 'ja';
-const hasZh = d.scripts.includes('zh-Hant') || d.scripts.includes('zh-Hans');
-const hasJa = d.scripts.includes('ja');
-const sampleLangs: { key: SampleLang; label: string; copy: DemoCopy }[] = [];
-if (hasJa) sampleLangs.push({ key: 'ja', label: '日本語', copy: demoCopy.ja });
-if (hasZh) sampleLangs.push({ key: 'zh-Hant', label: '繁體中文', copy: demoCopy['zh-Hant'] });
-sampleLangs.push({ key: 'en', label: 'English', copy: demoCopy.en });
-const prefOrder: SampleLang[] =
-  locale === 'ja'
-    ? ['ja', 'zh-Hant', 'en']
-    : locale === 'zh-Hant'
-      ? ['zh-Hant', 'ja', 'en']
-      : ['en', 'ja', 'zh-Hant'];
-const defaultSample: SampleLang =
-  prefOrder.find((l) => sampleLangs.some((s) => s.key === l)) ?? 'en';
+// 預覽樣本語言：CJK 樣本只在字體 scripts 含該字集本身時提供（繁中／簡中分開），英文一律提供
+const sampleLangs: { key: SampleLang; label: string; copy: DemoCopy }[] = sampleLangOrder
+  .filter((l) => supportsSample(d.scripts, l))
+  .map((l) => ({ key: l, label: sampleLangLabel[l], copy: demoCopy[l] }));
+// 預設樣本：介面語系本身的樣本（字體有支援時）→ 字體第一個支援的 CJK 字集 → 英文
+const defaultSample: SampleLang = supportsSample(d.scripts, locale)
+  ? locale
+  : (primaryCjkScript(d) ?? 'en');
 
 const { html: embedHtml, css: embedCss } = embedSnippet(d);
 const extraEmbeds = extraEmbedSnippets(d, font.id, licenseName);
@@ -76,6 +76,8 @@ const ordered = [...all].sort((a, b) => {
 const idx = ordered.findIndex((f) => f.id === font.id);
 const prev = ordered[(idx - 1 + ordered.length) % ordered.length];
 const next = ordered[(idx + 1) % ordered.length];
+const prevName = fontDisplayName(prev.data, locale).name;
+const nextName = fontDisplayName(next.data, locale).name;
 const related = ordered
   .filter((f) => f.id !== font.id && f.data.category === d.category)
   .slice(0, 6);
@@ -93,7 +95,7 @@ const pairingCards = (d.pairings ?? [])
         : !currentIsCJK && otherIsCJK
           ? [font.id, other.id]
           : [font.id, other.id];
-    const otherName = locale === 'zh-Hant' ? other.data.name.zh : other.data.name.en;
+    const otherName = fontDisplayName(other.data, locale).name;
     return {
       entry: other,
       name: otherName,
@@ -176,7 +178,7 @@ const ogImageAlt = `${name} — ${licenseName} · ${site.name}`;
 const description = summary ?? t.demo.metaDesc(name, licenseName);
 const sameAsLinks = [...new Set([d.downloadUrl, d.license.url].filter(Boolean))];
 const keywords = [
-  fullName,
+  ...fontNameVariants(d),
   d.category,
   licenseName,
   ...d.scripts,
@@ -262,9 +264,7 @@ const previewWeightBold = sortedWeights.includes(700)
             <span class="chip bg-amber/10 text-amber-text">{t.demo.variableBadge}</span>
           )}
           {d.scripts.map((s) => <span class="chip bg-line/5 text-ink-soft">{t.scripts[s] ?? s}</span>)}
-          <span class="chip bg-line/5 text-ink-muted">
-            {d.weights.length} {locale === 'en' && d.weights.length === 1 ? 'weight' : t.card.weightsSuffix}
-          </span>
+          <span class="chip bg-line/5 text-ink-muted">{weightsLabel(locale, d.weights.length)}</span>
         </div>
         {summary && (
           <p class="page-subtitle max-w-3xl">{summary}</p>
@@ -614,8 +614,7 @@ const previewWeightBold = sortedWeights.includes(700)
                     {name} + {p.name}
                   </a>
                   <p class="mt-1 truncate text-xs text-ink-muted">
-                    {t.categories[p.entry.data.category]} · {p.entry.data.weights.length}{' '}
-                    {locale === 'en' && p.entry.data.weights.length === 1 ? 'weight' : t.card.weightsSuffix}
+                    {t.categories[p.entry.data.category]} · {weightsLabel(locale, p.entry.data.weights.length)}
                   </p>
                 </div>
                 <a href={p.mixHref} class="btn-ghost w-fit px-3 py-1.5 text-xs">
@@ -681,22 +680,22 @@ const previewWeightBold = sortedWeights.includes(700)
       <a
         href={localizedPath(`/font/${prev.id}`, locale)}
         class="group flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-line/12 bg-surface p-4 hover:border-amber"
-        title={locale === 'zh-Hant' ? prev.data.name.zh : prev.data.name.en}
+        title={prevName}
       >
         <span class="i-ph:arrow-left shrink-0 text-ink-muted group-hover:text-amber"></span>
         <span class="min-w-0 flex-1">
           <span class="block text-xs text-ink-muted">{t.demo.prev}</span>
-          <span class="block truncate font-semibold text-ink">{locale === 'zh-Hant' ? prev.data.name.zh : prev.data.name.en}</span>
+          <span class="block truncate font-semibold text-ink">{prevName}</span>
         </span>
       </a>
       <a
         href={localizedPath(`/font/${next.id}`, locale)}
         class="group flex min-w-0 flex-1 items-center justify-end gap-2 rounded-xl border border-line/12 bg-surface p-4 text-right hover:border-amber"
-        title={locale === 'zh-Hant' ? next.data.name.zh : next.data.name.en}
+        title={nextName}
       >
         <span class="min-w-0 flex-1">
           <span class="block text-xs text-ink-muted">{t.demo.next}</span>
-          <span class="block truncate font-semibold text-ink">{locale === 'zh-Hant' ? next.data.name.zh : next.data.name.en}</span>
+          <span class="block truncate font-semibold text-ink">{nextName}</span>
         </span>
         <span class="i-ph:arrow-right shrink-0 text-ink-muted group-hover:text-amber"></span>
       </a>

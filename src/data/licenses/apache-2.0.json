@@ -8,19 +8,28 @@
   "shareAlike": false,
   "tldr": {
     "zh-Hant": "寬鬆好用，可自由商用；散布字體檔時記得保留授權聲明即可。",
+    "zh-Hans": "宽松好用，可自由商用；分发字体文件时记得保留授权声明即可。",
     "en": "Permissive and easy — free for commercial use; just keep the license notice when distributing the font files.",
-    "ja": "寛容で扱いやすく商用無料。フォントファイルを配布する際にライセンス表示を保持するだけ。"
+    "ja": "寛容で扱いやすく商用無料。フォントファイルを配布する際にライセンス表示を保持するだけ。",
+    "ko": "제약이 적고 쓰기 편해요. 상업적으로 자유롭게 쓸 수 있고, 폰트 파일을 배포할 때 라이선스 고지만 유지하면 돼요."
   },
   "summary": {
     "zh-Hant": "寬鬆的開源授權，常見於 Google 早期字體（如 Roboto）。可自由商用、修改、嵌入與再散布。",
+    "zh-Hans": "宽松的开源许可证，常见于 Google 早期字体（如 Roboto）。可自由商用、修改、嵌入与再分发。",
     "en": "A permissive open-source license, common in early Google fonts (e.g. Roboto). Free to use commercially, modify, embed and redistribute.",
-    "ja": "寛容なオープンソースライセンスで、初期の Google フォント（Roboto など）でよく使われます。商用利用・改変・埋め込み・再配布が自由です。"
+    "ja": "寛容なオープンソースライセンスで、初期の Google フォント（Roboto など）でよく使われます。商用利用・改変・埋め込み・再配布が自由です。",
+    "ko": "제약이 적은 오픈소스 라이선스로, 초기 Google 폰트(예: Roboto)에서 흔히 쓰였어요. 상업적 이용, 수정, 임베딩, 재배포가 모두 자유로워요."
   },
   "notes": {
     "zh-Hant": [
       "「保留授權聲明」具體怎麼做：把字體附帶的 LICENSE 檔（Apache-2.0 全文）與版權聲明，以及若有的 NOTICE 檔，原封不動一起放進你散布的成品裡——例如放進專案的 licenses 資料夾，或在網站頁尾／App「開源授權」頁列出字體名稱與授權連結；別刪改。只有散布字體檔本身時才需要，排版成品不用。",
       "無衍生開源義務，你的產品可維持封閉。",
       "以字體排版產出的內容可自由商用。"
+    ],
+    "zh-Hans": [
+      "“保留授权声明”具体怎么做：把字体附带的 LICENSE 文件（Apache-2.0 全文）与版权声明，以及 NOTICE 文件（如果有），原封不动地和你分发的成品放在一起——例如放进项目的 licenses 文件夹，或在网站页脚／App 的“开源许可”页面列出字体名称与许可证链接；不要删改。只有分发字体文件本身时才需要，排版成品不用。",
+      "不要求衍生作品开源（无 Copyleft 义务），你的产品可以保持闭源。",
+      "用字体排版产出的内容可自由商用。"
     ],
     "en": [
       "What “keep the license notice” means in practice: ship the font’s LICENSE file (the full Apache-2.0 text) and its copyright line — plus the NOTICE file if one is included — unmodified alongside what you distribute, e.g. in a licenses folder or on an “Open-source licenses” page listing the font name and license link. Don’t alter it. Only needed when distributing the font files themselves, not typeset output.",
@@ -31,6 +40,11 @@
       "「ライセンス表示を保持する」の具体的なやり方：フォントに付属する LICENSE ファイル（Apache-2.0 全文）と著作権表示、そして NOTICE ファイルがあればそれも、改変せず配布物に同梱します——例えばプロジェクトの licenses フォルダに入れる、またはサイトのフッターやアプリの「オープンソースライセンス」ページにフォント名とライセンスへのリンクを記載。フォントファイル自体を配布するときのみ必要で、組版した成果物には不要です。",
       "コピーレフト義務はなく、あなたの製品はクローズドのままで構いません。",
       "フォントで組版した内容は自由に商用利用できます。"
+    ],
+    "ko": [
+      "‘라이선스 고지를 유지한다’는 실제로 이렇게 하면 돼요. 폰트에 포함된 LICENSE 파일(Apache-2.0 전문)과 저작권 표시, 그리고 NOTICE 파일이 있다면 그것까지 수정하지 않고 배포하는 결과물에 함께 넣으세요. 예를 들어 프로젝트의 licenses 폴더에 넣거나, 웹사이트 푸터나 앱의 ‘오픈소스 라이선스’ 페이지에 폰트 이름과 라이선스 링크를 적어 두면 돼요. 내용은 고치지 마세요. 폰트 파일 자체를 배포할 때만 필요하고, 조판한 결과물에는 필요 없어요.",
+      "카피레프트 의무가 없어서 제품을 비공개 소스로 유지해도 돼요.",
+      "폰트로 조판한 콘텐츠는 자유롭게 상업적으로 이용할 수 있어요."
     ]
   },
   "url": "https://www.apache.org/licenses/LICENSE-2.0",
