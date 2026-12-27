@@ -310,6 +310,8 @@ export const ui = {
       label: 'Cookie 同意',
       message:
         '我們想使用 Google Analytics 的 Cookie 來了解網站的使用情形。除非你同意，否則不會傳送任何資料給 Google Analytics。',
+      notice:
+        '本站使用 Google Analytics 的 Cookie 了解網站的使用情形，預設為開啟。按「拒絕」即可關閉，之後也能從頁尾的「Cookie 設定」更改。',
       learnMore: '隱私權政策',
       accept: '同意',
       decline: '拒絕',
@@ -625,6 +627,8 @@ export const ui = {
       label: 'Cookie 同意',
       message:
         '我们希望使用 Google Analytics 的 Cookie 来了解网站的使用情况。除非你同意，否则不会向 Google Analytics 发送任何数据。',
+      notice:
+        '本站使用 Google Analytics 的 Cookie 来了解网站的使用情况，默认开启。点击“拒绝”即可关闭，之后也可以通过页脚的“Cookie 设置”更改。',
       learnMore: '隐私政策',
       accept: '同意',
       decline: '拒绝',
@@ -942,6 +946,8 @@ export const ui = {
       label: 'Cookie consent',
       message:
         'We’d like to use Google Analytics cookies to understand how the site is used. Nothing is sent to Google Analytics unless you accept.',
+      notice:
+        'We use Google Analytics cookies to understand how the site is used. They are on by default. Choose “Decline” to turn them off, or change this later under “Cookie settings” in the footer.',
       learnMore: 'Privacy policy',
       accept: 'Accept',
       decline: 'Decline',
@@ -1258,6 +1264,8 @@ export const ui = {
       label: 'Cookie の同意',
       message:
         'サイトの利用状況を把握するため、Google Analytics の Cookie を使用させてください。同意いただかない限り、Google Analytics には何も送信されません。',
+      notice:
+        'サイトの利用状況を把握するため、Google Analytics の Cookie を使用しています（初期設定はオン）。「拒否する」を選ぶとオフになり、ページ下部の「Cookie 設定」からいつでも変更できます。',
       learnMore: 'プライバシーポリシー',
       accept: '同意する',
       decline: '拒否する',
@@ -1573,6 +1581,8 @@ export const ui = {
       label: '쿠키 동의',
       message:
         '사이트 이용 현황을 파악하기 위해 Google Analytics 쿠키를 사용하려고 해요. 동의하지 않으면 Google Analytics로 아무것도 전송되지 않아요.',
+      notice:
+        '사이트 이용 현황을 파악하기 위해 Google Analytics 쿠키를 사용하고 있어요. 기본으로 켜져 있어요. ‘거부’를 누르면 꺼지고, 나중에 페이지 아래쪽의 ‘쿠키 설정’에서도 바꿀 수 있어요.',
       learnMore: '개인정보 처리방침',
       accept: '동의',
       decline: '거부',

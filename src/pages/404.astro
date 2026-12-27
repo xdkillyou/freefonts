@@ -24,6 +24,7 @@ const packs = Object.fromEntries(
         consent: {
           label: t.consent.label,
           message: t.consent.message,
+          notice: t.consent.notice,
           learnMore: t.consent.learnMore,
           decline: t.consent.decline,
           accept: t.consent.accept,
@@ -45,6 +46,7 @@ const packs = Object.fromEntries(
     consent: {
       label: string;
       message: string;
+      notice: string;
       learnMore: string;
       decline: string;
       accept: string;
@@ -133,6 +135,8 @@ const fallback = packs.en;
           var decline = banner.querySelector('[data-consent-choice="denied"]');
           var accept = banner.querySelector('[data-consent-choice="granted"]');
           if (msg) msg.textContent = c.message;
+          var notice = banner.querySelector('[data-consent-notice]');
+          if (notice) notice.textContent = c.notice;
           if (privacy) {
             privacy.textContent = c.learnMore;
             privacy.setAttribute('href', c.privacyHref);

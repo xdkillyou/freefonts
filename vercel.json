@@ -1,5 +1,20 @@
 {
   "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/consent-mode.json",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "(?:[A-Z]{2})" }],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(?:AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH|AX|GP|MQ|GF|RE|YT|MF|EU|XX)"
+        }
+      ],
+      "destination": "/consent-mode/notice.json"
+    },
+    { "source": "/consent-mode.json", "destination": "/consent-mode/ask.json" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -26,6 +41,10 @@
     {
       "source": "/(og.png|icon-192.png|icon-512.png|apple-touch-icon.png|favicon.svg|logo.svg)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/consent-mode.json",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
     },
     {
       "source": "/og/(.*)",

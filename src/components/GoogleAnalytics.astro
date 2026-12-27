@@ -1,14 +1,19 @@
 ---
 /**
- * Google Analytics 4（gtag.js），同意後才載入。`site.analytics.gaMeasurementId`
+ * Google Analytics 4（gtag.js）。多數地區預設載入，歐洲經濟區／英國／瑞士同意後才載入。`site.analytics.gaMeasurementId`
  * 留空就整個不渲染。同意的 UI 在 `ConsentBanner.astro`，儲存在 `src/lib/consent.ts`。
  *
  * 幾個不明顯的決定：
  *
- * 1. 訪客按下「接受」之前，完全不載入 gtag.js、不對 Google 發任何請求（Google
- *    稱為 basic consent mode）。沒採用「先送無 cookie ping」的 advanced 模式：
- *    小流量站達不到 Google 的建模門檻，那些 ping 在報表裡幾乎看不到，卻要在
- *    隱私權政策多解釋一層。未同意訪客的整體流量仍可從 Vercel Web Analytics 看到。
+ * 1. 地區由自己的網域判斷，不用 Google consent mode 的 `region` 參數：那個做法要先
+ *    載入 gtag.js 才知道地區，需要先詢問的訪客在同意前就會連到 Google、送出無 cookie
+ *    ping。這裡改抓同源的 `/consent-mode.json`，Vercel 依 `x-vercel-ip-country` 改寫到
+ *    `ask` 或 `notice`（規則與國家清單在 `vercel.json` 的 rewrites）：
+ *    - `notice`：訪客沒選過就直接載入，橫幅告知並可關閉。
+ *    - `ask`：按「同意」之前完全不載入 gtag.js、不對 Google 發任何請求。
+ *    判斷失敗、逾時、沒有地區資訊，或瀏覽器送出 Global Privacy Control 時一律當 `ask`。
+ *    已經選過的訪客不查地區，直接照他的選擇；拒絕過的人不會因為改成預設收集而被重新開啟。
+ *    預設收集只在正式網域生效，本機與預覽網址要按「同意」才會載入，避免測試流量進報表。
  *    廣告相關的 consent 一律 denied（本站不投廣告、不開 Google Signals）。
  *
  * 2. 第一頁的 page_view 交給 gtag 自己送（`config` 的預設行為），之後每次
@@ -25,8 +30,8 @@
  *    inline script 不會重跑，所以狀態（是否已載入）留在閉包裡，document 上的
  *    監聽器也只掛一次。`window.__gaInit` 是多一層保險。
  *
- * 4. `window.gtag` 在同意後才掛上去。`src/lib/analytics.ts` 用 `window.gtag?.()`
- *    送自訂事件，所以同意前的互動不會被排進 dataLayer、事後補送。
+ * 4. `window.gtag` 在載入 GA 時才掛上去。`src/lib/analytics.ts` 用 `window.gtag?.()`
+ *    送自訂事件，所以載入前的互動不會被排進 dataLayer、事後補送。
  *
  * 5. 撤回同意時：設 `window['ga-disable-<id>']`（GA 官方的停用開關，之後所有
  *    送出都變 no-op）、consent 改回 denied、刪掉 `_ga*` cookie。
@@ -38,11 +43,12 @@ import { site } from '@/lib/site';
 import { CONSENT_EVENT, CONSENT_KEY } from '@/lib/consent';
 
 const id = site.analytics.gaMeasurementId;
+const prodHost = new URL(site.url).hostname;
 ---
 
 {
   id && (
-    <script is:inline define:vars={{ id, CONSENT_KEY, CONSENT_EVENT }}>
+    <script is:inline define:vars={{ id, CONSENT_KEY, CONSENT_EVENT, prodHost }}>
       if (window.__gaInit) return;
       window.__gaInit = true;
 
@@ -116,11 +122,37 @@ const id = site.analytics.gaMeasurementId;
         }
       }
 
+      // 向同源端點問這個地區的預設模式；任何失敗都退回較嚴格的 'ask'
+      function fetchMode() {
+        if (navigator.globalPrivacyControl === true) return Promise.resolve('ask');
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 4000, 'ask');
+          fetch('/consent-mode.json', { cache: 'no-store', credentials: 'omit' })
+            .then(function (r) {
+              return r.ok ? r.json() : null;
+            })
+            .then(function (j) {
+              resolve(j && j.mode === 'notice' ? 'notice' : 'ask');
+            })
+            .catch(function () {
+              resolve('ask');
+            });
+        });
+      }
+
+      // 訪客這次造訪已在橫幅上選過（localStorage 不可用時也要算數）
+      var decided = false;
       var stored = null;
       try {
         stored = localStorage.getItem(CONSENT_KEY);
       } catch (e) {}
       if (stored === 'granted') apply('granted');
+      window.__consentMode = fetchMode();
+      if (stored !== 'granted' && stored !== 'denied') {
+        window.__consentMode.then(function (mode) {
+          if (mode === 'notice' && !decided && location.hostname === prodHost) apply('granted');
+        });
+      }
 
       // 首次載入與每次 ClientRouter 換頁都會觸發；此時網址與頁面標題已是新頁的（這段會輸出到 HTML，勿寫出標題標籤的字面，簡易爬蟲會誤判）。
       // 首次載入那一頁已由 gtag 自動送出（lastUrl 相同），這裡只會送出之後的換頁
@@ -130,6 +162,7 @@ const id = site.analytics.gaMeasurementId;
       // 拒絕後換了頁再同意的情況，這一頁還沒算過，由 sendPageView 補送
       document.addEventListener(CONSENT_EVENT, function (e) {
         var wasGranted = granted;
+        decided = true;
         apply(e.detail);
         if (granted && !wasGranted) sendPageView();
       });

@@ -20,9 +20,9 @@ export type AnalyticsEvents = {
 };
 
 /**
- * 只送 GA、不送 Vercel 的事件。搜尋字詞是訪客自己打的文字，只在訪客同意 Cookie 橫幅
- * 之後才送出（`window.gtag` 同意後才存在）；Vercel Web Analytics 不經同意就會收事件，
- * 所以不送。隱私權政策第 3 節是照這個行為寫的，改這裡要同步改五語系。
+ * 只送 GA、不送 Vercel 的事件。搜尋字詞是訪客自己打的文字，只在 GA 已啟用時
+ * 送出（`window.gtag` 載入 GA 後才存在，訪客可以關閉）；Vercel Web Analytics 無法由訪客
+ * 關閉，所以不送。隱私權政策第 3 節是照這個行為寫的，改這裡要同步改五語系。
  */
 const GA_ONLY: ReadonlySet<keyof AnalyticsEvents> = new Set(['search']);
 

@@ -214,14 +214,19 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 
 正式環境的腳本與回報端點都在同源 `/_vercel/insights/*`（套件內把 mode 寫死為 `production`），所以 CSP 的 `script-src 'self'` 與 `connect-src 'self'` 已涵蓋，**不需要放寬**。Vercel Web Analytics 是 cookieless 的，不受 cookie 同意橫幅管轄（橫幅只管 GA）。
 
-### Google Analytics 4（同意後才載入）
+### Google Analytics 4（多數地區預設載入，歐洲經濟區／英國／瑞士同意後才載入）
 
 與 Vercel Web Analytics 並存，評估 ID 在 `src/lib/site.ts` 的 `analytics.gaMeasurementId`（留空就整套不渲染）。
 
-- `src/components/GoogleAnalytics.astro`：放在 `BaseLayout.astro` 的 `<head>`（主題／語系 inline script 之後、`<ClientRouter />` 之前），**每一頁都要有、位置一致**（含 `chrome={false}` 的 404），ClientRouter 換頁時才會保留同一段 inline script、只執行一次。訪客按「接受」之前**完全不載入 gtag.js、不對 Google 發任何請求**；gtag.js 是同意後才在執行期插入，所以 HTML 裡不會有靜態的 `googletagmanager.com` `<script src>`。廣告相關 consent 一律 denied，不開 Google Signals。
+- `src/components/GoogleAnalytics.astro`：放在 `BaseLayout.astro` 的 `<head>`（主題／語系 inline script 之後、`<ClientRouter />` 之前），**每一頁都要有、位置一致**（含 `chrome={false}` 的 404），ClientRouter 換頁時才會保留同一段 inline script、只執行一次。gtag.js 是在執行期插入，所以 HTML 裡不會有靜態的 `googletagmanager.com` `<script src>`。廣告相關 consent 一律 denied，不開 Google Signals。
+- **地區預設值**：訪客沒選過時，inline script 抓同源的 `/consent-mode.json`。`vercel.json` 的 rewrites 依 `x-vercel-ip-country` 改寫到 `public/consent-mode/notice.json`（預設收集、橫幅告知可關閉）或 `ask.json`（同意前**完全不載入 gtag.js、不對 Google 發任何請求**）。要調整哪些國家先詢問，改 rewrites 的國家清單，並同步 `privacyContent`。
+  - 判斷失敗、逾時、沒有地區資訊、瀏覽器送出 Global Privacy Control，一律當 `ask`。
+  - 訪客選過就以選擇為準；拒絕過的人不會被重新開啟。
+  - 預設收集只在 `site.url` 的網域生效，本機與預覽網址要按「同意」才會載入。
+  - ⚠️ 不要在 `public/` 放實體的 `consent-mode.json`：檔案優先於 rewrite，會讓所有地區拿到同一個值。`astro dev`／`preview` 沒有 rewrite，本機一律是 `ask`。
 - `src/components/ConsentBanner.astro`：同意橫幅，放在 `<body>`，不受 `chrome` 影響、每頁都有。選擇存在 localStorage 的 `analytics-consent`，讀寫集中在 `src/lib/consent.ts`（inline script 無法 import，key 與事件名稱以 `define:vars` 帶進 `GoogleAnalytics.astro`）。
 - 撤回同意的入口：任何帶 `data-consent-open` 的元素都會重新叫出橫幅，目前是頁尾「Cookie 設定」按鈕（`Footer.astro`，只在有設 GA 時渲染）。隱私權政策有寫到這個入口，別拿掉。
-- 自訂事件由 `src/lib/analytics.ts` 同時送往 Vercel（`window.va`）與 GA（`window.gtag`，同意後才存在）。例外是首頁搜尋的 `search` 事件：搜尋字詞是訪客自己打的文字，**只送 GA、不送 Vercel**（該檔的 `GA_ONLY`），隱私權政策第 3 節是照這個行為寫的。
+- 自訂事件由 `src/lib/analytics.ts` 同時送往 Vercel（`window.va`）與 GA（`window.gtag`，載入 GA 後才存在）。例外是首頁搜尋的 `search` 事件：搜尋字詞是訪客自己打的文字，**只送 GA、不送 Vercel**（該檔的 `GA_ONLY`），隱私權政策第 3 節是照這個行為寫的。
 - ⚠️ **GA 後台的「頁面根據瀏覽器記錄事件而變更」必須保持關閉**（資料串流 → 加強型評估 → 網頁瀏覽 → 進階設定）。第一頁的 `page_view` 由 gtag 自動送出，之後每次 ClientRouter 換頁由本站在 `astro:page-load` 補送一次；首頁篩選器與組合器會用 `history.replaceState` 改網址，那個選項打開會把每次 replaceState 都算成瀏覽、換頁也會重複計算。細節見元件開頭註解。
 - 改載入方式（例如換 GTM 容器）、開 Google Signals 或廣告功能時，要同步檢查 CSP 與 `src/i18n/content.ts` 的 `privacyContent`（五語系）。
 
@@ -249,9 +254,9 @@ GA 資源 558560712（帳戶「Free Fonts for Work」）。以下是 2026-12-28 
 
 #### 去哪裡看數據
 
-- **GA → 報表**：流量來源（獲客）、各頁瀏覽（參與 → 網頁和畫面）、事件次數（參與 → 事件）。只含同意 Cookie 橫幅的訪客。
+- **GA → 報表**：流量來源（獲客）、各頁瀏覽（參與 → 網頁和畫面）、事件次數（參與 → 事件）。不含拒絕的訪客，以及歐洲經濟區／英國／瑞士尚未同意的訪客。
 - **GA → 探索**：要用上面的自訂維度拆解（哪款字體被取得最多、哪種嵌入格式最常被複製、搜尋字詞）得在這裡自己拉表，標準報表預設不顯示自訂維度。
-- **Vercel → 專案 `freefonts` → Analytics**：含未同意的訪客，數字比 GA 完整，但免費方案只保留 31 天，也看不到自訂事件。
+- **Vercel → 專案 `freefonts` → Analytics**：含拒絕或未同意 GA 的訪客，數字比 GA 完整，但免費方案只保留 31 天，也看不到自訂事件。
 
 ### 待填設定（`src/lib/site.ts`）
 
