@@ -122,7 +122,7 @@ const id = site.analytics.gaMeasurementId;
       } catch (e) {}
       if (stored === 'granted') apply('granted');
 
-      // 首次載入與每次 ClientRouter 換頁都會觸發；此時網址與 <title> 已是新頁的。
+      // 首次載入與每次 ClientRouter 換頁都會觸發；此時網址與頁面標題已是新頁的（這段會輸出到 HTML，勿寫出標題標籤的字面，簡易爬蟲會誤判）。
       // 首次載入那一頁已由 gtag 自動送出（lastUrl 相同），這裡只會送出之後的換頁
       document.addEventListener('astro:page-load', sendPageView);
 
