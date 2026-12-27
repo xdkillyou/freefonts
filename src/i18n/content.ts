@@ -912,7 +912,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
       '了解 Free Fonts for Work 如何處理瀏覽資料、Cookie、本機儲存空間（localStorage）、Vercel Web Analytics、經你同意才啟用的 Google Analytics，以及第三方字體 CDN 連線。',
     lead: 'Free Fonts for Work 是純靜態網站，沒有會員帳號，也不使用廣告 Cookie；分析用的 Cookie 只有在你於 Cookie 橫幅按下「同意」後才會設定。以下透明說明你瀏覽本站時發生的所有資料處理與網路連線。',
     updatedLabel: '最後更新',
-    updatedDate: '2026-12-26',
+    updatedDate: '2026-12-28',
     sections: [
       {
         title: '1. 我們不收集的資料',
@@ -931,7 +931,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
         title: '3. Google Analytics（僅在你同意後啟用）',
         body: [
           '本站也使用 Google Analytics 4，但只有在你於 Cookie 橫幅按下「同意」後才會啟用。在你同意之前，或你選擇拒絕時，本站不會載入 Google Analytics 的程式、不會傳送任何資料給 Google Analytics，也不會設定任何 Google Analytics Cookie。這適用於所有訪客，不分地區。',
-          '你同意後，Google Analytics 會設定第一方 Cookie（_ga 與 _ga_<id>）以區分不同訪客，並記錄頁面瀏覽與上述相同的互動事件（複製嵌入語法、點擊「取得字體」、收藏字體，以及在字體組合器複製或分享組合）。Google 會收到頁面網址與標題、來源網址（referrer）、瀏覽器與裝置資訊，以及由 IP 位址推算的大致地理位置；Google Analytics 4 不會儲存 IP 位址。',
+          '你同意後，Google Analytics 會設定第一方 Cookie（_ga 與 _ga_<id>）以區分不同訪客，並記錄頁面瀏覽與上述相同的互動事件（複製嵌入語法、點擊「取得字體」、收藏字體，以及在字體組合器複製或分享組合）。此外，你在首頁搜尋框輸入的字體名稱關鍵字也會記錄下來（只傳送給 Google Analytics，不會傳送給 Vercel Web Analytics），協助我們了解訪客想找哪些字體。Google 會收到頁面網址與標題、來源網址（referrer）、瀏覽器與裝置資訊，以及由 IP 位址推算的大致地理位置；Google Analytics 4 不會儲存 IP 位址。',
           '廣告相關功能一律關閉：廣告儲存（ad storage）、廣告使用者資料（ad user data）與廣告個人化（ad personalization）一律設為拒絕，未啟用 Google 信號（Google Signals），資料也不會用於廣告投放。',
           '你可以隨時透過頁尾的「Cookie 設定」連結更改選擇；同意後再改為拒絕，會停止 Google Analytics 並刪除它的 Cookie。你也可以使用 Google 提供的停用瀏覽器外掛程式（tools.google.com/dlpage/gaoptout）。關於 Google 如何處理這些資料，請參閱 Google 官方隱私權政策（policies.google.com/privacy）。',
         ],
@@ -966,7 +966,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
       'How Free Fonts for Work handles analytics (Vercel Web Analytics, plus Google Analytics only if you consent), cookies, browser localStorage, and third-party font CDN requests (Google Fonts and emfont).',
     lead: 'Free Fonts for Work is a fully static website with no user accounts and no advertising cookies. Analytics cookies are set only if you accept them in the cookie banner. Here is a transparent summary of everything that happens when you browse this site.',
     updatedLabel: 'Last updated',
-    updatedDate: '2026-12-26',
+    updatedDate: '2026-12-28',
     sections: [
       {
         title: '1. Data we do not collect',
@@ -985,7 +985,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
         title: '3. Google Analytics (only with your consent)',
         body: [
           'We also use Google Analytics 4, but only if you click “Accept” in the cookie banner. Until you do, and if you decline, the Google Analytics script is not loaded, nothing is sent to Google Analytics, and no Google Analytics cookies are set. This applies to every visitor, wherever you are.',
-          'If you accept, Google Analytics sets first-party cookies (_ga and _ga_<id>) to tell visitors apart, and records page views plus the same interactions listed above (copying embed code, “Get font” clicks, starring fonts, and copying or sharing a stack in the Font Stack Playground). Google receives the page URL and title, the referrer, browser and device information, and an approximate location derived from your IP address. Google Analytics 4 does not store IP addresses.',
+          'If you accept, Google Analytics sets first-party cookies (_ga and _ga_<id>) to tell visitors apart, and records page views plus the same interactions listed above (copying embed code, “Get font” clicks, starring fonts, and copying or sharing a stack in the Font Stack Playground). It also records the search terms you type into the homepage search box (sent to Google Analytics only, never to Vercel Web Analytics), so we can see which fonts visitors are looking for. Google receives the page URL and title, the referrer, browser and device information, and an approximate location derived from your IP address. Google Analytics 4 does not store IP addresses.',
           'Advertising features are turned off: ad storage, ad user data and ad personalization are always denied, Google Signals is not enabled, and the data is not used for ad targeting.',
           'You can change your choice at any time with the “Cookie settings” link in the footer. Declining after you have accepted stops Google Analytics and deletes its cookies. You can also use Google’s opt-out browser add-on (tools.google.com/dlpage/gaoptout). For how Google processes this data, see Google’s Privacy Policy (policies.google.com/privacy).',
         ],
@@ -1020,7 +1020,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
       'Free Fonts for Work におけるアクセス解析（Vercel Web Analytics と、同意いただいた場合のみの Google Analytics）、Cookie、localStorage の利用、Google Fonts や emfont などの外部フォント CDN 通信について説明します。',
     lead: 'Free Fonts for Work は完全な静的サイトです。アカウント登録はなく、広告用 Cookie も使用しません。アクセス解析用の Cookie は、Cookie バナーで「同意する」を選んだ場合にのみ設定されます。閲覧時に発生するデータ処理と外部通信を以下に明示します。',
     updatedLabel: '最終更新日',
-    updatedDate: '2026-12-26',
+    updatedDate: '2026-12-28',
     sections: [
       {
         title: '1. 収集しない情報',
@@ -1039,7 +1039,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
         title: '3. Google Analytics（同意いただいた場合のみ）',
         body: [
           '本サイトでは Google Analytics 4 も使用していますが、Cookie バナーで「同意する」を選んだ場合に限ります。同意いただくまで、また拒否された場合は、Google Analytics のスクリプトを読み込まず、Google Analytics へは何も送信せず、Google Analytics の Cookie も設定しません。これは地域を問わず、すべての訪問者に適用されます。',
-          '同意いただいた場合、Google Analytics は訪問者を区別するためにファーストパーティ Cookie（_ga および _ga_<id>）を設定し、ページビューと上記と同じ操作イベント（埋め込みコードのコピー、「フォントを入手」のクリック、お気に入り登録、フォント組み合わせツールでのコピー・共有）を記録します。Google には、ページの URL とタイトル、参照元（リファラー）、ブラウザと端末の情報、IP アドレスから推定されるおおよその地域が送信されます。なお、Google Analytics 4 は IP アドレスを保存しません。',
+          '同意いただいた場合、Google Analytics は訪問者を区別するためにファーストパーティ Cookie（_ga および _ga_<id>）を設定し、ページビューと上記と同じ操作イベント（埋め込みコードのコピー、「フォントを入手」のクリック、お気に入り登録、フォント組み合わせツールでのコピー・共有）を記録します。あわせて、トップページの検索ボックスに入力された検索キーワードも記録します（Google Analytics にのみ送信し、Vercel Web Analytics には送信しません）。どのようなフォントが探されているかを把握するためです。Google には、ページの URL とタイトル、参照元（リファラー）、ブラウザと端末の情報、IP アドレスから推定されるおおよその地域が送信されます。なお、Google Analytics 4 は IP アドレスを保存しません。',
           '広告関連の機能は無効にしています。広告ストレージ（ad storage）、広告ユーザーデータ（ad user data）、広告のパーソナライズ（ad personalization）は常に拒否に設定し、Google シグナル（Google Signals）も有効にしていません。データが広告配信に使われることはありません。',
           '選択はページ下部の「Cookie 設定」リンクからいつでも変更できます。同意後に拒否へ切り替えると、Google Analytics は停止し、その Cookie も削除されます。Google のオプトアウト アドオン（tools.google.com/dlpage/gaoptout）も利用できます。Google によるデータの取り扱いについては Google プライバシーポリシー（policies.google.com/privacy）をご参照ください。',
         ],
@@ -1074,7 +1074,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
       '了解 Free Fonts for Work 如何处理浏览数据、Cookie、本地存储（localStorage）、Vercel Web Analytics、经你同意才启用的 Google Analytics，以及与第三方字体 CDN 的连接。',
     lead: 'Free Fonts for Work 是纯静态网站，没有用户账号，也不使用广告 Cookie；统计分析用的 Cookie 只有在你点击 Cookie 提示栏中的“同意”后才会设置。下面透明地说明你浏览本站时发生的所有数据处理与网络连接。',
     updatedLabel: '最后更新',
-    updatedDate: '2026-12-26',
+    updatedDate: '2026-12-28',
     sections: [
       {
         title: '1. 我们不收集的数据',
@@ -1093,7 +1093,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
         title: '3. Google Analytics（仅在你同意后启用）',
         body: [
           '本站还使用 Google Analytics 4，但只有在你点击 Cookie 提示栏中的“同意”后才会启用。在你同意之前，或者你选择拒绝时，本站不会加载 Google Analytics 脚本，不会向 Google Analytics 发送任何数据，也不会设置任何 Google Analytics Cookie。这一点适用于所有访客，不分地区。',
-          '你同意后，Google Analytics 会设置第一方 Cookie（_ga 和 _ga_<id>）来区分不同访客，并记录页面浏览以及上述相同的交互事件（复制嵌入代码、点击“获取字体”、收藏字体，以及在字体组合器中复制或分享组合）。Google 会收到页面网址与标题、来源页面（referrer）、浏览器与设备信息，以及根据 IP 地址推算的大致地理位置；Google Analytics 4 不会存储 IP 地址。',
+          '你同意后，Google Analytics 会设置第一方 Cookie（_ga 和 _ga_<id>）来区分不同访客，并记录页面浏览以及上述相同的交互事件（复制嵌入代码、点击“获取字体”、收藏字体，以及在字体组合器中复制或分享组合）。此外，你在首页搜索框中输入的字体名称关键词也会被记录（只发送给 Google Analytics，不会发送给 Vercel Web Analytics），帮助我们了解访客想找哪些字体。Google 会收到页面网址与标题、来源页面（referrer）、浏览器与设备信息，以及根据 IP 地址推算的大致地理位置；Google Analytics 4 不会存储 IP 地址。',
           '广告相关功能全部关闭：广告存储（ad storage）、广告用户数据（ad user data）与广告个性化（ad personalization）始终设为拒绝，未启用 Google 信号（Google Signals），数据也不会用于广告投放。',
           '你可以随时通过页脚的“Cookie 设置”链接更改选择；同意后再改为拒绝，会停止 Google Analytics 并删除它的 Cookie。你也可以使用 Google 提供的“Google Analytics 停用”浏览器插件（tools.google.com/dlpage/gaoptout）。关于 Google 如何处理这些数据，请参阅 Google 官方隐私政策（policies.google.com/privacy）。',
         ],
@@ -1128,7 +1128,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
       'Free Fonts for Work가 방문 분석(Vercel Web Analytics, 동의한 경우에만 쓰는 Google Analytics), 쿠키, 브라우저 localStorage, 외부 폰트 CDN(Google Fonts, emfont) 요청을 어떻게 다루는지 안내해요.',
     lead: 'Free Fonts for Work는 완전한 정적 웹사이트예요. 회원 계정도 광고 쿠키도 없으며, 분석용 쿠키는 쿠키 배너에서 ‘동의’를 눌렀을 때만 설정돼요. 이 사이트를 둘러볼 때 일어나는 데이터 처리와 네트워크 연결을 아래에 투명하게 정리했어요.',
     updatedLabel: '최종 업데이트',
-    updatedDate: '2026-12-26',
+    updatedDate: '2026-12-28',
     sections: [
       {
         title: '1. 수집하지 않는 정보',
@@ -1147,7 +1147,7 @@ export const privacyContent: Record<Locale, PrivacyCopy> = {
         title: '3. Google Analytics(동의한 경우에만)',
         body: [
           '이 사이트는 Google Analytics 4도 사용하지만, 쿠키 배너에서 ‘동의’를 누른 경우에만 사용해요. 동의하기 전이나 거부한 경우에는 Google Analytics 스크립트를 불러오지 않고, Google Analytics로 아무것도 보내지 않으며, Google Analytics 쿠키도 설정하지 않아요. 이는 지역과 관계없이 모든 방문자에게 똑같이 적용돼요.',
-          '동의하면 Google Analytics가 방문자를 구별하기 위해 퍼스트 파티 쿠키(_ga, _ga_<id>)를 설정하고, 페이지 조회와 위와 같은 기능 사용 이벤트(임베드 코드 복사, ‘폰트 받기’ 클릭, 별표, 폰트 조합기에서의 복사·공유)를 기록해요. Google에는 페이지 URL과 제목, 리퍼러, 브라우저와 기기 정보, IP 주소로 추정한 대략적인 위치가 전달돼요. Google Analytics 4는 IP 주소를 저장하지 않아요.',
+          '동의하면 Google Analytics가 방문자를 구별하기 위해 퍼스트 파티 쿠키(_ga, _ga_<id>)를 설정하고, 페이지 조회와 위와 같은 기능 사용 이벤트(임베드 코드 복사, ‘폰트 받기’ 클릭, 별표, 폰트 조합기에서의 복사·공유)를 기록해요. 또한 홈 화면 검색창에 입력한 검색어도 기록해요(Google Analytics에만 보내고, Vercel Web Analytics에는 보내지 않아요). 방문자가 어떤 폰트를 찾는지 파악하기 위해서예요. Google에는 페이지 URL과 제목, 리퍼러, 브라우저와 기기 정보, IP 주소로 추정한 대략적인 위치가 전달돼요. Google Analytics 4는 IP 주소를 저장하지 않아요.',
           '광고 관련 기능은 모두 꺼져 있어요. 광고 저장소(ad storage), 광고 사용자 데이터(ad user data), 광고 맞춤설정(ad personalization)은 항상 거부 상태이고, Google 신호 데이터(Google Signals)는 사용하지 않으며, 데이터를 광고 타기팅에 쓰지 않아요.',
           '선택은 페이지 아래쪽의 ‘쿠키 설정’ 링크에서 언제든지 바꿀 수 있어요. 동의한 뒤 거부로 바꾸면 Google Analytics가 중지되고 관련 쿠키도 삭제돼요. Google의 차단용 브라우저 부가기능(tools.google.com/dlpage/gaoptout)을 사용할 수도 있어요. Google이 데이터를 처리하는 방식은 Google 개인정보 처리방침(policies.google.com/privacy)을 참고하세요.',
         ],

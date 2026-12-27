@@ -118,6 +118,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
 </style>
 
 <script>
+  import { trackEvent } from '@/lib/analytics';
   import { injectFontCss } from '@/lib/loadFont';
   import { onPageLoad } from '@/lib/pageLifecycle';
   import { attachSlidingPill } from '@/lib/slidingPill';
@@ -280,11 +281,30 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
         apply();
       });
     });
+    // 搜尋字詞統計：停止輸入一段時間（或按 Enter／離開輸入框）才送，避免把打到一半的字都記下來。
+    // 只在使用者實際輸入時送；從網址 ?q= 還原的不算。
+    let searchTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastTrackedTerm = '';
+    function trackSearch() {
+      clearTimeout(searchTimer);
+      const term = state.qLower.slice(0, 100); // GA 參數值上限 100 字元
+      if (!term || term === lastTrackedTerm) return;
+      // 單一個英數字元沒有分析價值；單一個中日韓文字（例如「楷」）則是有意義的搜尋
+      if ([...term].length < 2 && !/[\u0080-\uffff]/.test(term)) return;
+      lastTrackedTerm = term;
+      // 結果數只看名稱比對，不受分類／字集篩選影響：0 代表站上沒有這款字體
+      const results = items.filter((item) => (item.dataset.name ?? '').includes(state.qLower)).length;
+      trackEvent('search', { search_term: term, results });
+    }
+
     searchEl?.addEventListener('input', () => {
       state.q = searchEl.value;
       state.qLower = searchEl.value.trim().toLowerCase();
       apply();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(trackSearch, 1500);
     });
+    searchEl?.addEventListener('change', trackSearch);
     sortEl?.addEventListener('change', () => {
       state.sort = sortEl.value;
       sortItems();
@@ -310,6 +330,7 @@ const countSuffixOne = locale === 'en' ? 'font' : t.filter.countSuffix;
     return () => {
       window.removeEventListener('scroll', onScroll);
       clearTimeout(previewTimer);
+      clearTimeout(searchTimer);
       offCatPill?.();
       offScriptPill?.();
     };

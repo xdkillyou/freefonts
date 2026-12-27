@@ -221,9 +221,37 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 - `src/components/GoogleAnalytics.astro`：放在 `BaseLayout.astro` 的 `<head>`（主題／語系 inline script 之後、`<ClientRouter />` 之前），**每一頁都要有、位置一致**（含 `chrome={false}` 的 404），ClientRouter 換頁時才會保留同一段 inline script、只執行一次。訪客按「接受」之前**完全不載入 gtag.js、不對 Google 發任何請求**；gtag.js 是同意後才在執行期插入，所以 HTML 裡不會有靜態的 `googletagmanager.com` `<script src>`。廣告相關 consent 一律 denied，不開 Google Signals。
 - `src/components/ConsentBanner.astro`：同意橫幅，放在 `<body>`，不受 `chrome` 影響、每頁都有。選擇存在 localStorage 的 `analytics-consent`，讀寫集中在 `src/lib/consent.ts`（inline script 無法 import，key 與事件名稱以 `define:vars` 帶進 `GoogleAnalytics.astro`）。
 - 撤回同意的入口：任何帶 `data-consent-open` 的元素都會重新叫出橫幅，目前是頁尾「Cookie 設定」按鈕（`Footer.astro`，只在有設 GA 時渲染）。隱私權政策有寫到這個入口，別拿掉。
-- 自訂事件由 `src/lib/analytics.ts` 同時送往 Vercel（`window.va`）與 GA（`window.gtag`，同意後才存在）。
+- 自訂事件由 `src/lib/analytics.ts` 同時送往 Vercel（`window.va`）與 GA（`window.gtag`，同意後才存在）。例外是首頁搜尋的 `search` 事件：搜尋字詞是訪客自己打的文字，**只送 GA、不送 Vercel**（該檔的 `GA_ONLY`），隱私權政策第 3 節是照這個行為寫的。
 - ⚠️ **GA 後台的「頁面根據瀏覽器記錄事件而變更」必須保持關閉**（資料串流 → 加強型評估 → 網頁瀏覽 → 進階設定）。第一頁的 `page_view` 由 gtag 自動送出，之後每次 ClientRouter 換頁由本站在 `astro:page-load` 補送一次；首頁篩選器與組合器會用 `history.replaceState` 改網址，那個選項打開會把每次 replaceState 都算成瀏覽、換頁也會重複計算。細節見元件開頭註解。
 - 改載入方式（例如換 GTM 容器）、開 Google Signals 或廣告功能時，要同步檢查 CSP 與 `src/i18n/content.ts` 的 `privacyContent`（五語系）。
+
+#### GA 後台設定（程式碼看不到，改事件時要同步）
+
+GA 資源 558560712（帳戶「Free Fonts for Work」）。以下是 2026-12-28 的設定：
+
+**自訂維度**（管理 → 資料顯示 → 自訂定義，範圍皆為「事件」）。事件參數要註冊成自訂維度才會出現在報表與探索裡，**而且不會回溯**，只對註冊之後收到的資料有效。
+
+| 維度名稱 | 事件參數 | 來自哪些事件 |
+|---|---|---|
+| Font | `font` | `get_font`、`copy_embed`、`toggle_favorite` |
+| Embed kind | `kind` | `copy_embed` |
+| Font provider | `provider` | `get_font` |
+| Favorite action | `action` | `toggle_favorite` |
+| Mix font count | `count` | `copy_mix_css`、`share_mix` |
+
+- `search` 事件的 `search_term` 是 GA 內建維度「搜尋字詞」，不用註冊。
+- `search` 事件的 `results`（名稱比對到幾款字體，0 代表站上沒有）**尚未註冊**，註冊前報表裡看不到。
+- ⚠️ 在 `src/lib/analytics.ts` 的 `AnalyticsEvents` 新增參數時，要到後台註冊同名的自訂維度。
+
+**重要事件**（管理 → 資料顯示 → 事件）：`get_font`、`copy_embed`，每次事件計一次、不設預設價值（設了會讓報表出現假的營收數字）。
+
+**資料保留**（管理 → 資料收集和修改 → 資料保留）：事件資料 14 個月（預設是 2 個月，會限制「探索」能回看的範圍）。
+
+#### 去哪裡看數據
+
+- **GA → 報表**：流量來源（獲客）、各頁瀏覽（參與 → 網頁和畫面）、事件次數（參與 → 事件）。只含同意 Cookie 橫幅的訪客。
+- **GA → 探索**：要用上面的自訂維度拆解（哪款字體被取得最多、哪種嵌入格式最常被複製、搜尋字詞）得在這裡自己拉表，標準報表預設不顯示自訂維度。
+- **Vercel → 專案 `freefonts` → Analytics**：含未同意的訪客，數字比 GA 完整，但免費方案只保留 31 天，也看不到自訂事件。
 
 ### 待填設定（`src/lib/site.ts`）
 
