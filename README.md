@@ -229,7 +229,7 @@ curl -I https://freefontsforwork.com    # 確認 5 個安全標頭都有回傳
 
 | 欄位 | 留空時的行為 |
 |---|---|
-| `donate.kofi` | `DonateButton` 不渲染 |
+| `donate.kofi`（目前已填：`freefontsforwork`） | `DonateButton` 不渲染，關於頁改顯示「贊助管道即將開放」的替代文字 |
 | `ads.adsenseClient` | 廣告不載入 |
 | `analytics.gaMeasurementId`（目前已填） | GA、同意橫幅與頁尾「Cookie 設定」都不渲染 |
 

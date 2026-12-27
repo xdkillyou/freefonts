@@ -10,7 +10,7 @@ export const site = {
 
   /** 贊助平台帳號：填入對應 handle 後贊助按鈕會自動啟用 */
   donate: {
-    kofi: '', // 例如 'freefontsforwork'（https://ko-fi.com/freefontsforwork）
+    kofi: 'freefontsforwork', // https://ko-fi.com/freefontsforwork
     buyMeACoffee: '', // 例如 'freefontsforwork'（https://buymeacoffee.com/freefontsforwork）
     githubSponsors: '', // 例如 'yourname'（https://github.com/sponsors/yourname）
   },
