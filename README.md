@@ -238,9 +238,9 @@ GA 資源 558560712（帳戶「Free Fonts for Work」）。以下是 2026-12-28 
 | Font provider | `provider` | `get_font` |
 | Favorite action | `action` | `toggle_favorite` |
 | Mix font count | `count` | `copy_mix_css`、`share_mix` |
+| Search results | `results` | `search`（名稱比對到幾款字體，0 代表站上沒有） |
 
 - `search` 事件的 `search_term` 是 GA 內建維度「搜尋字詞」，不用註冊。
-- `search` 事件的 `results`（名稱比對到幾款字體，0 代表站上沒有）**尚未註冊**，註冊前報表裡看不到。
 - ⚠️ 在 `src/lib/analytics.ts` 的 `AnalyticsEvents` 新增參數時，要到後台註冊同名的自訂維度。
 
 **重要事件**（管理 → 資料顯示 → 事件）：`get_font`、`copy_embed`，每次事件計一次、不設預設價值（設了會讓報表出現假的營收數字）。
