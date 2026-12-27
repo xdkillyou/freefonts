@@ -4,9 +4,8 @@ import {
   previewCssUrl,
   fontFamilyStack,
   pickPreviewWeight,
-  DEFAULT_PREVIEW,
+  cardPreview,
   fontDisplayName,
-  primaryCjkScript,
 } from '@/lib/fonts';
 import { getUI, weightsLabel } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
@@ -21,14 +20,13 @@ interface Props {
 const { locale, font, licenseName } = Astro.props;
 const t = getUI(locale);
 const d = font.data;
-const preview = d.previewText || DEFAULT_PREVIEW;
-const href = previewCssUrl(d);
+// 預覽文字依介面語系挑選；lang 讓瀏覽器挑對地區字形（繁／簡／日／韓）的 fallback
+const { text: preview, lang: previewLang } = cardPreview(d, locale);
+const href = previewCssUrl(d, preview);
 const family = fontFamilyStack(d);
 const weight = pickPreviewWeight(d.weights);
 // 主／副名稱規則集中在 fontDisplayName()；副標與主名稱相同時會省略
 const { name, subName } = fontDisplayName(d, locale);
-// 預覽文字的 lang 依字體字集，讓瀏覽器挑對地區字形（繁／簡／日／韓）的 fallback
-const previewLang = primaryCjkScript(d);
 ---
 
 <article

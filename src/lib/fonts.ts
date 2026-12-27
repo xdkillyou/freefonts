@@ -93,8 +93,51 @@ export function fontSearchText(font: Pick<FontData, 'name'>): string {
   return fontNameVariants(font).join(' ').toLowerCase();
 }
 
+/** 各語言的通用卡片預覽句：字體本身的 previewText 不是訪客語言時使用 */
+const LOCALE_PREVIEW: Record<CjkScript, string> = {
+  'zh-Hant': '字體之美 Typeface 0123',
+  'zh-Hans': '字体之美 Typeface 0123',
+  ja: '文字の美しさ Type 0123',
+  ko: '글꼴의 아름다움 Type 0123',
+};
+
 /** 預設中英混合預覽樣句（字體未指定 previewText 時使用） */
-export const DEFAULT_PREVIEW = '字體之美 Typeface 0123';
+const DEFAULT_PREVIEW = LOCALE_PREVIEW['zh-Hant'];
+
+/**
+ * 卡片預覽文字與其 lang（首頁、相關字體、收藏頁共用）。盡量讓訪客看到自己的語言，
+ * 但絕不用字體沒有的字，避免瀏覽器 fallback 讓人誤判字體樣貌：
+ * - 介面語系在設計字集內：用字體自己的 previewText
+ * - 介面語系只在 sampleScripts 內：用該語言的通用句
+ * - 英文介面：previewText 沒有英文字時，換成「英文＋原文第一個詞」，保留 CJK 字體的特色
+ * - 字體不支援介面語系：維持 previewText
+ */
+export function cardPreview(
+  font: Pick<FontData, 'previewText' | 'scripts' | 'sampleScripts'>,
+  locale: Locale,
+): { text: string; lang?: CjkScript } {
+  const own = font.previewText || DEFAULT_PREVIEW;
+  const lang = primaryCjkScript(font);
+  if (locale === 'en') {
+    return { text: /[A-Za-z]/.test(own) ? own : `Typeface ${own.split(' ')[0]}`, lang };
+  }
+  if (!font.scripts.includes(locale) && font.sampleScripts.includes(locale)) {
+    return { text: LOCALE_PREVIEW[locale], lang: locale };
+  }
+  return { text: own, lang };
+}
+
+/**
+ * 首頁推薦排序的語系分層（小者在前）：0 為該語言設計的字體、1 實測有該語言的字、2 其餘。
+ * 英文所有字體都支援，因此不分層。
+ */
+export function localeRank(
+  font: Pick<FontData, 'scripts' | 'sampleScripts'>,
+  locale: Locale,
+): number {
+  if (locale === 'en' || font.scripts.includes(locale)) return 0;
+  return font.sampleScripts.includes(locale) ? 1 : 2;
+}
 
 const GF_BASE = 'https://fonts.googleapis.com/css2';
 
@@ -123,8 +166,7 @@ export function googleCssUrl(opts: {
 }
 
 /** 卡片預覽用的 CSS 網址：google 走 &text= 子集、cdn 走完整 CSS */
-export function previewCssUrl(font: FontData): string {
-  const text = font.previewText || DEFAULT_PREVIEW;
+export function previewCssUrl(font: FontData, text: string): string {
   if (font.source.type === 'google') {
     // 預覽只需單一字重（取最接近 400 者），最省
     const weight = pickPreviewWeight(font.weights);

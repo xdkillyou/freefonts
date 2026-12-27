@@ -6,14 +6,13 @@ import FavoriteSync from '@/components/FavoriteSync.astro';
 import { demoCopy } from '@/lib/demoCopy';
 import { sampleLangOrder, sampleLangLabel } from '@/lib/sampleLang';
 import {
-  DEFAULT_PREVIEW,
+  cardPreview,
   demoCssUrl,
   fontDisplayName,
   fontFamilyStack,
   fontLabel,
   pickPreviewWeight,
   previewCssUrl,
-  primaryCjkScript,
 } from '@/lib/fonts';
 import { jsonScript } from '@/lib/html';
 import { getUI, weightsLabel } from '@/i18n/ui';
@@ -39,14 +38,14 @@ const sorted = [...fonts].sort((a, b) => {
 // 名稱、選單標籤、預覽 lang 與字重標籤都在建置時依語系算好，用戶端不再自行判斷語系規則。
 const fontMeta = sorted.map((f) => {
   const d = f.data;
-  const preview = d.previewText || DEFAULT_PREVIEW;
+  const { text: preview, lang: previewLang } = cardPreview(d, locale);
   const { name, subName } = fontDisplayName(d, locale);
   return {
     id: f.id,
     name,
     subName: subName ?? '',
     label: fontLabel(d, locale),
-    previewLang: primaryCjkScript(d) ?? '',
+    previewLang: previewLang ?? '',
     weightsLabel: weightsLabel(locale, d.weights.length),
     designer: d.designer ?? '',
     category: d.category,
@@ -56,7 +55,7 @@ const fontMeta = sorted.map((f) => {
     weights: [...d.weights].sort((a, b) => a - b),
     italic: d.italic,
     preview,
-    previewHref: previewCssUrl(d),
+    previewHref: previewCssUrl(d, preview),
     previewWeight: pickPreviewWeight(d.weights),
     stack: fontFamilyStack(d),
     css: demoCssUrl(d),
@@ -225,7 +224,7 @@ const sides = [
     name: string;
     subName: string;
     label: string;
-    /** 預覽文字的 lang（字體第一個 CJK 字集；純拉丁字體為空字串） */
+    /** 預覽文字的 lang（見 cardPreview；純拉丁字體為空字串） */
     previewLang: string;
     weightsLabel: string;
     designer: string;

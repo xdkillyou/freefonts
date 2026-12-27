@@ -9,7 +9,7 @@ import AdSlot from '@/components/AdSlot.astro';
 import { getUI } from '@/i18n/ui';
 import { type Locale, localizedPath } from '@/lib/i18n';
 import { site } from '@/lib/site';
-import { type FontData, fontLabel, fontSearchText } from '@/lib/fonts';
+import { type FontData, fontLabel, fontSearchText, localeRank } from '@/lib/fonts';
 
 interface Props {
   locale: Locale;
@@ -23,8 +23,10 @@ const fonts = await getCollection('fonts');
 const licenses = await getCollection('licenses');
 const licenseName = new Map(licenses.map((l) => [l.id, l.data.name]));
 
-// 精選優先，其次依英文名排序（穩定、與 locale 無關）
+// 支援介面語系的字體在前，同層內精選優先，其次依英文名排序
 const sorted = [...fonts].sort((a, b) => {
+  const rank = localeRank(a.data, locale) - localeRank(b.data, locale);
+  if (rank !== 0) return rank;
   if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
   return a.data.name.en.localeCompare(b.data.name.en);
 });
