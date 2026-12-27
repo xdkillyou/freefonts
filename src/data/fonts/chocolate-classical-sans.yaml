@@ -7,6 +7,9 @@ category: sans
 scripts:
   - zh-Hant
   - latin
+sampleScripts:
+  - zh-Hans
+  - ja
 weights:
   - 400
 italic: false

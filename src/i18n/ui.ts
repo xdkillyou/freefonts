@@ -103,6 +103,10 @@ export const ui = {
       back: '返回字體庫',
       getFont: '取得字體',
       previewLang: '預覽樣本語言',
+      sampleMissing: {
+        none: (l: string) => `此字體不含繁體中文字，以下改用「${l}」範例展示。`,
+        partial: (l: string) => `此字體沒有完整支援繁體中文，以下改用「${l}」範例展示。`,
+      },
       metaDesc: (name: string, lic: string) =>
         `在示範網站中預覽 ${name}——查看它在各種字級、字重、字距與行高下的實際效果。授權：${lic}，可免費商用。`,
       pageTitle: (name: string) => `${name} 免費商用？授權、下載與網頁嵌入`,
@@ -420,6 +424,10 @@ export const ui = {
       back: '返回字体库',
       getFont: '获取字体',
       previewLang: '预览样本语言',
+      sampleMissing: {
+        none: (l: string) => `此字体不含简体中文字符，以下改用“${l}”样本展示。`,
+        partial: (l: string) => `此字体未完整支持简体中文，以下改用“${l}”样本展示。`,
+      },
       metaDesc: (name: string, lic: string) =>
         `在演示网站中预览 ${name}——查看它在各种字号、字重、字间距与行高下的实际效果。授权：${lic}，可免费商用。`,
       pageTitle: (name: string) => `${name} 免费商用？授权、下载与网页嵌入`,
@@ -738,6 +746,10 @@ export const ui = {
       back: 'Back to library',
       getFont: 'Get font',
       previewLang: 'Preview language',
+      sampleMissing: {
+        none: (l: string) => `This font has no English characters, so the sample below is in ${l}.`,
+        partial: (l: string) => `This font does not fully support English, so the sample below is in ${l}.`,
+      },
       metaDesc: (name: string, lic: string) =>
         `Preview ${name} inside a demo site — see it across sizes, weights, letter-spacing and line-height. License: ${lic}, free for commercial use.`,
       pageTitle: (name: string) => `${name} — Free for Commercial Use · Download & Web Embed`,
@@ -1057,6 +1069,10 @@ export const ui = {
       back: 'フォント一覧へ戻る',
       getFont: 'フォントを入手',
       previewLang: 'プレビュー言語',
+      sampleMissing: {
+        none: (l: string) => `このフォントには日本語の文字が含まれていないため、以下は「${l}」のサンプルで表示しています。`,
+        partial: (l: string) => `このフォントは日本語に完全には対応していないため、以下は「${l}」のサンプルで表示しています。`,
+      },
       metaDesc: (name: string, lic: string) =>
         `${name} をデモサイトでプレビュー — 文字サイズ・ウェイト・字間・行間での見え方を確認できます。ライセンス：${lic}、商用利用可。`,
       pageTitle: (name: string) => `${name} 商用無料？ライセンス・ダウンロード・Web埋め込み`,
@@ -1374,6 +1390,10 @@ export const ui = {
       back: '폰트 목록으로',
       getFont: '폰트 받기',
       previewLang: '미리보기 언어',
+      sampleMissing: {
+        none: (l: string) => `이 폰트에는 한글이 없어 아래에는 ‘${l}’ 샘플을 보여 드려요.`,
+        partial: (l: string) => `이 폰트는 한국어를 완전히 지원하지 않아 아래에는 ‘${l}’ 샘플을 보여 드려요.`,
+      },
       metaDesc: (name: string, lic: string) =>
         `데모 사이트에서 ${name} 미리보기 — 다양한 크기, 웨이트, 자간, 행간에서 실제로 어떻게 보이는지 확인하세요. 라이선스: ${lic}, 상업적 이용 무료.`,
       pageTitle: (name: string) => `${name} 상업적 이용 무료? 라이선스·다운로드·웹 임베딩`,

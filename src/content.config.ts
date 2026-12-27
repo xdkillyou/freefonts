@@ -71,6 +71,8 @@ const fonts = defineCollection({
       scripts: z
         .array(z.enum(['zh-Hant', 'zh-Hans', 'ja', 'ko', 'latin', 'number', 'symbol', 'emoji']))
         .min(1),
+      // 設計字集以外、實測也有完整字符的 CJK 語言（只用來開放預覽樣本，規則見 README 的 i18n 段）
+      sampleScripts: z.array(z.enum(['zh-Hant', 'zh-Hans', 'ja', 'ko'])).default([]),
       // 可用字重（CSS 數值 100–900）
       weights: z.array(z.number().int().min(100).max(900)).min(1),
       // 是否提供真正的義式斜體

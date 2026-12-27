@@ -51,6 +51,7 @@ const fontMeta = sorted.map((f) => {
     designer: d.designer ?? '',
     category: d.category,
     scripts: d.scripts,
+    sampleScripts: d.sampleScripts,
     licenseId: d.license.id,
     weights: [...d.weights].sort((a, b) => a - b),
     italic: d.italic,
@@ -149,9 +150,9 @@ const sides = [
 
     <div data-cmp-grid hidden>
       {/* 樣本語言（兩欄共用，只列兩款字體都支援的語言） */}
-      <div class="mt-4 flex items-center gap-2">
+      <div class="mt-4 flex flex-wrap items-center gap-2">
         <span class="text-xs text-ink-muted">{t.fav.previewLang}</span>
-        <div class="pill-group inline-flex rounded-lg border border-line/15 bg-surface p-1" data-pill-radius="md" data-cmp-lang-group role="group" aria-label={t.fav.previewLang}>
+        <div class="pill-group inline-flex flex-wrap rounded-lg border border-line/15 bg-surface p-1" data-pill-radius="md" data-cmp-lang-group role="group" aria-label={t.fav.previewLang}>
           {
             sampleLangs.map((s) => (
               <button type="button" class="lang-btn" data-cmp-lang={s.key} aria-pressed={s.key === 'en'}>
@@ -203,7 +204,7 @@ const sides = [
 
 <style>
   .lang-btn {
-    --uno: 'rounded-md px-4 py-1.5 text-sm font-medium text-ink-muted transition-colors';
+    --uno: 'rounded-md px-2 py-2 text-xs font-medium text-ink-muted transition-colors sm:px-4 sm:py-1.5 sm:text-sm';
   }
   .lang-btn[aria-pressed='true'] {
     --uno: 'bg-amber text-on-amber';
@@ -230,6 +231,7 @@ const sides = [
     designer: string;
     category: string;
     scripts: string[];
+    sampleScripts: string[];
     licenseId: string;
     weights: number[];
     italic: boolean;
@@ -334,8 +336,8 @@ const sides = [
       </li>`;
     }
 
-    /** 該字體是否支援此樣本語言（en 一律支援；CJK 需 scripts 含該字集本身，繁簡分開） */
-    const supports = (f: FavFont, l: SampleLang) => supportsSample(f.scripts, l);
+    /** 該字體是否支援此樣本語言（規則見 supportsSample） */
+    const supports = (f: FavFont, l: SampleLang) => supportsSample(f, l);
 
     function applyLang() {
       langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cmpLang === lang)));

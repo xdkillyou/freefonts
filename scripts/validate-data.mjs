@@ -144,6 +144,15 @@ for (const file of yamlFiles) {
     }
   }
 
+  // sampleScripts：設計字集以外可示範的 CJK 語言，不可與 scripts 重複
+  for (const s of d.sampleScripts ?? []) {
+    if (!['zh-Hant', 'zh-Hans', 'ja', 'ko'].includes(s)) {
+      errors.push(`${file}: invalid sampleScripts "${s}"`);
+    } else if (d.scripts?.includes(s)) {
+      errors.push(`${file}: sampleScripts "${s}" is already in scripts`);
+    }
+  }
+
   if (!Array.isArray(d.weights) || d.weights.length === 0) {
     errors.push(`${file}: weights must be a non-empty array`);
   } else {

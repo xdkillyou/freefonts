@@ -8,6 +8,9 @@ scripts:
   - zh-Hant
   - latin
   - number
+sampleScripts:
+  - zh-Hans
+  - ja
 weights:
   - 400
 italic: false

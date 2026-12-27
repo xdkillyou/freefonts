@@ -26,10 +26,32 @@ export const sampleLangLabel: Record<SampleLang, string> = {
   en: 'English',
 };
 
+/** 判斷樣本支援所需的欄位（字體 YAML 與收藏頁的 JSON 索引共用） */
+export interface SampleSupport {
+  /** 字體的設計字集 */
+  scripts: readonly string[];
+  /** 設計字集以外、實測也有完整字符的 CJK 語言：只開放樣本，不影響篩選與字集標籤 */
+  sampleScripts: readonly string[];
+}
+
 /**
  * 字體是否支援某樣本語言：英文一律支援（所有字體都含拉丁字符）；
- * CJK 樣本必須 scripts 含有「該字集本身」——繁中與簡中分開判斷。
+ * CJK 樣本必須 scripts 或 sampleScripts 含有「該字集本身」——繁中與簡中分開判斷。
  */
-export function supportsSample(scripts: readonly string[], lang: SampleLang): boolean {
-  return lang === 'en' || scripts.includes(lang);
+export function supportsSample(font: SampleSupport, lang: SampleLang): boolean {
+  return lang === 'en' || font.scripts.includes(lang) || font.sampleScripts.includes(lang);
+}
+
+/**
+ * 字體無法用某語言示範時的原因，用來選提示文案：
+ * - none：完全沒有該語言的字（純拉丁字體，或沒有諺文的字體）
+ * - partial：有部分共用漢字，但不完整
+ * - undefined：支援，不需提示
+ */
+export function missingSampleReason(
+  font: SampleSupport,
+  lang: SampleLang,
+): 'none' | 'partial' | undefined {
+  if (supportsSample(font, lang)) return undefined;
+  return lang === 'ko' || !font.scripts.some(isCjkScript) ? 'none' : 'partial';
 }

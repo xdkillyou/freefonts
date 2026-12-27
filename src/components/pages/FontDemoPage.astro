@@ -13,6 +13,7 @@ import {
   sampleLangOrder,
   sampleLangLabel,
   supportsSample,
+  missingSampleReason,
 } from '@/lib/sampleLang';
 import {
   demoCssUrl,
@@ -52,14 +53,16 @@ const localeContent = d.i18n?.[locale] ?? d.i18n?.en;
 const summary = localeContent?.summary;
 const fontFaqs = localeContent?.faq ?? [];
 
-// 預覽樣本語言：CJK 樣本只在字體 scripts 含該字集本身時提供（繁中／簡中分開），英文一律提供
+// 預覽樣本語言：CJK 樣本只在字體 scripts／sampleScripts 含該字集本身時提供（繁中／簡中分開），英文一律提供
 const sampleLangs: { key: SampleLang; label: string; copy: DemoCopy }[] = sampleLangOrder
-  .filter((l) => supportsSample(d.scripts, l))
+  .filter((l) => supportsSample(d, l))
   .map((l) => ({ key: l, label: sampleLangLabel[l], copy: demoCopy[l] }));
 // 預設樣本：介面語系本身的樣本（字體有支援時）→ 字體第一個支援的 CJK 字集 → 英文
-const defaultSample: SampleLang = supportsSample(d.scripts, locale)
+const defaultSample: SampleLang = supportsSample(d, locale)
   ? locale
   : (primaryCjkScript(d) ?? 'en');
+// 字體沒有介面語系的字時，說明為什麼看到的是別種語言（否則瀏覽器 fallback 會讓人誤判字體樣貌）
+const missingReason = missingSampleReason(d, locale);
 
 const { html: embedHtml, css: embedCss } = embedSnippet(d);
 const extraEmbeds = extraEmbedSnippets(d, font.id, licenseName);
@@ -311,7 +314,7 @@ const previewWeightBold = sortedWeights.includes(700)
     </div>
 
     {/* 樣本語言切換 ＋ 自訂即時預覽輸入 */}
-    <div class="mt-6 flex flex-col gap-3 rounded-xl border border-line/12 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-6 flex flex-col gap-3 rounded-xl border border-line/12 bg-surface p-4 lg:flex-row lg:items-center lg:justify-between">
       <div class="flex flex-1 items-center gap-2">
         <label for="demo-custom-text" class="sr-only">{t.demo.customPreviewLabel}</label>
         <span class="i-ph:text-t shrink-0 text-ink-muted" aria-hidden="true"></span>
@@ -334,9 +337,9 @@ const previewWeightBold = sortedWeights.includes(700)
 
       {
         sampleLangs.length > 1 && (
-          <div class="flex shrink-0 items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 lg:shrink-0">
             <span class="text-xs text-ink-muted">{t.demo.previewLang}</span>
-            <div class="pill-group inline-flex rounded-lg border border-line/15 bg-paper-soft p-1" data-pill-radius="md" data-demo-lang-group role="group" aria-label={t.demo.previewLang}>
+            <div class="pill-group inline-flex flex-wrap rounded-lg border border-line/15 bg-paper-soft p-1" data-pill-radius="md" data-demo-lang-group role="group" aria-label={t.demo.previewLang}>
               {sampleLangs.map((s) => (
                 <button type="button" class="lang-btn" data-lang-btn={s.key} aria-pressed={defaultSample === s.key}>
                   {s.label}
@@ -347,6 +350,15 @@ const previewWeightBold = sortedWeights.includes(700)
         )
       }
     </div>
+
+    {
+      missingReason && (
+        <p class="mt-3 flex items-start gap-2 text-sm text-ink-soft" data-sample-notice>
+          <span class="i-ph:info mt-0.5 shrink-0 text-amber-text" aria-hidden="true" />
+          <span>{t.demo.sampleMissing[missingReason](sampleLangLabel[defaultSample])}</span>
+        </p>
+      )
+    }
 
     {/* 使用者輸入自訂文字時展開的即時預覽區（零位移影響下方示範站） */}
     <div
@@ -708,7 +720,7 @@ const previewWeightBold = sortedWeights.includes(700)
 
 <style>
   .lang-btn {
-    --uno: 'rounded-md px-3.5 py-1.5 text-sm font-medium text-ink-muted transition-colors';
+    --uno: 'rounded-md px-2 py-2 text-xs font-medium text-ink-muted transition-colors sm:px-3.5 sm:py-1.5 sm:text-sm';
   }
   .lang-btn[aria-pressed='true'] {
     --uno: 'bg-amber text-on-amber';

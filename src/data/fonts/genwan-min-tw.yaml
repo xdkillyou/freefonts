@@ -8,6 +8,10 @@ scripts:
   - zh-Hant
   - latin
   - number
+sampleScripts:
+  - zh-Hans
+  - ja
+  - ko
 weights:
   - 400
   - 500
